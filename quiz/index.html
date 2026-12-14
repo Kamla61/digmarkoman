@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار ديني حياتي – الصف الثالث</title>
+<meta name="claude:search" content="اختبار تفاعلي للمراجعة في التربية الإسلامية للصف الثالث الأساسي، يجيب فيه الطالب عن أسئلة اختيار من متعدد وصح وخطأ وترتيب كلمات وكتابة. يغطي سورة الغاشية الآيات 1-6 ومعاني كلماتها، وحديث كفالة اليتيم، واسم الله السميع، وإسلام أبي بكر الصديق، وصلاة الجمعة، والادخار. يعرض تصحيحاً فورياً ونتيجة نهائية بالنجوم ومراجعة للأخطاء.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Tajawal:wght@400;500;700&family=Amiri+Quran&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f0e3,#121c26);--card:light-dark(#fffdf8,#1b2a37);--ink:light-dark(#1d2430,#eef2f6);--mute:light-dark(#5d6573,#a9b4c0);
+--blue:light-dark(#1c4f8a,#5b9ae0);--gold:#e9b949;--red:light-dark(#c8402b,#ff7a63);--ok:light-dark(#1e7a4c,#5fd39a);--line:light-dark(#e3d8c4,#2c3e4f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Tajawal,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo Bhaijaan 2",Tajawal,sans-serif;line-height:1.15;margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:10px 18px;font-weight:700}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+header.hero{background:var(--blue);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:center;padding-block:28px}
+.hero h1{font-size:clamp(32px,6vw,50px)}
+.hero p{margin:8px 0 0;opacity:.92}
+.date{display:inline-block;margin-top:14px;background:var(--gold);color:#2a1e00;font-weight:700;padding:6px 14px;border-radius:999px}
+.hero svg{width:100%;height:auto;max-height:260px}
+@media(max-width:620px){.hero .wrap{grid-template-columns:1fr}.hero svg{max-height:170px;order:-1}}
+main{padding-block:24px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.name{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.name label{font-weight:700}
+.name input{flex:1 1 220px;font-size:17px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg)}
+.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;margin:14px 0 18px}
+.topic{display:flex;gap:12px;align-items:center;text-align:start;background:var(--bg);border:2px solid var(--line);padding:12px 14px}
+.topic b{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;color:#fff;font-size:19px}
+.topic small{display:block;color:var(--mute);font-weight:500}
+.go{background:var(--red);color:#fff;font-size:20px;width:100%;min-height:56px}
+.hint{color:var(--mute);font-size:14px;margin:12px 0 0}
+.bar{height:12px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.qhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+.tag{color:#fff;padding:4px 12px;border-radius:999px;font-weight:700;font-size:15px}
+.qtext{font-size:clamp(21px,3.4vw,26px);font-weight:700;margin:16px 0}
+.quran{font-family:"Amiri Quran","Amiri",serif;font-size:1.15em;line-height:2.1}
+.opts{display:grid;gap:10px}
+.opt{background:var(--bg);border:2px solid var(--line);text-align:start;font-size:19px}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--card))}
+.opt.no{border-color:var(--red);background:color-mix(in srgb,var(--red) 14%,var(--card))}
+.tf{grid-template-columns:1fr 1fr}
+.line,.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:62px;padding:10px;border-radius:14px}
+.line{border:2px dashed var(--blue);margin-bottom:12px}
+.pool{background:var(--bg)}
+.chip{background:var(--card);border:2px solid var(--line);font-size:20px;min-height:46px;padding:6px 14px}
+.blk .chip{width:100%;text-align:start}
+.line .chip{border-color:var(--blue)}
+textarea{width:100%;min-height:130px;font-size:20px;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-family:Tajawal,sans-serif;line-height:1.8}
+.check{background:var(--blue);color:#fff;margin-top:12px}
+.check:disabled{opacity:.45;cursor:default}
+.fb{margin-top:16px;padding:14px 16px;border-radius:14px;display:none}
+.fb.show{display:block}
+.fb.ok{background:color-mix(in srgb,var(--ok) 15%,var(--card));border:2px solid var(--ok)}
+.fb.no{background:color-mix(in srgb,var(--red) 12%,var(--card));border:2px solid var(--red)}
+.fb h3{font-size:22px}
+.fb p{margin:6px 0 0}
+.miss{color:var(--red);font-weight:700;text-decoration:underline}
+.next{background:var(--red);color:#fff;margin-top:14px;width:100%}
+.big{font-size:clamp(56px,14vw,96px);font-family:"Baloo Bhaijaan 2",sans-serif;color:var(--blue);line-height:1}
+.stars{font-size:44px;letter-spacing:6px;color:var(--gold)}
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px;align-items:center}
+@media(max-width:620px){.res{grid-template-columns:1fr;text-align:center}}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:15px}
+.row .bar{height:14px}
+.rev{margin-top:20px}
+.rev li{margin-bottom:12px}
+.rev .a{color:var(--ok);font-weight:700}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btns button{flex:1 1 180px}
+.b2{background:var(--bg);border:2px solid var(--line)}
+footer{text-align:center;color:var(--mute);font-size:14px;padding:0 16px 30px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>اختبار ديني حياتي</h1>
+      <p>مراجعة تفاعلية للصف الثالث الأساسي – سلطنة عمان</p>
+      <span class="date">موعد الاختبار: الثلاثاء ١٥ / ١٢ / ٢٠٢٦</span>
+    </div>
+    <svg viewBox="0 0 320 220" role="img" aria-label="مسجد ومصحف مفتوح">
+      <circle cx="250" cy="48" r="26" fill="#e9b949"/><circle cx="262" cy="40" r="24" fill="#1c4f8a"/>
+      <rect x="70" y="80" width="12" height="90" fill="#f7f0e3"/><path d="M76 58l8 22H68z" fill="#e9b949"/>
+      <rect x="238" y="80" width="12" height="90" fill="#f7f0e3"/><path d="M244 58l8 22h-16z" fill="#e9b949"/>
+      <rect x="100" y="110" width="120" height="60" fill="#f7f0e3"/>
+      <path d="M110 112c0-36 100-36 100 0z" fill="#e9b949"/><path d="M160 66v10" stroke="#e9b949" stroke-width="4"/>
+      <path d="M146 170v-26a14 14 0 0 1 28 0v26z" fill="#1c4f8a"/>
+      <path d="M40 182q60-16 120 4q60-20 120-4v26q-60-14-120 6q-60-20-120-6z" fill="#fff"/>
+      <path d="M160 186v28" stroke="#c8402b" stroke-width="3"/>
+      <path d="M60 192q40-8 84 2M60 200q40-8 84 2M176 194q44-10 84-2M176 202q44-10 84-2" stroke="#c9bfae" stroke-width="2" fill="none"/>
+    </svg>
+  </div>
+</header>
+
+<main class="wrap"><div id="app" class="card"></div></main>
+<footer>جمعة مباركة للجميع 🌙 · أسئلة للتدريب، والمرجع الأساسي هو كتاب الطالب</footer>
+
+<script>
+{
+const S=[
+{t:'سورة الغاشية',d:'الآيات ١–٦ ومعاني الكلمات',c:'#1c4f8a',q:[
+ {k:'ord',blk:1,q:'رتّب آيات سورة الغاشية من (١) إلى (٦):',w:['هَلْ أَتَاكَ حَدِيثُ الْغَاشِيَةِ','وُجُوهٌ يَوْمَئِذٍ خَاشِعَةٌ','عَامِلَةٌ نَّاصِبَةٌ','تَصْلَىٰ نَارًا حَامِيَةً','تُسْقَىٰ مِنْ عَيْنٍ آنِيَةٍ','لَّيْسَ لَهُمْ طَعَامٌ إِلَّا مِن ضَرِيعٍ']},
+ {k:'ord',q:'رتّب كلمات الآية الأولى:',w:['هَلْ','أَتَاكَ','حَدِيثُ','الْغَاشِيَةِ']},
+ {k:'ord',q:'رتّب كلمات الآية السادسة:',w:['لَّيْسَ','لَهُمْ','طَعَامٌ','إِلَّا','مِن','ضَرِيعٍ']},
+ {k:'mc',q:'أكمل الآية: «وُجُوهٌ يَوْمَئِذٍ ...»',o:['خَاشِعَةٌ','نَّاصِبَةٌ','حَامِيَةً'],quran:1},
+ {k:'mc',q:'أكمل الآية: «تُسْقَىٰ مِنْ عَيْنٍ ...»',o:['آنِيَةٍ','حَامِيَةً','خَاشِعَةٌ'],quran:1},
+ {k:'wr',q:'اكتب الآيات من (١) إلى (٣) من سورة الغاشية:',a:'هَلْ أَتَاكَ حَدِيثُ الْغَاشِيَةِ وُجُوهٌ يَوْمَئِذٍ خَاشِعَةٌ عَامِلَةٌ نَّاصِبَةٌ'},
+ {k:'wr',q:'اكتب الآيات من (٤) إلى (٦) من سورة الغاشية:',a:'تَصْلَىٰ نَارًا حَامِيَةً تُسْقَىٰ مِنْ عَيْنٍ آنِيَةٍ لَّيْسَ لَهُمْ طَعَامٌ إِلَّا مِن ضَرِيعٍ'},
+ {k:'mc',q:'معنى كلمة «الْغَاشِيَةِ»:',o:['يوم القيامة','الليل المظلم','المطر الغزير']},
+ {k:'mc',q:'معنى كلمة «خَاشِعَةٌ»:',o:['ذليلة','فرحة','مضيئة']},
+ {k:'mc',q:'معنى كلمة «نَّاصِبَةٌ»:',o:['متعبة','نائمة','مسرورة']},
+ {k:'mc',q:'معنى كلمة «تَصْلَىٰ»:',o:['تدخل','تصلّي','تخرج']},
+ {k:'mc',q:'معنى كلمة «حَامِيَةً»:',o:['شديدة الحرارة','باردة','بعيدة']},
+ {k:'mc',q:'معنى كلمة «آنِيَةٍ»:',o:['بلغت أقصى درجات الحرارة','عذبة باردة','صغيرة']},
+ {k:'mc',q:'معنى كلمة «ضَرِيعٍ»:',o:['نبات ذو شوك','فاكهة لذيذة','ماء صافٍ']}
+]},
+{t:'حديث كفالة اليتيم',d:'كتابة الحديث وأسئلة الدرس',c:'#c8402b',q:[
+ {k:'ord',q:'رتّب كلمات الحديث الشريف:',w:['أَنَا','وَكَافِلُ','الْيَتِيمِ','فِي','الْجَنَّةِ','هَكَذَا']},
+ {k:'wr',q:'اكتب حديث كفالة اليتيم:',a:'أَنَا وَكَافِلُ الْيَتِيمِ فِي الْجَنَّةِ هَكَذَا وَأَشَارَ بِالسَّبَّابَةِ وَالْوُسْطَى',note:'«أَنَا وَكَافِلُ الْيَتِيمِ فِي الْجَنَّةِ هَكَذَا» وَأَشَارَ بِالسَّبَّابَةِ وَالْوُسْطَى'},
+ {k:'mc',q:'اليتيم هو:',o:['الطفل الذي مات أبوه وهو صغير','الطفل الذي يسكن بعيداً','الطفل الذي ليس له أصدقاء']},
+ {k:'mc',q:'كافل اليتيم هو الذي:',o:['يرعى اليتيم ويهتم بشؤونه','يسخر من اليتيم','يأخذ مال اليتيم']},
+ {k:'mc',q:'أشار النبي ﷺ في الحديث بإصبعين هما:',o:['السبابة والوسطى','الإبهام والخنصر','البنصر والخنصر']},
+ {k:'mc',q:'جزاء كافل اليتيم:',o:['يكون قريباً من النبي ﷺ في الجنة','يصبح غنياً فقط','لا جزاء له']},
+ {k:'tf',q:'كان النبي محمد ﷺ يتيماً.',a:1,ex:'مات أبوه عبد الله قبل أن يولد ﷺ.'},
+ {k:'mc',q:'من أحسن طرق معاملة اليتيم:',o:['أعطف عليه وأشاركه اللعب','أبتعد عنه','أضحك عليه']}
+]},
+{t:'الله السميع',d:'معنى الاسم وأثره في حياتي',c:'#7a3fb0',q:[
+ {k:'mc',q:'معنى اسم الله «السميع»:',o:['الذي يسمع كل الأصوات ولا يخفى عليه شيء','الذي يرى كل شيء','الذي يرزق العباد']},
+ {k:'tf',q:'الله يسمع دعائي حتى لو دعوته بصوت خفيّ في قلبي.',a:1},
+ {k:'mc',q:'لأن الله سميع، فأنا:',o:['أقول الكلام الطيب وأبتعد عن الكلام السيئ','أرفع صوتي على والديّ','أقول ما أشاء']},
+ {k:'mc',q:'نقول في الصلاة عند الرفع من الركوع:',o:['سمع الله لمن حمده','الله أكبر','السلام عليكم ورحمة الله']},
+ {k:'tf',q:'يسمع الله الأصوات القريبة فقط.',a:0,ex:'الله يسمع كل الأصوات: القريبة والبعيدة، والجهر والسر.'}
+]},
+{t:'إسلام أبي بكر',d:'رضي الله عنه',c:'#1e7a4c',q:[
+ {k:'mc',q:'اسم أبي بكر الصديق رضي الله عنه:',o:['عبد الله بن عثمان','عمر بن الخطاب','علي بن أبي طالب']},
+ {k:'mc',q:'لُقّب أبو بكر بـ:',o:['الصديق','الفاروق','ذي النورين']},
+ {k:'mc',q:'سبب تلقيبه بالصديق:',o:['لأنه صدّق النبي ﷺ في كل ما أخبر به','لأنه كان كثير الأصدقاء','لأنه كان تاجراً']},
+ {k:'mc',q:'أبو بكر هو أول من أسلم من:',o:['الرجال','الأطفال','النساء']},
+ {k:'tf',q:'كان أبو بكر صديقاً للنبي ﷺ قبل الإسلام.',a:1},
+ {k:'tf',q:'تردّد أبو بكر كثيراً قبل أن يُسلم.',a:0,ex:'أسلم أبو بكر فوراً دون تردد عندما دعاه النبي ﷺ.'},
+ {k:'mc',q:'كان أبو بكر يعمل:',o:['تاجراً','صياداً','مزارعاً']},
+ {k:'mc',q:'من الصحابة الذين أسلموا على يد أبي بكر:',o:['عثمان بن عفان','أبو جهل','أبو لهب']}
+]},
+{t:'صلاة الجمعة',d:'أحكامها وآدابها',c:'#b07800',q:[
+ {k:'mc',q:'عدد ركعات صلاة الجمعة:',o:['ركعتان','ثلاث ركعات','أربع ركعات']},
+ {k:'mc',q:'تُصلّى صلاة الجمعة في وقت صلاة:',o:['الظهر','العصر','الفجر']},
+ {k:'tf',q:'خطبة الجمعة تكون قبل الصلاة.',a:1},
+ {k:'tf',q:'صلاة الجمعة صلاة جهرية.',a:1},
+ {k:'mc',q:'من آداب يوم الجمعة:',o:['الاغتسال ولبس أحسن الثياب والتطيّب','التأخر عن الصلاة','اللعب في المسجد']},
+ {k:'mc',q:'ماذا أفعل عندما يخطب الإمام؟',o:['أنصت وأستمع للخطبة','أتكلم مع صديقي','ألعب بالهاتف']},
+ {k:'mc',q:'في القرآن الكريم سورة اسمها:',o:['سورة الجمعة','سورة السبت','سورة الخميس']},
+ {k:'tf',q:'صلاة الجمعة واجبة على الرجال.',a:1}
+]},
+{t:'الادخار',d:'حفظ المال للمستقبل',c:'#0f7f8c',q:[
+ {k:'mc',q:'الادخار هو:',o:['حفظ جزء من المال لوقت الحاجة','صرف كل المال مرة واحدة','رمي المال']},
+ {k:'mc',q:'أين أدّخر نقودي؟',o:['في الحصالة أو البنك','في سلة المهملات','أتركها في الشارع']},
+ {k:'mc',q:'أعطاك والدك مصروفاً، فما التصرف الصحيح؟',o:['أنفق جزءاً وأدّخر جزءاً','أنفقه كله على الحلويات','أرميه']},
+ {k:'tf',q:'الادخار يعني البخل وعدم الإنفاق أبداً.',a:0,ex:'الادخار هو التوسط: أنفق ما أحتاج وأحفظ جزءاً للمستقبل.'},
+ {k:'mc',q:'سالم يريد شراء دراجة، ماذا يفعل؟',o:['يدّخر جزءاً من مصروفه كل يوم','يأخذ نقود أخيه','يبكي حتى يشتروها له']},
+ {k:'mc',q:'عكس الادخار:',o:['الإسراف والتبذير','الاقتصاد','التوفير']},
+ {k:'tf',q:'من فوائد الادخار أن أساعد المحتاجين وقت الحاجة.',a:1}
+]}
+];
+
+const $=s=>document.querySelector(s), app=$('#app');
+const norm=s=>s.replace(/[ً-ٰٟۖ-ۭـ]/g,'').replace(/[إأآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^ء-ي\s]/g,' ').replace(/\s+/g,' ').trim();
+const shuf=a=>{a=a.slice();for(let j=a.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[a[j],a[r]]=[a[r],a[j]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let name='';try{name=localStorage.getItem('dq-name')||''}catch(e){}
+let Q=[],i=0,res=[];
+
+function start(){
+  app.innerHTML=`<div class="name"><label for="nm">اسم الطالب/ة:</label><input id="nm" autocomplete="name" placeholder="اكتب اسمك هنا"></div>
+  <h2>محاور الاختبار</h2><p class="hint" style="margin-top:4px">اضغط على أي محور للتدرّب عليه وحده، أو ابدأ الاختبار كاملاً.</p>
+  <div class="topics">${S.map((s,k)=>`<button class="topic" data-s="${k}"><b style="background:${s.c}">${k+1}</b><span>${s.t}<small>${s.d} · ${s.q.length} أسئلة</small></span></button>`).join('')}</div>
+  <button class="go" id="all">ابدأ الاختبار كاملاً (${S.reduce((n,s)=>n+s.q.length,0)} سؤالاً)</button>
+  <p class="hint">في أسئلة الكتابة لا يلزم كتابة التشكيل.</p>`;
+  const nm=$('#nm');nm.value=name;
+  nm.oninput=()=>{name=nm.value.trim();try{localStorage.setItem('dq-name',name)}catch(e){}};
+  $('#all').onclick=()=>begin(null);
+  app.querySelectorAll('.topic').forEach(b=>b.onclick=()=>begin(+b.dataset.s));
+}
+function begin(only){
+  Q=S.flatMap((s,si)=>only===null||only===si?s.q.map(q=>({...q,si})):[]);
+  i=0;res=[];show();app.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function show(){
+  const q=Q[i],s=S[q.si];
+  let body='';
+  if(q.k==='mc'){q.sh=shuf(q.o);body=`<div class="opts">${q.sh.map((o,n)=>`<button class="opt${q.quran?' quran':''}" data-n="${n}">${o}</button>`).join('')}</div>`}
+  else if(q.k==='tf'){q.sh=['صح ✔','خطأ ✘'];body=`<div class="opts tf">${q.sh.map((o,n)=>`<button class="opt" data-n="${n}">${o}</button>`).join('')}</div>`}
+  else if(q.k==='ord'){let p;do{p=shuf(q.w.map((w,n)=>n))}while(q.w.length>1&&p.every((v,n)=>v===n));q.pool=p;q.line=[];
+    body=`<div class="${q.blk?'blk':''}"><div class="line quran" id="line" aria-label="إجابتك"></div><div class="pool quran" id="pool"></div></div><button class="check" id="chk" disabled>تحقّق</button>`}
+  else body=`<textarea id="ta" placeholder="اكتب هنا..." dir="rtl"></textarea><button class="check" id="chk" disabled>تحقّق</button>`;
+  app.innerHTML=`<div class="qhead"><span class="tag" style="background:${s.c}">${s.t}</span><span>السؤال ${i+1} من ${Q.length}</span></div>
+  <div class="bar"><i style="width:${i/Q.length*100}%"></i></div>
+  <p class="qtext">${q.q}</p>${body}<div class="fb" id="fb"></div>`;
+  if(q.k==='mc'||q.k==='tf')app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.n));
+  if(q.k==='ord')drawOrd();
+  if(q.k==='wr'){const ta=$('#ta');ta.oninput=()=>$('#chk').disabled=!ta.value.trim();$('#chk').onclick=checkWr;ta.focus()}
+}
+function pick(n){
+  const q=Q[i],btns=app.querySelectorAll('.opt');
+  const right=q.k==='mc'?q.sh.indexOf(q.o[0]):(q.a?0:1);
+  btns.forEach((b,k)=>{b.disabled=true;if(k===right)b.classList.add('ok');else if(k===n)b.classList.add('no')});
+  done(n===right,q.k==='mc'?q.o[0]:q.sh[right],q.sh[n]);
+}
+function drawOrd(){
+  const q=Q[i];
+  $('#line').innerHTML=q.line.map((w,k)=>`<button class="chip" data-k="${k}">${q.w[w]}</button>`).join('');
+  $('#pool').innerHTML=q.pool.map((w,k)=>`<button class="chip" data-k="${k}">${q.w[w]}</button>`).join('');
+  $('#line').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{q.pool.push(q.line.splice(+b.dataset.k,1)[0]);drawOrd()});
+  $('#pool').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{q.line.push(q.pool.splice(+b.dataset.k,1)[0]);drawOrd()});
+  const c=$('#chk');c.disabled=q.pool.length>0;c.onclick=()=>{
+    app.querySelectorAll('.chip').forEach(b=>b.disabled=true);c.disabled=true;
+    const ok=q.line.every((v,n)=>v===n);
+    done(ok,q.w.join(q.blk?' ۝ ':' '),q.line.map(v=>q.w[v]).join(q.blk?' ۝ ':' '));
+  };
+}
+function checkWr(){
+  const q=Q[i],ta=$('#ta');ta.readOnly=true;$('#chk').disabled=true;
+  const A=norm(q.a).split(' '),B=norm(ta.value).split(' ');
+  const L=Array.from({length:A.length+1},()=>Array(B.length+1).fill(0));
+  for(let x=1;x<=A.length;x++)for(let y=1;y<=B.length;y++)L[x][y]=A[x-1]===B[y-1]?L[x-1][y-1]+1:Math.max(L[x-1][y],L[x][y-1]);
+  const hit=new Set();for(let x=A.length,y=B.length;x&&y;){if(A[x-1]===B[y-1]){hit.add(x-1);x--;y--}else if(L[x-1][y]>=L[x][y-1])x--;else y--}
+  const score=L[A.length][B.length]/Math.max(A.length,B.length);
+  const orig=q.a.split(' ');
+  const marked=orig.map((w,n)=>hit.has(n)?w:`<span class="miss">${w}</span>`).join(' ');
+  done(score>=0.9,null,ta.value.trim(),`<p class="quran">${q.note?esc(q.note):marked}</p>${score<1?`<p>الكلمات المسطّرة باللون الأحمر لم تُكتب أو كُتبت بشكل مختلف. نسبة صحة كتابتك: ${Math.round(score*100)}٪</p>`:''}`);
+}
+function done(ok,correct,given,extra){
+  const q=Q[i];res.push({q,ok,correct:correct||q.note||q.a,given});
+  const fb=$('#fb');fb.className='fb show '+(ok?'ok':'no');
+  fb.innerHTML=`<h3>${ok?'أحسنت! إجابة صحيحة 🌟':'حاول مرة أخرى في المراجعة'}</h3>
+  ${!ok&&correct?`<p>الإجابة الصحيحة: <b class="${q.k==='ord'||q.quran?'quran':''}">${correct}</b></p>`:''}
+  ${extra||''}${q.ex?`<p>${q.ex}</p>`:''}
+  <button class="next" id="nx">${i+1<Q.length?'السؤال التالي ←':'عرض النتيجة'}</button>`;
+  $('#nx').onclick=()=>{i++;i<Q.length?show():result()};$('#nx').focus({preventScroll:true});
+  fb.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function result(){
+  const n=res.filter(r=>r.ok).length,p=Math.round(n/res.length*100);
+  const st=p>=90?3:p>=70?2:p>=50?1:0;
+  const msg=p>=90?'ممتاز! أنت مستعد للاختبار':p>=70?'جيد جداً! راجع الأخطاء القليلة':p>=50?'جيد، تحتاج إلى مراجعة أكثر':'لا بأس، راجع الدروس وحاول مرة أخرى';
+  const secs=S.map((s,k)=>{const r=res.filter(x=>x.q.si===k);return r.length?{s,n:r.filter(x=>x.ok).length,t:r.length}:null}).filter(Boolean);
+  const wrong=res.filter(r=>!r.ok);
+  app.innerHTML=`<div class="res"><div><p style="margin:0">${name?esc(name)+'، ':''}نتيجتك</p><div class="big">${n}/${res.length}</div>
+  <div class="stars" aria-label="${st} من 3 نجوم">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div><h2 style="font-size:24px">${msg}</h2></div>
+  <div class="rows">${secs.map(x=>`<div class="row"><span>${x.s.t}</span><div class="bar"><i style="width:${x.n/x.t*100}%;background:${x.s.c}"></i></div><span>${x.n}/${x.t}</span></div>`).join('')}</div></div>
+  ${wrong.length?`<div class="rev"><h2 style="font-size:24px">راجع هذه الأسئلة</h2><ol>${wrong.map(r=>`<li>${r.q.q}<br>الإجابة الصحيحة: <span class="a ${r.q.k==='ord'||r.q.k==='wr'||r.q.quran?'quran':''}">${r.correct}</span></li>`).join('')}</ol></div>`:''}
+  <div class="btns"><button class="go" id="again">إعادة الاختبار</button><button class="b2" id="home">اختيار محور آخر</button><button class="b2" id="cp">نسخ النتيجة</button></div>`;
+  $('#again').onclick=()=>{const only=new Set(Q.map(q=>q.si));begin(only.size===1?[...only][0]:null)};
+  $('#home').onclick=start;
+  $('#cp').onclick=async()=>{const t=`${name||'الطالب'} – اختبار ديني حياتي (الصف الثالث): ${n}/${res.length} (${p}٪)\n`+secs.map(x=>`${x.s.t}: ${x.n}/${x.t}`).join('\n');
+    try{await navigator.clipboard.writeText(t);$('#cp').textContent='تم النسخ ✔'}catch(e){$('#cp').textContent='تعذّر النسخ'}};
+}
+start();
+}
+</script>
+</body>
+</html>
