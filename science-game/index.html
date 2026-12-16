@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لعبة العلوم للصف الثالث</title>
+<meta name="claude:search" content="لعبة أسئلة تفاعلية في العلوم لطلاب الصف الثالث باللغة العربية: انتشار البذور، صفات الطيور، دورة حياة الضفدع، تغذية النبات وتكاثر الحيوانات، تصنيف الكائنات الحية وغير الحية، مخطط ألوان العيون، واختلاف الصفات بين الطلاب. الأسئلة باللون الأزرق والإجابات باللون الأخضر، مع رسومات ونقاط ونجوم في النهاية. تشبه مسابقة أو اختبارًا قصيرًا للأطفال.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#eef4ff,#0c1424);--card:light-dark(#ffffff,#152039);--ink:light-dark(#18223a,#e9effc);
+--q:light-dark(#1d4fd6,#93b4ff);--qbg:light-dark(#e7eeff,#1b2b57);
+--a:light-dark(#0b8a40,#55e092);--abg:light-dark(#e3f8ec,#0f2f20);
+--acc:#ff8a1f;--bad:#e0464b;--line:light-dark(#d6e0f2,#2b3a5e);--soft:light-dark(#f5f8ff,#1a2645);--band:#1d4fd6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Baloo Bhaijaan 2",Tahoma,"Segoe UI",sans-serif;overflow-x:clip}
+header{background:var(--band);color:#fff;padding:18px 16px 26px}
+.wrap{max-width:900px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:0;font-weight:800}
+.score{background:var(--acc);color:#2a1300;font-weight:800;border-radius:999px;padding:6px 18px;font-size:20px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;font-size:16px}
+.legend span{background:#fff;border-radius:999px;padding:3px 14px;font-weight:700}
+.legend .lq{color:#1d4fd6}.legend .la{color:#0b8a40}
+.dots{display:flex;gap:6px;margin-top:16px;flex-wrap:wrap}
+.dots i{flex:1 1 14px;height:10px;border-radius:5px;background:rgba(255,255,255,.28)}
+.dots i.ok{background:#55e092}.dots i.no{background:#ffb26b}.dots i.cur{outline:3px solid #fff}
+main{padding:0 12px 40px;margin-top:-14px}
+.card{background:var(--card);border-radius:22px;padding:20px;box-shadow:0 6px 24px rgba(20,40,100,.12);border:1px solid var(--line)}
+.sec{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:800;color:var(--acc);font-size:19px}
+.sec small{color:var(--ink);opacity:.7;font-weight:500;font-size:15px}
+.q{color:var(--q);background:var(--qbg);border-radius:16px;padding:12px 16px;font-size:clamp(20px,3.4vw,26px);font-weight:800;line-height:1.4;margin:10px 0 14px;border-inline-start:8px solid var(--q)}
+.fig{display:flex;justify-content:center;margin:6px 0 14px}
+.fig svg{width:100%;max-width:420px;height:auto}
+.fig svg.pic{max-width:230px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+button{font:inherit;cursor:pointer;min-height:48px;border-radius:14px}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.opt{background:var(--soft);color:var(--ink);border:2px solid var(--line);padding:8px 14px;font-weight:700;text-align:start}
+.opt:hover{border-color:var(--q)}
+.opt.right{background:var(--abg);border-color:var(--a);color:var(--a)}
+.opt.wrong{background:color-mix(in srgb,var(--bad) 14%,transparent);border-color:var(--bad);animation:shake .35s}
+@keyframes shake{25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
+.fb{min-height:30px;font-weight:800;margin-top:10px}
+.fb.good{color:var(--a)}.fb.bad{color:var(--bad)}
+.ans{display:none;color:var(--a);background:var(--abg);border:2px dashed var(--a);border-radius:16px;padding:12px 16px;font-weight:800;font-size:20px;margin-top:10px}
+.ans.show{display:block;animation:pop .3s}
+.ans b{display:block;font-size:15px;opacity:.85}
+@keyframes pop{from{transform:scale(.96);opacity:0}}
+.nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.nav button,.act{border:0;padding:8px 20px;font-weight:800}
+.next{background:var(--q);color:var(--card);margin-inline-start:auto}
+.prev{background:var(--soft);color:var(--ink);border:2px solid var(--line)!important}
+.reveal{background:var(--a);color:var(--card)}
+.check{background:var(--acc);color:#2a1300}
+.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.item{background:var(--soft);border:2px solid var(--line);border-radius:16px;padding:8px;text-align:center}
+.item .e{font-size:40px;line-height:1.2}
+.item .n{font-weight:800}
+.item .bs{display:flex;gap:6px;margin-top:6px}
+.item .bs button{flex:1;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;font-weight:700;min-height:44px;padding:0 4px}
+.item .bs button.on{background:var(--q);color:var(--card);border-color:var(--q)}
+.item.okk{border-color:var(--a);background:var(--abg)}.item.bad{border-color:var(--bad)}
+.chart{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:6px 10px;align-items:end;max-width:520px;margin:0 auto}
+.axis{display:flex;flex-direction:column-reverse;font-size:14px;opacity:.75;text-align:center}
+.axis span{height:30px;line-height:30px}
+.col{display:flex;flex-direction:column-reverse;gap:2px}
+.cell{height:28px;border-radius:6px;border:2px dashed var(--line);background:transparent;min-height:0;padding:0}
+.cell.f{border-style:solid}
+.col.edit .cell{cursor:pointer}.col.edit .cell:hover{border-color:var(--q)}
+.lab{text-align:center;font-weight:800;font-size:16px}
+.lab small{display:block;font-weight:500;opacity:.75}
+.tip{font-size:15px;opacity:.8;margin-top:8px;text-align:center}
+input[type=text]{font:inherit;font-size:18px;width:100%;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--soft);color:var(--ink);min-height:48px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row input{flex:1 1 220px}
+.end{text-align:center}
+.end h2{color:var(--q);font-size:clamp(30px,5vw,44px);margin:6px 0}
+.big{font-size:56px;font-weight:800;color:var(--acc);line-height:1}
+.stars svg{width:70px;height:70px;margin:0 4px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top"><h1>مغامرة العلوم – الصف الثالث</h1><div class="score" id="score">النقاط: ٠</div></div>
+  <div class="legend"><span class="lq">لون السؤال: أزرق</span><span class="la">لون الإجابة: أخضر</span></div>
+  <div class="dots" id="dots"></div>
+</div></header>
+<main><div class="wrap"><div class="card" id="card">جارٍ التحميل…</div></div></main>
+<script>
+{
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const f=x=>x.toFixed(1);
+
+/* ---------- رسومات ---------- */
+function dandelion(){let l='';for(let i=0;i<13;i++){const a=(-165+i*150/12)*Math.PI/180,x=60+Math.cos(a)*42,y=50+Math.sin(a)*42;l+=`<line x1="60" y1="50" x2="${f(x)}" y2="${f(y)}"/><circle cx="${f(x)}" cy="${f(y)}" r="2.6"/>`}
+return `<svg viewBox="0 0 120 120" class="pic" role="img" aria-label="بذرة الهندباء البرية"><g stroke="#8d99ad" stroke-width="1.4" fill="#cfd7e4">${l}</g><line x1="60" y1="50" x2="60" y2="96" stroke="#8a6a3a" stroke-width="2"/><ellipse cx="60" cy="104" rx="5" ry="11" fill="#7a5426"/></svg>`}
+function burr(){let s='';for(let i=0;i<18;i++){const a=i*20*Math.PI/180,c=Math.cos(a),n=Math.sin(a),x1=60+c*26,y1=60+n*26,x2=60+c*46,y2=60+n*46;s+=`<path d="M${f(x1)} ${f(y1)} L${f(x2)} ${f(y2)} Q${f(x2+c*4-n*2)} ${f(y2+n*4+c*2)} ${f(x2-n*6-c*3)} ${f(y2+c*6-n*3)}"/>`}
+return `<svg viewBox="0 0 120 120" class="pic" role="img" aria-label="بذرة شوكية لها خطاطيف"><g stroke="#6b4f1d" stroke-width="2.6" fill="none" stroke-linecap="round">${s}</g><circle cx="60" cy="60" r="28" fill="#9a7633"/><circle cx="52" cy="52" r="7" fill="#b8944e"/></svg>`}
+function coconut(){return `<svg viewBox="0 0 120 120" class="pic" role="img" aria-label="ثمرة جوز الهند"><ellipse cx="60" cy="60" rx="36" ry="42" fill="#6b3f1d"/><g stroke="#8c5a2e" stroke-width="2" fill="none"><path d="M40 30 q-8 30 4 62"/><path d="M60 20 v80"/><path d="M80 30 q8 30 -4 62"/></g><circle cx="50" cy="36" r="4.5" fill="#2e180a"/><circle cx="70" cy="36" r="4.5" fill="#2e180a"/><circle cx="60" cy="48" r="4.5" fill="#2e180a"/></svg>`}
+function berries(){const p=[[45,62],[66,58],[56,80],[78,78],[38,84],[60,100]];return `<svg viewBox="0 0 120 120" class="pic" role="img" aria-label="ثمار توت حمراء"><path d="M60 10 q-4 20 -14 40 M60 10 q6 22 18 36 M60 10 v48" stroke="#4e7a2a" stroke-width="2.5" fill="none"/><path d="M60 14 q-28 -10 -36 8 q20 8 36 -8z" fill="#3f9a3a"/><path d="M60 14 q26 -12 36 4 q-18 10 -36 -4z" fill="#4fb045"/>${p.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="12" fill="#d7263d"/><circle cx="${x-4}" cy="${y-4}" r="3" fill="#ff9aa6"/>`).join('')}</svg>`}
+function pea(){return `<svg viewBox="0 0 120 120" class="pic" role="img" aria-label="قرن بازلاء منفتح"><path d="M14 74 Q60 40 106 62 Q62 66 14 74z" fill="#4c9a2a"/><path d="M14 74 Q60 96 106 62 Q62 76 14 74z" fill="#6cbb3c"/><g fill="#9bd15a" stroke="#5f9a2c" stroke-width="1.5"><circle cx="40" cy="70" r="6"/><circle cx="56" cy="68" r="6"/><circle cx="34" cy="30" r="7"/><circle cx="70" cy="22" r="7"/><circle cx="96" cy="30" r="7"/></g><g stroke="#e08a1f" stroke-width="2.4" stroke-linecap="round"><path d="M42 40 l-4 -4"/><path d="M70 34 v-5"/><path d="M90 42 l4 -4"/></g></svg>`}
+function bird(x,y,s,body,head,beak,hooked,label){return `<g transform="translate(${x} ${y}) scale(${s})" aria-label="${label}"><path d="M-40 10 L-70 0 L-66 22z" fill="${body}"/><ellipse cx="0" cy="10" rx="44" ry="26" fill="${body}"/><path d="M-26 0 Q6 -18 30 6 Q4 30 -26 0z" fill="rgba(0,0,0,.22)"/><circle cx="38" cy="-14" r="18" fill="${head}"/><circle cx="44" cy="-18" r="3.4" fill="#111"/>${hooked?`<path d="M54 -18 Q74 -16 70 -2 Q66 -8 54 -8z" fill="${beak}"/>`:`<path d="M54 -16 L68 -12 L54 -8z" fill="${beak}"/>`}<g stroke="#d9a21b" stroke-width="4" stroke-linecap="round"><path d="M-4 34 v16 M10 34 v16"/></g></g>`}
+function birds(){return `<svg viewBox="0 0 420 210" role="img" aria-label="نسر وعصفور"><rect width="420" height="210" rx="18" fill="#cfe6ff"/><rect y="170" width="420" height="40" fill="#9bcf6a"/>${bird(130,110,1.55,'#5a3a1e','#f4f1ea','#f2b705',true,'نسر')}${bird(320,135,.8,'#a8763e','#7a5130','#3b3b3b',false,'عصفور')}<g font-family="inherit" font-size="20" font-weight="800" fill="#1d2b4a" text-anchor="middle"><text x="130" y="200">النسر</text><text x="320" y="200">العصفور</text></g></svg>`}
+
+/* دورة حياة الضفدع */
+const ST={egg:[200,92],tad:[308,200],let:[200,308],adu:[92,200]};
+function eggG(){let o='';[[-18,-10],[0,-14],[18,-8],[-24,8],[-6,6],[12,10],[28,10],[-10,22],[8,26]].forEach(([x,y])=>o+=`<circle cx="${x}" cy="${y}" r="9" fill="rgba(255,255,255,.75)" stroke="#7ba7c9"/><circle cx="${x}" cy="${y}" r="3.2" fill="#111"/>`);return o}
+const tadG=()=>`<ellipse cx="-12" cy="0" rx="16" ry="12" fill="#2b2b2b"/><path d="M2 0 q12 -12 22 0 t22 0" stroke="#2b2b2b" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="-20" cy="-4" r="2.5" fill="#fff"/>`;
+const letG=()=>`<path d="M14 6 q16 -2 30 8" stroke="#5c8f2f" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="0" cy="4" rx="20" ry="14" fill="#6fae3b"/><path d="M-8 14 l-14 12 M10 14 l10 14" stroke="#5c8f2f" stroke-width="5" stroke-linecap="round"/><circle cx="-12" cy="-8" r="6" fill="#6fae3b"/><circle cx="-13" cy="-9" r="2.6" fill="#111"/>`;
+const aduG=()=>`<ellipse cx="0" cy="6" rx="34" ry="24" fill="#3f9a35"/><path d="M-30 18 q-16 14 4 16 M30 18 q16 14 -4 16" stroke="#2f7a28" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="-14" cy="-16" r="11" fill="#3f9a35"/><circle cx="14" cy="-16" r="11" fill="#3f9a35"/><circle cx="-14" cy="-17" r="5" fill="#fff"/><circle cx="14" cy="-17" r="5" fill="#fff"/><circle cx="-14" cy="-17" r="2.6" fill="#111"/><circle cx="14" cy="-17" r="2.6" fill="#111"/><path d="M-12 10 q12 8 24 0" stroke="#1f5a1a" stroke-width="2.5" fill="none"/>`;
+function frog(hi){const g={egg:eggG(),tad:tadG(),let:letG(),adu:aduG()};
+let out=`<svg viewBox="0 0 400 400" role="img" aria-label="مخطط دورة حياة الضفدع"><circle cx="200" cy="200" r="190" fill="#d6ecfb"/><defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#ff8a1f"/></marker></defs><g stroke="#ff8a1f" stroke-width="6" fill="none" marker-end="url(#ar)"><path d="M262 104 Q300 122 304 136"/><path d="M296 262 Q280 300 264 304"/><path d="M138 296 Q100 280 96 264"/><path d="M104 138 Q120 100 136 96"/></g>`;
+for(const k in ST){const [x,y]=ST[k],on=!hi||hi===k;out+=`<g opacity="${on?1:.35}"><circle cx="${x}" cy="${y}" r="62" fill="#fff" stroke="${hi===k?'#ff8a1f':'#9cc3e6'}" stroke-width="${hi===k?8:3}"/><g transform="translate(${x} ${y})">${g[k]}</g></g>`}
+return out+'</svg>'}
+
+/* الطلاب */
+function kid(x,h,skin,hair,shirt,pants,long){const top=300-h,hy=top+24;return `<g><rect x="${x-14}" y="${300-h*0.38}" width="12" height="${h*0.38}" rx="5" fill="${pants}"/><rect x="${x+2}" y="${300-h*0.38}" width="12" height="${h*0.38}" rx="5" fill="${pants}"/><rect x="${x-22}" y="${hy+20}" width="44" height="${h*0.62-46}" rx="14" fill="${shirt}"/><rect x="${x-32}" y="${hy+26}" width="12" height="${h*0.3}" rx="6" fill="${skin}"/><rect x="${x+20}" y="${hy+26}" width="12" height="${h*0.3}" rx="6" fill="${skin}"/>${long?`<rect x="${x-24}" y="${hy-18}" width="48" height="46" rx="20" fill="${hair}"/>`:''}<circle cx="${x}" cy="${hy}" r="22" fill="${skin}"/><path d="M${x-23} ${hy-2} Q${x} ${hy-40} ${x+23} ${hy-2} Q${x} ${hy-16} ${x-23} ${hy-2}z" fill="${hair}"/><circle cx="${x-8}" cy="${hy+2}" r="2.6" fill="#111"/><circle cx="${x+8}" cy="${hy+2}" r="2.6" fill="#111"/><path d="M${x-7} ${hy+11} q7 6 14 0" stroke="#7a2e1e" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>`}
+function kids(){return `<svg viewBox="0 0 420 320" role="img" aria-label="أربعة طلاب مختلفين في الطول ولون الشعر والبشرة"><rect width="420" height="320" rx="18" fill="#fff3d6"/><rect y="296" width="420" height="24" fill="#e6c48a"/>${kid(70,230,'#f1c9a5','#2a1a10','#2f7de1','#24365c',false)}${kid(165,190,'#c98a5a','#111','#e8563f','#3a3a3a',true)}${kid(260,250,'#8d5a3b','#3b2416','#3fae5b','#2a2f45',false)}${kid(352,170,'#f6d7b8','#c9861f','#9b5de5','#24365c',true)}<text x="210" y="32" text-anchor="middle" font-size="20" font-weight="800" fill="#7a4a00">ناصر وزملاؤه في الصف</text></svg>`}
+function star(on){return `<svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z" fill="${on?'#ffb21f':'#cfd6e4'}"/></svg>`}
+
+/* ---------- الأسئلة ---------- */
+const SEED=['الرياح','الماء','الحيوانات','انفجار الثمرة'];
+const STAGE=['البيض','الشرغوف (أبو ذنيبة)','الضفدع الصغير','الضفدع البالغ'];
+const STAGEANS={egg:'مرحلة البيض: تضع أنثى الضفدع البيض في الماء على شكل كتلة هلامية.',tad:'مرحلة الشرغوف (أبو ذنيبة): يفقس من البيضة، له ذيل ويعيش في الماء ويتنفس بالخياشيم.',let:'مرحلة الضفدع الصغير: تنمو له أرجل ويبدأ ذيله بالاختفاء.',adu:'مرحلة الضفدع البالغ: ليس له ذيل، يعيش في الماء وعلى اليابسة، ويضع البيض فتبدأ الدورة من جديد.'};
+const STAGEIDX={egg:0,tad:1,let:2,adu:3};
+const P=[
+ {s:'السؤال الأول: انتشار البذور',t:'mc',q:'انظر إلى بذرة الهندباء البرية. كيف تنتشر؟',img:dandelion(),o:SEED,c:0,a:'تنتشر بالرياح؛ لأن لها شعيرات خفيفة تشبه المظلة تحملها الرياح بعيدًا.'},
+ {s:'السؤال الأول: انتشار البذور',t:'mc',q:'هذه بذرة لها خطاطيف صغيرة. كيف تنتشر؟',img:burr(),o:SEED,c:2,a:'تنتشر بالحيوانات؛ تلتصق خطاطيفها بفراء الحيوانات فتنقلها إلى أماكن بعيدة.'},
+ {s:'السؤال الأول: انتشار البذور',t:'mc',q:'كيف تنتشر ثمرة جوز الهند؟',img:coconut(),o:SEED,c:1,a:'تنتشر بالماء؛ لأنها خفيفة وتطفو على سطح الماء فينقلها إلى شواطئ بعيدة.'},
+ {s:'السؤال الأول: انتشار البذور',t:'mc',q:'كيف تنتشر بذور ثمار التوت؟',img:berries(),o:SEED,c:2,a:'تنتشر بالحيوانات؛ تأكل الطيور الثمار ثم تخرج البذور في أماكن أخرى.'},
+ {s:'السؤال الأول: انتشار البذور',t:'mc',q:'كيف تنتشر بذور البازلاء؟',img:pea(),o:SEED,c:3,a:'تنتشر بانفجار الثمرة؛ يجف القرن وينفتح بقوة فيقذف البذور بعيدًا.'},
+ {s:'السؤال الثاني: صفة مشتركة',t:'mc',q:'النسر والعصفور لهما صفة مشتركة. ما هي؟',img:birds(),o:['لهما ريش وأجنحة ومنقار','لهما الحجم نفسه','يلدان صغارًا ويرضعانها','يعيشان في الماء'],c:0,a:'كلاهما من الطيور: جسمهما مغطى بالريش، ولهما جناحان ومنقار، ويتكاثران بوضع البيض.'},
+ {s:'السؤال الثالث: دورة حياة الضفدع',t:'mc',q:'ماذا يسمى هذا المخطط؟',img:frog(),o:['دورة حياة الضفدع','سلسلة غذائية','انتشار البذور','دورة حياة النبات'],c:0,a:'يسمى دورة حياة الضفدع: البيض ← الشرغوف (أبو ذنيبة) ← الضفدع الصغير ← الضفدع البالغ.'},
+ ...['tad','adu','egg','let'].map(k=>({s:'السؤال الثالث: دورة حياة الضفدع',t:'mc',q:'أي مرحلة من دورة حياة الضفدع تشير إليها الدائرة البرتقالية؟',img:frog(k),o:STAGE,c:STAGEIDX[k],a:STAGEANS[k]})),
+ {s:'السؤال الرابع: الغذاء والتكاثر',t:'mc',q:'من أين تحصل النباتات الخضراء على غذائها؟',o:['تصنع غذاءها بنفسها باستخدام ضوء الشمس والماء والهواء','تأكل الحشرات الصغيرة','تحصل عليه من الحيوانات','تأخذ الطعام جاهزًا من التربة فقط'],c:0,a:'تصنع النباتات الخضراء غذاءها بنفسها في أوراقها، باستخدام ضوء الشمس والماء (من التربة) والهواء.'},
+ {s:'السؤال الرابع: الغذاء والتكاثر',t:'mc',q:'كيف تتكاثر الدلافين؟',o:['تلد صغارًا وترضعها الحليب','تضع البيض في الماء','تتكاثر بالبذور','تنقسم إلى قسمين'],c:0,a:'الدلافين من الثدييات: تلد صغارًا حية وترضعها الحليب.'},
+ {s:'السؤال الرابع: الغذاء والتكاثر',t:'mc',q:'هل جميع الحيوانات تتكاثر بالطريقة نفسها؟',o:['لا، بعضها يضع البيض وبعضها يلد','نعم، جميعها تضع البيض','نعم، جميعها تلد'],c:0,a:'لا. بعض الحيوانات تضع البيض مثل الطيور والضفادع والأسماك، وبعضها يلد صغارًا مثل الدلافين والقطط والإنسان.'},
+ {s:'السؤال الخامس: الكائنات الحية',t:'sort',q:'صنّف ما يلي إلى كائنات حية وأشياء غير حية.',items:[['🐈','قطة',1],['🪨','حجر',0],['🌳','شجرة',1],['🚗','سيارة',0],['🐟','سمكة',1],['🪑','كرسي',0],['🌹','وردة',1],['⚽','كرة',0],['🦋','فراشة',1],['💧','ماء',0],['👦','طفل',1],['✏️','قلم',0]],a:'كائنات حية: القطة، الشجرة، السمكة، الوردة، الفراشة، الطفل (تتغذى وتنمو وتتنفس وتتكاثر).<br>أشياء غير حية: الحجر، السيارة، الكرسي، الكرة، الماء، القلم.'},
+ {s:'السؤال السادس: مخطط ألوان العيون',t:'chart',q:'إذا علمت أن عدد الطلاب الذين لون عيونهم أزرق هو ٦، ارسم ذلك في المخطط.',a:'يُلوَّن عمود اللون الأزرق حتى الرقم ٦ (ستة مربعات).'},
+ {s:'السؤال السادس: مخطط ألوان العيون',t:'mc',chartView:true,q:'من خلال المخطط، ما لون العيون الأكثر شيوعًا بين الطلاب؟',o:['البني','الأسود','الأخضر','الأزرق'],c:0,a:'اللون البني هو الأكثر شيوعًا؛ لأن عموده هو الأطول (٩ طلاب).'},
+ {s:'السؤال السابع: الاختلاف بين الطلاب',t:'mc',q:'يقول ناصر: «الطلاب في صفنا مختلفون». هل ما يقوله صحيح أم خطأ؟',img:kids(),o:['صحيح','خطأ'],c:0,a:'صحيح؛ فكل شخص يختلف عن غيره في صفاته.'},
+ {s:'السؤال السابع: الاختلاف بين الطلاب',t:'text',q:'اذكر صفة واحدة يختلف فيها الطلاب.',img:kids(),a:'مثل: الطول، لون الشعر، لون العيون، لون البشرة، حجم القدم.'}
+];
+const EYES=[['البني','#7b4a2a',9],['الأسود','#222',7],['الأخضر','#2f9e44',2],['الأزرق','#2b7bdc',0]];
+
+/* ---------- الحالة ---------- */
+let i=0;const R=P.map(()=>({tried:false,done:null,blue:0,sel:{}}));
+const card=document.getElementById('card'),dots=document.getElementById('dots'),scoreEl=document.getElementById('score');
+let ac;function beep(ok){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.type='triangle';const t=ac.currentTime;
+if(ok){o.frequency.setValueAtTime(660,t);o.frequency.setValueAtTime(880,t+.12)}else o.frequency.setValueAtTime(200,t);
+g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.start(t);o.stop(t+.32)}catch(e){}}
+const score=()=>R.filter(r=>r.done==='ok').length;
+function head(){scoreEl.textContent='النقاط: '+ar(score())+' من '+ar(P.length);
+dots.innerHTML=P.map((_,k)=>`<i class="${R[k].done==='ok'?'ok':R[k].done?'no':''}${k===i?' cur':''}"></i>`).join('')}
+function settle(ok){const r=R[i];if(r.done)return;r.done=ok&&!r.tried?'ok':'shown';r.tried=true;head()}
+
+function chartHTML(edit,blue){const rows=[...Array(10)].map((_,k)=>`<span>${ar(k+1)}</span>`).join('');
+return `<div class="chart"><div class="axis">${rows}</div>${EYES.map(([n,c,v],k)=>{const val=k===3?blue:v,ed=edit&&k===3;
+return `<div class="col${ed?' edit':''}">${[...Array(10)].map((_,j)=>`<${ed?'button':'div'} class="cell${j<val?' f':''}" ${ed?`data-v="${j+1}" aria-label="${ar(j+1)}"`:''} style="${j<val?`background:${c};border-color:${c}`:''}"></${ed?'button':'div'}>`).join('')}</div>`}).join('')}
+<div></div>${EYES.map(([n,c,v],k)=>`<div class="lab" style="color:${c==='#222'?'inherit':c}">${n}<small>العدد: ${ar(k===3?blue:v)}</small></div>`).join('')}</div>`}
+
+function render(){
+ if(i>=P.length)return finish();
+ const p=P[i],r=R[i];head();
+ let body='';
+ if(p.img)body+=`<div class="fig">${p.img}</div>`;
+ if(p.chartView)body+=chartHTML(false,6);
+ if(p.t==='mc')body+=`<div class="opts">${p.o.map((o,k)=>`<button class="opt${r.done&&k===p.c?' right':''}" data-k="${k}">${o}</button>`).join('')}</div>`;
+ if(p.t==='sort')body+=`<div class="items">${p.items.map(([e,n],k)=>`<div class="item" id="it${k}"><div class="e" aria-hidden="true">${e}</div><div class="n">${n}</div><div class="bs"><button data-i="${k}" data-v="1" class="${r.sel[k]===1?'on':''}">حي</button><button data-i="${k}" data-v="0" class="${r.sel[k]===0?'on':''}">غير حي</button></div></div>`).join('')}</div><div class="nav"><button class="act check" id="chk">تحقق من التصنيف</button></div>`;
+ if(p.t==='chart')body+=`<div id="ch">${chartHTML(true,r.blue)}</div><p class="tip">اضغط على المربعات في عمود «الأزرق» لتلوينه.</p><div class="nav"><button class="act check" id="chk">تحقق من الرسم</button></div>`;
+ if(p.t==='text')body+=`<form class="row" id="tf"><input type="text" id="ti" placeholder="اكتب الصفة هنا…" autocomplete="off"><button class="act check">تحقق</button></form>`;
+ card.innerHTML=`<div class="sec">${p.s}<small>${ar(i+1)} من ${ar(P.length)}</small></div><div class="q">${p.q}</div>${body}
+ <div class="fb" id="fb" aria-live="polite"></div><div class="ans${r.done?' show':''}" id="ans"><b>الإجابة الصحيحة</b>${p.a}</div>
+ <div class="nav"><button class="prev" id="prev" ${i?'':'disabled'}>السابق</button><button class="act reveal" id="rev">أظهر الإجابة</button><button class="next" id="next">${i===P.length-1?'النتيجة':'التالي'}</button></div>`;
+ const fb=document.getElementById('fb'),ans=document.getElementById('ans');
+ const good=m=>{fb.className='fb good';fb.textContent=m||'أحسنت! إجابة صحيحة';ans.classList.add('show');beep(1)};
+ const bad=m=>{fb.className='fb bad';fb.textContent=m||'حاول مرة أخرى';beep(0)};
+ document.getElementById('prev').onclick=()=>{i--;render()};
+ document.getElementById('next').onclick=()=>{i++;render()};
+ document.getElementById('rev').onclick=()=>{settle(false);ans.classList.add('show');
+   if(p.t==='mc')card.querySelector(`.opt[data-k="${p.c}"]`).classList.add('right');
+   if(p.t==='sort')p.items.forEach((it,k)=>{r.sel[k]=it[2];const el=document.getElementById('it'+k);el.className='item okk';el.querySelectorAll('.bs button').forEach(b=>b.classList.toggle('on',+b.dataset.v===it[2]))});
+   if(p.t==='chart'){r.blue=6;document.getElementById('ch').innerHTML=chartHTML(true,6);bindChart()}};
+ if(p.t==='mc')card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;
+   if(k===p.c){b.classList.add('right');settle(true);good()}else{b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');r.tried=true;bad()}});
+ if(p.t==='sort'){card.querySelectorAll('.bs button').forEach(b=>b.onclick=()=>{const k=+b.dataset.i;r.sel[k]=+b.dataset.v;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));document.getElementById('it'+k).className='item'});
+   document.getElementById('chk').onclick=()=>{let miss=0,wrong=0;p.items.forEach((it,k)=>{const el=document.getElementById('it'+k);if(r.sel[k]===undefined){miss++;el.className='item'}else if(r.sel[k]===it[2])el.className='item okk';else{wrong++;el.className='item bad'}});
+     if(miss)return bad('صنّف جميع الأشياء أولًا (بقي '+ar(miss)+')');
+     if(wrong){r.tried=true;bad('يوجد '+ar(wrong)+' خطأ – صحّح البطاقات الحمراء')}else{settle(true);good()}}}
+ function bindChart(){card.querySelectorAll('.col.edit .cell').forEach(c=>c.onclick=()=>{const v=+c.dataset.v;r.blue=r.blue===v?v-1:v;document.getElementById('ch').innerHTML=chartHTML(true,r.blue);bindChart();beep(1)})}
+ if(p.t==='chart'){bindChart();document.getElementById('chk').onclick=()=>{if(r.blue===6){settle(true);good('أحسنت! رسمت ٦ مربعات للون الأزرق')}else{r.tried=true;bad('عدد المربعات '+ar(r.blue)+'، والمطلوب ٦. حاول مرة أخرى')}}}
+ if(p.t==='text')document.getElementById('tf').onsubmit=e=>{e.preventDefault();const v=document.getElementById('ti').value.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
+   if(!v.trim())return bad('اكتب صفة أولًا');
+   if(/طول|طويل|قصير|شعر|عين|عيون|بشره|جلد|بشر|وزن|سمين|نحيف|قدم|وجه|حجم|صوت|انف|اذن|اصابع|يد|بصم|لون/.test(v)){settle(true);good('أحسنت! «'+document.getElementById('ti').value.trim()+'» صفة يختلف فيها الطلاب')}else{r.tried=true;bad('فكّر في شيء نراه في أجسامنا، مثل الشعر أو الطول')}};
+ card.querySelector('.q').scrollIntoView({block:'nearest'});
+}
+function finish(){i=P.length;head();const s=score(),n=P.length,st=s>=n*.85?3:s>=n*.55?2:s>0?1:0;
+ card.innerHTML=`<div class="end"><h2>${st===3?'ممتاز! أنت عالم صغير':st===2?'أحسنت! عمل رائع':'جيد! حاول مرة أخرى'}</h2><div class="stars">${[0,1,2].map(k=>star(k<st)).join('')}</div><p class="big">${ar(s)} من ${ar(n)}</p><p>عدد الإجابات الصحيحة من المحاولة الأولى</p>
+ <div class="nav" style="justify-content:center"><button class="prev" id="rv">مراجعة الأسئلة</button><button class="next" style="margin:0" id="rs">العب من جديد</button></div></div>`;
+ document.getElementById('rv').onclick=()=>{i=0;render()};
+ document.getElementById('rs').onclick=()=>{R.forEach(r=>{r.tried=false;r.done=null;r.blue=0;r.sel={}});i=0;render()};
+}
+render();
+}
+</script>
+</body>
+</html>
