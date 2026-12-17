@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>العلاقات بين الجمل</title>
+<meta name="claude:search" content="درس تفاعلي باللغة العربية عن العلاقات بين الجمل: السببية والتعليلية والتفصيل بعد الإجمال والإجمال بعد التفصيل والتوضيحية. يقرأ الطالب البطاقات ويكشف الأمثلة والكلمات المفتاحية ويحل تدريبًا سريعًا، ثم يلعب مسابقة من ثلاث جولات بمؤقت ونقاط ودرجة من عشرين، ويشاهد فيديو شرح قصير. تصميم مدرسي مرح بألوان صفراء وبنفسجية يشبه القصص المصورة وأوراق العمل.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff8e4,#1c1230);--card:light-dark(#ffffff,#2a1d44);--ink:light-dark(#2e1a47,#fff1d6);--soft:light-dark(#6b5a80,#cbb9e6);
+--sun:light-dark(#ffc93c,#e0a81c);--plum:light-dark(#4a2a6b,#b99be0);--coral:#ff6b5a;--ok:#1fa67a;--bad:#e2483d;--line:light-dark(#ecdcb4,#43305f);
+--sab:#f39a3d;--ta:#9b6fd6;--taf:#20a98c;--ij:#3d8fe0;--taw:#e8577a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo Bhaijaan 2",Tajawal,sans-serif;line-height:1.15;margin:0}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:8px 18px;font-weight:700}
+button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:var(--plum);color:#fff}
+nav .wrap{display:flex;gap:8px;align-items:center;padding-block:8px;flex-wrap:wrap}
+nav b{font-family:"Baloo Bhaijaan 2";font-size:20px;margin-inline-end:auto}
+nav a{color:#fff;text-decoration:none;padding:8px 16px;border-radius:999px;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+nav a[aria-current=page]{background:var(--sun);color:#2e1a47}
+@media (prefers-color-scheme:dark){nav{color:#1c1230}nav a{color:#1c1230}}
+:root[data-theme=dark] nav,:root[data-theme=dark] nav a{color:#1c1230}:root[data-theme=light] nav,:root[data-theme=light] nav a{color:#fff}
+:root[data-theme=light] nav a[aria-current=page]{color:#2e1a47}
+.view{display:none}.view.on{display:block}
+/* hero */
+.hero{background:var(--sun);color:#2e1a47;border-bottom:4px solid #2e1a47}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center;padding-block:34px}
+.hero h1{font-size:clamp(40px,7vw,68px)}
+.hero p{font-size:19px;margin:10px 0 18px;max-width:34em}
+.hero .by{display:inline-block;background:#fff;border:3px solid #2e1a47;border-radius:16px;padding:6px 16px;font-weight:700}
+.hero .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.b1{background:#2e1a47;color:#fff}.b2{background:#fff;color:#2e1a47;border:3px solid #2e1a47}
+.hero svg{width:100%;max-height:340px}
+@media(max-width:720px){.hero .wrap{grid-template-columns:1fr}.hero svg{max-height:230px;order:-1}}
+section{padding-block:34px}
+.sec-h{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.sec-h h2{font-size:clamp(28px,4vw,40px)}
+.num{width:42px;height:42px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.bubble{background:var(--card);border:3px solid var(--ink);border-radius:22px;padding:14px 20px;position:relative;font-weight:700;font-size:19px}
+.story{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.girls{display:flex;gap:4px}.girls svg{width:70px;height:90px}
+@media(max-width:600px){.story{grid-template-columns:1fr}}
+/* relation cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.rel{background:var(--card);border:3px solid var(--ink);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.rel header{background:var(--c);color:#fff;padding:14px 18px}
+.rel header h3{font-size:26px}
+.flow{display:flex;align-items:center;gap:8px;margin-top:6px;font-weight:800;flex-wrap:wrap}
+.flow span{background:#ffffff33;border-radius:10px;padding:2px 10px}
+.flow i{font-style:normal;animation:nudge 1.4s infinite}
+@keyframes nudge{50%{transform:translateX(-6px)}}
+.rel .body{padding:14px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.ex{background:var(--bg);border-radius:14px;padding:10px 14px;border-inline-start:6px solid var(--c);font-weight:500}
+.ex mark{background:transparent;color:inherit;transition:.3s;border-radius:6px;padding:0 3px}
+.show-k .ex mark{background:var(--c);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:2px solid var(--c);border-radius:999px;padding:2px 12px;font-weight:700;font-size:15px}
+.tip{font-size:15px;color:var(--soft)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.sm{background:var(--c);color:#fff;font-size:15px;padding:6px 14px}
+.sm.ghost{background:transparent;color:var(--ink);border:2px solid var(--c)}
+/* sort activity */
+.sort{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.box{border:3px dashed var(--c);border-radius:14px;padding:8px;min-height:84px}
+.box h4{margin:0 0 6px;font-size:16px}
+.pool{display:flex;gap:6px;flex-wrap:wrap}
+.tok{background:var(--bg);border:2px solid var(--ink);border-radius:10px;padding:4px 12px;min-height:40px;font-weight:700}
+.tok.sel{background:var(--sun);color:#2e1a47}
+.tok.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,transparent)}
+.tok.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,transparent)}
+/* training */
+.train{background:var(--card);border:3px solid var(--ink);border-radius:22px;padding:16px 20px}
+.tq{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:10px;align-items:center;padding-block:12px;border-bottom:2px dashed var(--line)}
+.tq:last-of-type{border:0}
+.tq select{min-height:44px;font-size:16px;border-radius:12px;border:2px solid var(--ink);background:var(--bg);padding:4px 8px}
+.tq .fb{grid-column:1/-1;font-size:15px;display:none}
+.tq.done .fb{display:block}
+.tq.right select{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--bg))}
+.tq.no select{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,var(--bg))}
+@media(max-width:600px){.tq{grid-template-columns:1fr}}
+.result{font-weight:800;font-size:20px}
+/* exam */
+.exam{display:grid;gap:10px}
+.eq{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.eq p{margin:0;flex:1 1 300px}
+.ans{font-weight:800;padding:4px 12px;border-radius:10px;color:#fff;background:var(--c)}
+/* summary */
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.key{border-radius:20px;padding:18px;border:3px solid var(--ink);font-weight:700;font-size:18px;background:var(--card)}
+.key b{display:block;font-family:"Baloo Bhaijaan 2";font-size:44px;color:var(--coral);line-height:1}
+.closing{background:var(--plum);color:#fff;text-align:center;padding-block:40px}
+:root[data-theme=dark] .closing{color:#1c1230}
+@media (prefers-color-scheme:dark){.closing{color:#1c1230}}
+:root[data-theme=light] .closing{color:#fff}
+.closing h2{font-size:clamp(28px,5vw,44px)}
+/* game */
+.arena{max-width:860px;margin:24px auto;background:var(--card);border:4px solid var(--ink);border-radius:26px;overflow:hidden}
+.hud{background:var(--plum);color:#fff;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center;padding:10px 6px}
+:root[data-theme=dark] .hud{color:#1c1230}
+.hud div{font-size:13px}.hud b{display:block;font-size:24px;font-family:"Baloo Bhaijaan 2"}
+.bar{height:10px;background:var(--line)}.bar i{display:block;height:100%;background:var(--coral);transition:width .4s}
+.stage{padding:22px}
+.round{display:inline-block;background:var(--sun);color:#2e1a47;border-radius:999px;padding:2px 14px;font-weight:800;font-size:15px}
+.q{font-size:clamp(20px,3vw,26px);font-weight:700;margin:14px 0;line-height:1.6}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.opt{background:var(--bg);border:3px solid var(--c,var(--ink));text-align:start;font-size:18px}
+.opt:hover{transform:translateY(-2px)}
+.opt.good{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.word{background:var(--bg);border:3px solid var(--ink);font-size:20px;padding:6px 14px}
+.word.good{background:var(--ok);color:#fff;border-color:var(--ok)}.word.wrong{background:var(--bad);color:#fff;border-color:var(--bad)}
+.timer{display:flex;align-items:center;gap:10px;margin-top:8px}
+.timer .t{flex:1;height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.timer .t i{display:block;height:100%;background:var(--ok);transition:width 1s linear}
+.timer .t i.low{background:var(--bad)}
+.why{margin-top:14px;padding:12px 16px;border-radius:14px;background:var(--bg);font-weight:500;display:none}
+.why.on{display:block}
+.next{background:var(--coral);color:#fff;margin-top:14px;font-size:19px}
+.pop{position:fixed;inset-inline-start:50%;top:40%;transform:translateX(50%);font:800 40px "Baloo Bhaijaan 2";color:var(--ok);pointer-events:none;animation:up 1s forwards;z-index:50}
+[dir=rtl] .pop{transform:translateX(50%)}
+@keyframes up{to{opacity:0;top:28%}}
+.start{text-align:center}
+.start input{min-height:48px;font-size:18px;border:3px solid var(--ink);border-radius:14px;padding:6px 14px;background:var(--bg);width:min(100%,320px)}
+.rounds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:18px 0;text-align:start}
+.rounds div{background:var(--bg);border-radius:16px;padding:12px;border:2px solid var(--line)}
+.big{font:800 clamp(56px,10vw,88px)/1 "Baloo Bhaijaan 2";color:var(--coral)}
+.stars{font-size:46px;letter-spacing:6px;color:var(--sun)}
+.stars .off{color:var(--line)}
+.review{text-align:start;display:grid;gap:8px;margin-top:16px}
+.review div{padding:8px 12px;border-radius:12px;background:var(--bg);border-inline-start:6px solid var(--bad);font-size:15px}
+.board{text-align:start;margin-top:16px}
+.board ol{margin:6px 0;padding-inline-start:24px}
+/* video */
+.vid{max-width:960px;margin:24px auto}
+video{width:100%;border-radius:20px;border:4px solid var(--ink);background:#000;display:block}
+.chap{display:grid;gap:8px;margin-top:16px}
+.chap button{background:var(--card);border:2px solid var(--line);text-align:start;display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;font-weight:500}
+.chap button b{font-weight:800}
+.chap button.on{border-color:var(--coral);background:color-mix(in srgb,var(--coral) 12%,var(--card))}
+.chap small{display:block;color:var(--soft);font-size:15px}
+.mute{background:transparent;color:inherit;border:2px solid currentColor;padding:4px 12px;min-height:40px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>العلاقات بين الجمل</b>
+<a href="#lesson" data-v="lesson">الدرس التفاعلي</a><a href="#game" data-v="game">اللعبة</a><a href="#video" data-v="video">فيديو الشرح</a>
+<button class="mute" id="mute" aria-pressed="false">الصوت: يعمل</button></div></nav>
+
+<!-- ================= LESSON ================= -->
+<main id="v-lesson" class="view">
+<header class="hero"><div class="wrap">
+<div>
+<h1>العلاقات بين الجمل</h1>
+<p>قصة نتعلم منها لنفهم الجمل جيدًا: كيف ترتبط الجملة بالجملة؟ ومتى تكون سببًا أو نتيجة أو شرحًا أو تفصيلًا؟</p>
+<span class="by">إعداد المعلمة الأولى: أ. وفاء السناني</span>
+<div class="btns"><a href="#story"><button class="b1" tabindex="-1">ابدأ الدرس</button></a><a href="#game"><button class="b2" tabindex="-1">العب واختبر نفسك</button></a><a href="#video"><button class="b2" tabindex="-1">شاهد الشرح</button></a></div>
+</div>
+<svg viewBox="0 0 320 300" role="img" aria-label="معلمة صغيرة تحمل كتابًا">
+<circle cx="160" cy="150" r="140" fill="#fff" opacity=".55"/>
+<path d="M88 120 Q80 250 110 280 L210 280 Q240 250 232 120 Z" fill="#3a2418"/>
+<rect x="112" y="190" width="96" height="100" rx="30" fill="#e8823e"/>
+<rect x="132" y="188" width="56" height="60" rx="8" fill="#fff"/>
+<circle cx="160" cy="130" r="58" fill="#ffd9b8"/>
+<path d="M100 130 Q100 62 160 62 Q222 62 220 132 Q200 96 160 98 Q122 96 100 130Z" fill="#3a2418"/>
+<ellipse cx="140" cy="135" rx="7" ry="10" fill="#2e1a47"/><ellipse cx="180" cy="135" rx="7" ry="10" fill="#2e1a47"/>
+<circle cx="142" cy="131" r="3" fill="#fff"/><circle cx="182" cy="131" r="3" fill="#fff"/>
+<circle cx="126" cy="152" r="8" fill="#ff9c8a" opacity=".6"/><circle cx="194" cy="152" r="8" fill="#ff9c8a" opacity=".6"/>
+<path d="M146 160 Q160 174 174 160" stroke="#2e1a47" stroke-width="4" fill="#ff6b5a" stroke-linecap="round"/>
+<path d="M196 76 l22 -12 l-4 22z M196 76 l24 10 l-22 8z" fill="#ff6b5a"/>
+<rect x="128" y="226" width="64" height="44" rx="6" fill="#2f8f6f" transform="rotate(-8 160 248)"/>
+<text x="160" y="255" text-anchor="middle" font-size="13" fill="#fff" font-weight="700" transform="rotate(-8 160 248)">لغتي</text>
+</svg>
+</div></header>
+
+<section id="story"><div class="wrap">
+<div class="sec-h"><span class="num">1</span><h2>بداية القصة</h2></div>
+<div class="story">
+<div class="girls" aria-hidden="true" id="girls"></div>
+<div><p style="margin:0 0 10px">في يوم من الأيام، اجتمعت صديقات سارة للتعلم عن العلاقات بين الجمل...</p>
+<div class="bubble">لنكتشف معًا كيف ترتبط الجمل ببعضها! اضغطي على «أظهر الكلمات المفتاحية» في كل بطاقة، واستمعي للمثال.</div></div>
+</div></div></section>
+
+<section id="rels"><div class="wrap">
+<div class="sec-h"><span class="num">2</span><h2>أنواع العلاقات الخمس</h2></div>
+<div class="grid" id="relGrid"></div>
+</div></section>
+
+<section id="sort"><div class="wrap">
+<div class="sec-h"><span class="num">3</span><h2>نشاط: رتّب الإجمال والتفصيل</h2></div>
+<div class="train" style="--c:var(--ij)">
+<p style="margin-top:0">«التفاح والبرتقال والموز فواكه مفيدة.» اضغط على البطاقة ثم على الصندوق المناسب.</p>
+<div class="pool" id="pool"></div>
+<div class="sort" style="margin-top:12px">
+<div class="box" data-b="d" tabindex="0" role="button"><h4>تفاصيل</h4><div class="pool"></div></div>
+<div class="box" data-b="i" tabindex="0" role="button"><h4>إجمال</h4><div class="pool"></div></div>
+</div>
+<div class="row" style="margin-top:12px"><button class="sm" id="sortCheck" style="--c:var(--ij);background:var(--ij)">تحقق</button><button class="sm ghost" id="sortReset" style="--c:var(--ij)">أعد</button><span class="result" id="sortRes" aria-live="polite"></span></div>
+</div></div></section>
+
+<section id="train"><div class="wrap">
+<div class="sec-h"><span class="num">4</span><h2>تدريب سريع: حدّد العلاقة</h2></div>
+<div class="train"><div id="trainList"></div>
+<div class="row" style="margin-top:12px;align-items:center"><button class="sm" id="trainCheck" style="background:var(--coral)">صحّح إجاباتي</button><button class="sm ghost" id="trainReset" style="--c:var(--coral)">ابدأ من جديد</button><span class="result" id="trainRes" aria-live="polite"></span></div>
+</div></div></section>
+
+<section id="exam"><div class="wrap">
+<div class="sec-h"><span class="num">5</span><h2>نماذج من أسئلة الاختبارات</h2></div>
+<p style="margin-top:0">فكّر في العلاقة أولًا، ثم اكشف الإجابة.</p>
+<div class="exam" id="examList"></div>
+</div></section>
+
+<section id="summary"><div class="wrap">
+<div class="sec-h"><span class="num">6</span><h2>ملخص أهم النقاط</h2></div>
+<div class="keys">
+<div class="key"><b>١</b>افهم معنى الجملتين، فالفهم هو المفتاح الأول للحل.</div>
+<div class="key"><b>٢</b>لا تُهمل علامات الترقيم؛ فهي المفتاح الثاني للحل.</div>
+<div class="key"><b>٣</b>احفظ الكلمات المفتاحية لكل علاقة، فهي المفتاح الثالث للحل.</div>
+</div></div></section>
+
+<div class="closing"><div class="wrap">
+<h2>لقد تعلمنا اليوم معًا أن الجمل ترتبط بعلاقات جميلة!</h2>
+<p>استمروا في التعلم والاكتشاف</p>
+<a href="#game"><button class="b2" tabindex="-1" style="background:var(--sun);border-color:var(--sun);color:#2e1a47">انتقل إلى اللعبة</button></a>
+</div></div>
+</main>
+
+<!-- ================= GAME ================= -->
+<main id="v-game" class="view"><div class="wrap">
+<div class="arena">
+<div class="hud"><div>النقاط<b id="hScore">0</b></div><div>الصحيح<b id="hRight">0</b></div><div>سلسلة<b id="hStreak">0</b></div><div>السؤال<b id="hQ">0/20</b></div></div>
+<div class="bar"><i id="hBar" style="width:0"></i></div>
+<div class="stage" id="stage"></div>
+</div>
+</div></main>
+
+<!-- ================= VIDEO ================= -->
+<main id="v-video" class="view"><div class="wrap vid">
+<div class="sec-h" style="margin-top:10px"><h2>فيديو شرح الدرس</h2></div>
+<video id="vid" src="video.mp4" controls playsinline preload="metadata"></video>
+<div class="row" style="margin-top:12px;align-items:center">
+<button class="sm" id="narr" style="background:var(--coral)" aria-pressed="false">تشغيل الشرح الصوتي مع الفيديو</button>
+<span class="tip" id="narrNote">يقرأ جهازك نص كل مقطع بصوت عربي إن توفر.</span>
+</div>
+<div class="chap" id="chap"></div>
+</div></main>
+
+<script>
+{
+const R={
+ sab:{n:'العلاقة السببية',c:'--sab',f:['السبب','النتيجة'],d:'توضّح سبب حدوث أمرٍ ما، فتكون الجملة الثانية نتيجةً مباشرةً لما قبلها.',
+  ex:['اجتهد خالد؛ {لذلك} نجح في الاختبار.','هطلت الأمطار؛ {فامتلأت} الشوارع بالماء.'],k:['لذلك','نتيجة لذلك','من ثَمّ','ذلك','وعليه','ومما سبق','ومن أجل ذلك','الفاء'],t:'السبب قبل، والنتيجة بعد. (غالبًا تأتي في الحقل التوظيفي)'},
+ ta:{n:'العلاقة التعليلية',c:'--ta',f:['النتيجة','السبب'],d:'الجملة الثانية تبيّن السبب في حدوث الجملة الأولى.',
+  ex:['نجح خالد في الاختبار؛ {لأنه} ذاكر جيدًا.','امتلأت الشوارع بالماء؛ {لأن} الأمطار هطلت بغزارة.'],k:['لأنّ','كي','كيلا','لكيلا','لام التعليل','من أجل','لئلا','خشية أن','خوفًا من','إكرامًا لـ'],t:'السبب يفسّر حدوث النتيجة التي جاءت أولًا.'},
+ taf:{n:'التفصيل بعد الإجمال',c:'--taf',f:['جملة عامة','تفاصيل'],d:'تأتي جملة عامة أو فكرة شاملة أولًا، ثم تأتي بعدها تفاصيل توضحها.',
+  ex:['الكلمة ثلاثة أنواع{:} اسم، وفعل، وحرف.','أحب الفواكه كثيرًا{:} التفاح، والبرتقال، والموز.'],k:['مثل','منها','وهي','وتتمثل في','أبرزها','النقطتان (:)'],t:'العام أولًا ثم أجزاؤه.'},
+ ij:{n:'الإجمال بعد التفصيل',c:'--ij',f:['تفاصيل','جملة عامة'],d:'نذكر عدة تفاصيل أولًا، ثم نأتي بعدها بجملة عامة تشمل هذه التفاصيل كلها.',
+  ex:['التفاح والبرتقال والموز {فواكه مفيدة}.','القراءة والرسم والسباحة؛ {هذه هواياتي} المفضلة.'],k:['هذه','كلها','جميعها','كلمة عامة تجمع ما سبق'],t:'الأجزاء أولًا ثم الكلمة التي تجمعها.'},
+ taw:{n:'العلاقة التوضيحية (التفسيرية)',c:'--taw',f:['كلمة أو فكرة','شرحها'],d:'تُستخدم لتوضيح أو شرح كلمة أو جملة أو فكرة مذكورة قبلها؛ فالجملة الثانية توضح معنى الجملة الأولى.',
+  ex:['التسامح{:} هو العفو عن الآخرين.','تخوّفت أن يفرّق عصا المسلمين، {أي:} أن يفرّق بينهم.'],k:['يعني','بعبارة أخرى','وهذا يوضح','وهذا يعني','أي','النقطتان (:)','الشرطتان (- -)'],t:'انتبه لعلامات الترقيم: النقطتان والشرطتان قد تساعدانك!'}
+};
+const ORDER=['sab','ta','taf','ij','taw'];
+const hl=s=>s.replace(/\{(.+?)\}/g,'<mark>$1</mark>');
+const plain=s=>s.replace(/[{}]/g,'');
+const $=i=>document.getElementById(i);
+let muted=false;
+/* ---------- sound ---------- */
+let ac;
+function beep(ok){if(muted)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';const now=ac.currentTime;
+ (ok?[523,659,784]:[300,220]).forEach((f,i)=>o.frequency.setValueAtTime(f,now+i*.09));g.gain.setValueAtTime(.18,now);g.gain.exponentialRampToValueAtTime(.001,now+(ok?.35:.3));o.connect(g).connect(ac.destination);o.start();o.stop(now+.4)}catch(e){}}
+function say(t){if(muted||!('speechSynthesis' in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=.9;const v=speechSynthesis.getVoices().find(v=>/^ar/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+$('mute').onclick=e=>{muted=!muted;e.target.textContent='الصوت: '+(muted?'متوقف':'يعمل');e.target.setAttribute('aria-pressed',muted);if(muted)try{speechSynthesis.cancel()}catch(e){}};
+
+/* ---------- girls ---------- */
+const girl=(hair,shirt,hijab)=>`<svg viewBox="0 0 70 90">${hijab?`<path d="M8 40 Q8 4 35 4 Q62 4 62 40 L62 70 L8 70Z" fill="${hair}"/>`:`<path d="M10 38 Q8 76 16 88 L54 88 Q62 76 60 38Z" fill="${hair}"/>`}<rect x="16" y="62" width="38" height="28" rx="12" fill="${shirt}"/><circle cx="35" cy="38" r="20" fill="#ffd9b8"/>${hijab?'':`<path d="M14 38 Q14 14 35 14 Q57 14 56 40 Q48 24 35 25 Q22 24 14 38Z" fill="${hair}"/>`}<circle cx="28" cy="40" r="3" fill="#2e1a47"/><circle cx="42" cy="40" r="3" fill="#2e1a47"/><path d="M29 49 Q35 54 41 49" stroke="#2e1a47" stroke-width="2" fill="none"/></svg>`;
+$('girls').innerHTML=girl('#3a2418','#f2c23a')+girl('#22161a','#7b4fa8')+girl('#4a2c1a','#ef8a5a')+girl('#2f7d5a','#2f7d5a',1);
+
+/* ---------- relation cards ---------- */
+$('relGrid').innerHTML=ORDER.map(id=>{const r=R[id];return `<article class="rel" style="--c:var(${r.c})" id="r-${id}">
+<header><h3>${r.n}</h3><div class="flow"><span>${r.f[0]}</span><i>←</i><span>${r.f[1]}</span></div></header>
+<div class="body"><p style="margin:0">${r.d}</p>
+${r.ex.map(e=>`<div class="ex">${hl(e)}</div>`).join('')}
+<div class="chips">${r.k.map(k=>`<span class="chip">${k}</span>`).join('')}</div>
+<p class="tip" style="margin:0">${r.t}</p>
+<div class="row"><button class="sm" data-k="${id}">أظهر الكلمات المفتاحية</button><button class="sm ghost" data-s="${id}">استمع</button></div></div></article>`}).join('');
+$('relGrid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.k){const c=$('r-'+b.dataset.k);c.classList.toggle('show-k');b.textContent=c.classList.contains('show-k')?'أخفِ الكلمات المفتاحية':'أظهر الكلمات المفتاحية'}
+ if(b.dataset.s){const r=R[b.dataset.s];say(r.n+'. '+r.d+' مثال: '+plain(r.ex[0]))}});
+
+/* ---------- sort activity ---------- */
+const TOK=[['التفاح','d'],['فواكه مفيدة','i'],['البرتقال','d'],['الموز','d']];
+let selTok=null;
+function sortInit(){$('pool').innerHTML=TOK.map((t,i)=>`<button class="tok" data-t="${i}">${t[0]}</button>`).join('');document.querySelectorAll('.box .pool').forEach(p=>p.innerHTML='');$('sortRes').textContent='';selTok=null}
+sortInit();
+$('sort').addEventListener('click',e=>{const t=e.target.closest('.tok');if(t){document.querySelectorAll('.tok').forEach(x=>x.classList.remove('sel'));t.classList.add('sel');selTok=t;return}
+ const b=e.target.closest('.box');if(b&&selTok){b.querySelector('.pool').appendChild(selTok);selTok.classList.remove('sel','good','wrong');selTok=null}});
+$('sortCheck').onclick=()=>{let ok=0;document.querySelectorAll('.box').forEach(b=>b.querySelectorAll('.tok').forEach(t=>{const g=TOK[t.dataset.t][1]===b.dataset.b;t.classList.toggle('good',g);t.classList.toggle('wrong',!g);ok+=g}));
+ const done=$('pool').children.length===0;$('sortRes').textContent=done&&ok===4?'أحسنت! التفاصيل جاءت أولًا ثم الإجمال.':`صحيح ${ok} من 4`;beep(done&&ok===4)};
+$('sortReset').onclick=sortInit;
+
+/* ---------- training ---------- */
+const TRAIN=[['تأخر خالد عن الحافلة؛ لأنه استيقظ متأخرًا.','ta','«لأنه» تبيّن سبب التأخر الذي جاء أولًا.'],
+['تمتلك الدلافين فتحات في أعلى رؤوسها؛ كي تسمح لها بالتنفس خارج البحر.','ta','«كي» تبيّن الغرض والسبب.'],
+['للرياضة فوائد عديدة، منها: تقوية الجسم وتنشيط العقل.','taf','ذُكرت «فوائد عديدة» إجمالًا، ثم فُصّلت بعد «منها».'],
+['كان الجو معتدلًا؛ فتهب نسمات لطيفة.','sab','اعتدال الجو سبب جاء أولًا، وهبوب النسمات نتيجة جاءت بعد الفاء، مثل: «هطلت الأمطار فامتلأت الشوارع».']];
+const opts=sel=>`<option value="">اختر العلاقة…</option>`+ORDER.map(id=>`<option value="${id}"${sel===id?' selected':''}>${R[id].n}</option>`).join('');
+$('trainList').innerHTML=TRAIN.map((q,i)=>`<div class="tq" id="tq${i}"><div><b>${i+1}.</b> ${q[0]}</div><select id="ts${i}" aria-label="العلاقة في الجملة ${i+1}">${opts()}</select><div class="fb"></div></div>`).join('');
+$('trainCheck').onclick=()=>{let s=0;TRAIN.forEach((q,i)=>{const v=$('ts'+i).value,el=$('tq'+i),ok=v===q[1];s+=ok;el.className='tq done '+(ok?'right':'no');
+ el.querySelector('.fb').innerHTML=(ok?'<b style="color:var(--ok)">صحيح!</b> ':`<b style="color:var(--bad)">الإجابة: ${R[q[1]].n}.</b> `)+q[2]});
+ $('trainRes').textContent=`درجتك: ${s} من ${TRAIN.length}`;beep(s===TRAIN.length)};
+$('trainReset').onclick=()=>TRAIN.forEach((q,i)=>{$('ts'+i).value='';$('tq'+i).className='tq'});
+
+/* ---------- exam models ---------- */
+const EXAM=[['تُطبَّق تقنيات الجيل الرابع من الثورة الصناعية؛ لتحقيق أهدافه التنموية.','ta'],['فانقبض صدري؛ لأنني فقدت أصدقائي القدامى.','ta'],
+['قال: تخوّفت أن يفرّق عصا المسلمين، أي: أن يفرّق بينهم.','taw'],['يحتاج هذا النوع من الأدب إلى كاتب مثقف؛ حتى يقوم بإدخال الخيال في نسج قصته.','sab'],
+['تشمل هذه الصناعات مجموعة واسعة من المجالات، مثل: الفنون والإعلام والتصميم والهندسة المعمارية.','taf'],
+['الهوية تعبّر عن الخصائص الفريدة التي تميّز الفرد أو المجموعة، مثل: اللغة والدين والثقافة والتقاليد.','taf']];
+$('examList').innerHTML=EXAM.map((q,i)=>`<div class="eq" style="--c:var(${R[q[1]].c})"><p>${q[0]}</p><button class="sm" style="background:var(--plum)" data-e="${i}">اكشف الإجابة</button></div>`).join('');
+$('examList').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(!b)return;const s=document.createElement('span');s.className='ans';s.textContent=R[EXAM[b.dataset.e][1]].n;b.replaceWith(s)});
+
+/* ================= GAME ================= */
+const BANK=[['تأخر خالد عن الحافلة؛ لأنه استيقظ متأخرًا.','ta','«لأنه» تذكر سبب التأخر بعد النتيجة.'],
+['تمتلك الدلافين فتحات في أعلى رؤوسها؛ كي تسمح لها بالتنفس خارج البحر.','ta','«كي» من أدوات التعليل.'],
+['للرياضة فوائد عديدة، منها: تقوية الجسم وتنشيط العقل.','taf','جملة عامة ثم تفاصيل بعد «منها».'],
+['كان الجو معتدلًا؛ فتهب نسمات لطيفة.','sab','السبب (اعتدال الجو) ثم النتيجة بعد الفاء.'],
+['اجتهد خالد؛ لذلك نجح في الاختبار.','sab','«لذلك» تأتي قبل النتيجة.'],
+['هطلت الأمطار؛ فامتلأت الشوارع بالماء.','sab','السبب أولًا ثم النتيجة بالفاء.'],
+['نجح خالد في الاختبار؛ لأنه ذاكر جيدًا.','ta','النتيجة أولًا ثم سببها بعد «لأنه».'],
+['امتلأت الشوارع بالماء؛ لأن الأمطار هطلت بغزارة.','ta','«لأن» تبيّن سبب امتلاء الشوارع.'],
+['الكلمة ثلاثة أنواع: اسم، وفعل، وحرف.','taf','«ثلاثة أنواع» إجمال، ثم ذُكرت الأنواع.'],
+['التفاح والبرتقال والموز فواكه مفيدة.','ij','التفاصيل أولًا ثم «فواكه مفيدة» تجمعها.'],
+['التسامح: هو العفو عن الآخرين.','taw','الجملة الثانية تشرح معنى «التسامح».'],
+['فانقبض صدري؛ لأنني فقدت أصدقائي القدامى.','ta','«لأنني» تبيّن سبب انقباض الصدر.'],
+['تخوّفت أن يفرّق عصا المسلمين، أي: أن يفرّق بينهم.','taw','«أي» تفسّر العبارة السابقة.'],
+['تشمل هذه الصناعات مجالات واسعة، مثل: الفنون والإعلام والتصميم.','taf','«مثل» تفصّل «مجالات واسعة».'],
+['القراءة والرسم والسباحة؛ هذه هواياتي المفضلة.','ij','الهوايات تفصيلًا، ثم كلمة جامعة.'],
+['الأمانة والصدق والوفاء؛ كلها أخلاق حميدة.','ij','«كلها أخلاق حميدة» تجمع ما سبق.'],
+['الصبر، يعني: تحمّل المشقة دون شكوى.','taw','«يعني» تشرح كلمة «الصبر».'],
+['استيقظت مبكرًا؛ ومن ثَمّ وصلت إلى المدرسة في الموعد.','sab','«ومن ثَمّ» تسبق النتيجة.'],
+['ذاكرت دروسي جيدًا؛ خشية أن أنسى المعلومات.','ta','«خشية أن» من أدوات التعليل.'],
+['للماء حالات ثلاث، وهي: الصلبة والسائلة والغازية.','taf','«وهي» تفصّل «حالات ثلاث».'],
+['يحب علي الرياضة؛ بعبارة أخرى: هو يمارسها كل يوم بشغف.','taw','«بعبارة أخرى» تدل على التوضيح.']];
+const HUNT=[['اجتهد خالد لذلك نجح في الاختبار','لذلك','sab'],['نجح خالد لأنه ذاكر جيدًا','لأنه','ta'],['تمتلك الدلافين فتحات كي تتنفس خارج البحر','كي','ta'],
+['للرياضة فوائد عديدة منها تقوية الجسم','منها','taf'],['التسامح يعني العفو عن الآخرين','يعني','taw'],['للماء حالات ثلاث وهي الصلبة والسائلة والغازية','وهي','taf'],
+['ذاكرت دروسي خشية أن أنسى','خشية','ta'],['تشمل الصناعات مجالات كثيرة مثل الفنون والإعلام','مثل','taf'],['هطلت الأمطار وعليه تأجلت الرحلة','وعليه','sab'],['الصبر أي تحمّل المشقة دون شكوى','أي','taw']];
+const TF=[['في العلاقة السببية يأتي السبب أولًا ثم النتيجة.',1],['في العلاقة التعليلية تأتي النتيجة أولًا ثم السبب.',1],['«لأنّ» و«كي» من كلمات العلاقة السببية.',0,'هما من كلمات العلاقة التعليلية.'],
+['في الإجمال بعد التفصيل نذكر الجملة العامة في البداية.',0,'نذكر التفاصيل أولًا ثم الجملة العامة.'],['«مثل» و«منها» من كلمات التفصيل بعد الإجمال.',1],
+['النقطتان (:) والشرطتان قد تساعدان على اكتشاف العلاقة التوضيحية.',1],['«بعبارة أخرى» تدل على علاقة تعليلية.',0,'تدل على علاقة توضيحية.'],['العلاقة التوضيحية تشرح كلمة أو فكرة مذكورة قبلها.',1]];
+const ROUNDS=[{k:'A',n:'الجولة 1: اختر العلاقة',c:10,t:20},{k:'B',n:'الجولة 2: صِد الكلمة المفتاحية',c:5,t:15},{k:'C',n:'الجولة 3: صح أم خطأ',c:5,t:10}];
+const TOTAL=20;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const idx=n=>[...Array(n).keys()];
+let G={phase:'start',name:''},timer=null,left=0;
+const BEST_KEY='rel-game-best';
+const getBest=()=>{try{return JSON.parse(localStorage.getItem(BEST_KEY))||[]}catch(e){return []}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function newGame(name){G={phase:'play',name,score:0,right:0,streak:0,n:0,wrong:[],
+ qs:[...shuffle(idx(BANK.length)).slice(0,10).map(i=>['A',i]),...shuffle(idx(HUNT.length)).slice(0,5).map(i=>['B',i]),...shuffle(idx(TF.length)).slice(0,5).map(i=>['C',i])],answered:false};render()}
+function hud(){$('hScore').textContent=G.score||0;$('hRight').textContent=G.right||0;$('hStreak').textContent=G.streak||0;$('hQ').textContent=`${Math.min((G.n||0)+(G.phase==='play'?1:0),TOTAL)}/${TOTAL}`;$('hBar').style.width=((G.n||0)/TOTAL*100)+'%'}
+function render(){clearInterval(timer);hud();const st=$('stage');
+ if(G.phase==='start'){const b=getBest();st.innerHTML=`<div class="start"><h2 style="font-size:36px">مسابقة العلاقات بين الجمل</h2>
+ <p>٢٠ سؤالًا في ثلاث جولات. كل إجابة صحيحة = ١٠٠ نقطة + مكافأة السرعة + مكافأة السلسلة.</p>
+ <div class="rounds">${ROUNDS.map(r=>`<div><b>${r.n}</b><br>${r.c} أسئلة · ${r.t} ثانية لكل سؤال</div>`).join('')}</div>
+ <label for="pname">اكتب اسمك:</label><br><input id="pname" maxlength="20" placeholder="اسم البطل" value="${esc(G.name||'')}"><br>
+ <button class="next" id="go">ابدأ اللعب</button>${board(b)}</div>`;
+ $('go').onclick=()=>{const n=$('pname').value.trim()||'لاعب';newGame(n)};return}
+ if(G.phase==='end')return end();
+ const [k,i]=G.qs[G.n],r=ROUNDS.find(x=>x.k===k);let html=`<span class="round">${r.n}</span>`;
+ if(k==='A'){const q=BANK[i];html+=`<p class="q">${q[0]}</p><div class="opts">${ORDER.map(id=>`<button class="opt" style="--c:var(${R[id].c})" data-a="${id}">${R[id].n}</button>`).join('')}</div>`}
+ if(k==='B'){const q=HUNT[i];html+=`<p class="q" style="font-size:19px">اضغط على الكلمة المفتاحية التي تدل على العلاقة:</p><div class="words">${q[0].split(' ').map(w=>`<button class="word" data-a="${w}">${w}</button>`).join('')}</div>`}
+ if(k==='C'){const q=TF[i];html+=`<p class="q">${q[0]}</p><div class="opts"><button class="opt" style="--c:var(--ok)" data-a="1">صح</button><button class="opt" style="--c:var(--bad)" data-a="0">خطأ</button></div>`}
+ html+=`<div class="timer"><div class="t"><i id="tb" style="width:100%"></i></div><b id="tl">${r.t}</b></div><div class="why" id="why"></div>`;
+ st.innerHTML=html;left=r.t;G.answered=false;
+ st.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>answer(b.dataset.a,b));
+ timer=setInterval(()=>{left--;$('tl').textContent=left;$('tb').style.width=(left/r.t*100)+'%';$('tb').classList.toggle('low',left<=5);if(left<=0)answer(null,null)},1000)}
+function answer(a,btn){if(G.answered)return;G.answered=true;clearInterval(timer);
+ const [k,i]=G.qs[G.n];let ok,right,why;
+ if(k==='A'){const q=BANK[i];right=q[1];ok=a===right;why=`<b>${R[right].n}:</b> ${q[2]}`}
+ if(k==='B'){const q=HUNT[i];right=q[1];ok=a===right;why=`الكلمة المفتاحية «${right}» تدل على <b>${R[q[2]].n}</b>.`}
+ if(k==='C'){const q=TF[i];right=String(q[1]);ok=a===right;why=(q[1]?'العبارة صحيحة.':'العبارة خاطئة: '+q[2])}
+ $('stage').querySelectorAll('[data-a]').forEach(b=>{b.disabled=true;if(b.dataset.a===right)b.classList.add('good')});
+ if(btn&&!ok)btn.classList.add('wrong');
+ if(ok){G.streak++;G.right++;const pts=100+left*5+Math.min(G.streak-1,5)*20;G.score+=pts;pop('+'+pts)}else{G.streak=0;G.wrong.push(k==='A'?BANK[i][0]+' ← '+R[right].n:k==='B'?HUNT[i][0]+' ← «'+right+'»':TF[i][0]+' ← '+(TF[i][1]?'صح':'خطأ'))}
+ beep(ok);const w=$('why');w.innerHTML=(a===null?'<b style="color:var(--bad)">انتهى الوقت!</b> ':ok?'<b style="color:var(--ok)">إجابة صحيحة!</b> ':'<b style="color:var(--bad)">ليست صحيحة.</b> ')+why;w.classList.add('on');
+ G.n++;hud();const nx=document.createElement('button');nx.className='next';nx.textContent=G.n>=TOTAL?'اعرض النتيجة':'السؤال التالي';nx.onclick=()=>{if(G.n>=TOTAL){G.phase='end';saveBest()}render()};$('stage').appendChild(nx);nx.focus()}
+function pop(t){const p=document.createElement('div');p.className='pop';p.textContent=t;document.body.appendChild(p);setTimeout(()=>p.remove(),1000)}
+function grade(r){return r>=18?['ممتاز! أنت بطل العلاقات',3]:r>=15?['جيد جدًا! أداء رائع',2]:r>=12?['جيد، واصل التدريب',2]:r>=10?['مقبول، راجع الدرس مرة أخرى',1]:['حاول مرة أخرى بعد مراجعة الدرس',0]}
+function saveBest(){if(G.saved)return;G.saved=true;try{const b=getBest();b.push({n:G.name,s:G.score,r:G.right});b.sort((x,y)=>y.s-x.s);localStorage.setItem(BEST_KEY,JSON.stringify(b.slice(0,5)))}catch(e){}}
+function board(b){return b.length?`<div class="board"><b>أفضل النتائج على هذا الجهاز</b><ol>${b.map(x=>`<li>${esc(x.n)}: ${x.s} نقطة (${x.r}/20)</li>`).join('')}</ol></div>`:''}
+function end(){const [g,s]=grade(G.right);$('stage').innerHTML=`<div class="start"><p style="margin:0">أحسنت يا ${esc(G.name)}!</p>
+ <div class="big">${G.right}/20</div><div class="stars" aria-label="${s} نجوم">${[1,2,3].map(i=>`<span class="${i<=s?'':'off'}">★</span>`).join('')}</div>
+ <h2 style="font-size:28px">${g}</h2><p>مجموع النقاط: <b>${G.score}</b> · النسبة: <b>${Math.round(G.right/TOTAL*100)}٪</b></p>
+ ${G.wrong.length?`<div class="review"><b>راجع هذه الأسئلة:</b>${G.wrong.map(w=>`<div>${w}</div>`).join('')}</div>`:''}
+ <button class="next" id="again">العب مرة أخرى</button> <a href="#lesson"><button class="next" tabindex="-1" style="background:var(--plum)">راجع الدرس</button></a>${board(getBest())}</div>`;
+ $('again').onclick=()=>newGame(G.name);if(s===3)beep(true)}
+
+/* ================= VIDEO ================= */
+const CH=[[0,'المقدمة','العلاقات بين الجمل: قصة نتعلم منها لنفهم الجمل جيدًا.'],[7,'بداية القصة','اجتمعت صديقات سارة ليكتشفن كيف ترتبط الجمل ببعضها.'],
+[14,'العلاقة السببية','السبب أولًا ثم النتيجة. مثال: اجتهد خالد؛ لذلك نجح في الاختبار. من كلماتها: لذلك، نتيجة لذلك، من ثم، وعليه.'],
+[21,'العلاقة التعليلية','النتيجة أولًا ثم السبب. مثال: نجح خالد في الاختبار؛ لأنه ذاكر جيدًا. من كلماتها: لأن، كي، لكيلا، من أجل، خشية أن.'],
+[28,'التفصيل بعد الإجمال','جملة عامة ثم تفاصيلها. مثال: الكلمة ثلاثة أنواع: اسم، وفعل، وحرف. من كلماتها: مثل، منها، وهي، أبرزها.'],
+[35,'الإجمال بعد التفصيل','التفاصيل أولًا ثم جملة عامة تجمعها. مثال: التفاح والبرتقال والموز فواكه مفيدة.'],
+[42,'العلاقة التوضيحية','الجملة الثانية تشرح الأولى. مثال: التسامح: هو العفو عن الآخرين. من كلماتها: يعني، أي، بعبارة أخرى، والنقطتان.'],
+[49,'السببية أم التعليلية؟','انظر إلى الترتيب: إذا جاء السبب أولًا فهي سببية، وإذا جاءت النتيجة أولًا ثم سببها فهي تعليلية.'],
+[56,'مفاتيح الحل','افهم معنى الجملتين، ولا تهمل علامات الترقيم، واحفظ الكلمات المفتاحية لكل علاقة.'],
+[63,'الخاتمة','لقد تعلمنا أن الجمل ترتبط بعلاقات جميلة. استمروا في التعلم والاكتشاف!']];
+const fmt=s=>`0:${String(s).padStart(2,'0')}`.replace(/^0:(\d\d)$/,'0:$1');
+$('chap').innerHTML=CH.map((c,i)=>`<button data-c="${i}"><b>${fmt(c[0])}</b><span><b>${c[1]}</b><small>${c[2]}</small></span></button>`).join('');
+const vid=$('vid');let narr=false,lastCh=-1;
+$('chap').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;vid.currentTime=CH[b.dataset.c][0]+.05;vid.play().catch(()=>{})};
+$('narr').onclick=e=>{narr=!narr;e.target.setAttribute('aria-pressed',narr);e.target.textContent=narr?'إيقاف الشرح الصوتي':'تشغيل الشرح الصوتي مع الفيديو';lastCh=-1;if(!narr)try{speechSynthesis.cancel()}catch(x){}};
+vid.ontimeupdate=()=>{let c=0;CH.forEach((x,i)=>{if(vid.currentTime>=x[0])c=i});
+ document.querySelectorAll('#chap button').forEach((b,i)=>b.classList.toggle('on',i===c));
+ if(c!==lastCh){lastCh=c;if(narr&&!vid.paused)say(CH[c][1]+'. '+CH[c][2])}};
+vid.onpause=()=>{try{speechSynthesis.cancel()}catch(e){}};
+
+/* ================= ROUTER + HOT STATE ================= */
+const VIEWS=['lesson','game','video'];
+function route(){const h=location.hash.slice(1);let v=VIEWS.includes(h)?h:document.getElementById(h)?'lesson':'lesson';
+ VIEWS.forEach(x=>$('v-'+x).classList.toggle('on',x===v));document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===v));
+ document.querySelectorAll('nav a[aria-current]').forEach(a=>a.setAttribute('aria-current','page'));
+ if(v!=='video')vid.pause();
+ if(VIEWS.includes(h))scrollTo(0,0)}
+addEventListener('hashchange',route);
+function start(d){if(d&&d.G&&d.G.phase){G=d.G;if(G.phase==='play'){G.answered=false;}}render();route()}
+window.claude?.hot?.snapshot?.(()=>({G}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
