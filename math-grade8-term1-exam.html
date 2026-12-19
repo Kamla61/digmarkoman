@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>امتحان الرياضيات - الصف الثامن - الفصل الأول</title>
+<meta name="claude:search" content="امتحان تفاعلي طويل في الرياضيات للصف الثامن، الفصل الدراسي الأول، بأسئلة اختيار من متعدد وإجابات قصيرة وصح أو خطأ. يجيب الطالب ثم يسلّم الورقة فيُصحَّح الامتحان تلقائيًا وتظهر الدرجة والنسبة والتقدير والإجابات الصحيحة مع الشرح. يشبه نموذج امتحان نهائي أو اختبار تدريبي إلكتروني.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0f1c,#e8ecf8);--mute:light-dark(#4a5270,#9aa3c0);
+--pri:#1240e0;--zone:light-dark(#eef2ff,#141a2e);--line:light-dark(#d5dcf3,#26304d);
+--ok:light-dark(#0a7d45,#3fd08a);--okb:light-dark(#e3f6ec,#0f2a1d);--bad:light-dark(#c81e17,#ff6b63);--badb:light-dark(#fdeceb,#2e1414);--acc:#e6261f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+.m{font-family:"Cambria Math","Times New Roman",serif;font-size:1.08em;white-space:nowrap;unicode-bidi:isolate}
+header{background:var(--pri);color:#fff}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+header .wrap{padding-block:26px 22px;display:grid;gap:14px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:0;font-weight:700}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;opacity:.95}
+.meta b{font-weight:700}
+.namebox{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.namebox label{font-size:15px}
+input[type=text]{font:inherit;font-size:16px;padding:10px 12px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.namebox input{border-color:#ffffff66;background:#ffffff1a;color:#fff;width:min(320px,100%)}
+.namebox input::placeholder{color:#ffffffaa}
+input:focus-visible,button:focus-visible,.opt:has(input:focus-visible){outline:3px solid var(--acc);outline-offset:2px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:14px;padding-block:10px;flex-wrap:wrap}
+.prog{flex:1 1 200px;height:10px;background:var(--zone);border-radius:6px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--pri);width:0;transition:width .3s}
+.cnt,.timer{font-weight:600;font-size:15px;white-space:nowrap}
+.timer.low{color:var(--bad)}
+button{font:inherit;font-weight:600;font-size:16px;min-height:44px;padding:8px 20px;border-radius:8px;border:0;cursor:pointer;background:var(--pri);color:#fff}
+button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+button.on{background:var(--ink);color:var(--bg)}
+.dots{display:flex;flex-wrap:wrap;gap:6px;padding:14px 0 4px}
+.dots a{width:34px;height:34px;display:grid;place-items:center;border-radius:6px;font-size:13px;font-weight:600;text-decoration:none;color:var(--mute);background:var(--zone)}
+.dots a.f{background:var(--pri);color:#fff}
+.dots a.r{background:var(--ok);color:#fff}.dots a.w{background:var(--bad);color:#fff}
+section.part{margin-top:34px}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:3px solid var(--pri);padding-bottom:8px;margin-bottom:6px}
+.ph h2{margin:0;font-size:24px;line-height:1.2}
+.ph span{color:var(--mute);font-size:15px}
+.q{padding:18px 0;border-bottom:1px solid var(--line);scroll-margin-top:70px}
+.qh{display:flex;gap:12px;align-items:flex-start}
+.qn{flex:none;width:36px;height:36px;border-radius:8px;background:var(--zone);display:grid;place-items:center;font-weight:700;font-size:15px}
+.qt{flex:1;padding-top:3px}
+.tag{display:inline-block;font-size:13px;color:var(--mute);margin-inline-start:8px}
+.pts{font-size:13px;color:var(--pri);font-weight:600;white-space:nowrap}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:8px;margin:12px 48px 0 0}
+.opt{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;cursor:pointer;min-height:46px}
+.opt:has(input:checked){border-color:var(--pri);background:var(--zone)}
+.opt input{width:20px;height:20px;accent-color:var(--pri);flex:none;margin:0}
+.opt.ok{border-color:var(--ok);background:var(--okb)}
+.opt.bad{border-color:var(--bad);background:var(--badb)}
+.ans{margin:12px 48px 0 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ans input{width:200px;direction:ltr;text-align:center}
+.ans input.ok{border-color:var(--ok);background:var(--okb)}.ans input.bad{border-color:var(--bad);background:var(--badb)}
+.hint{font-size:13px;color:var(--mute)}
+figure{margin:12px 48px 0 0}
+figure svg{width:min(340px,100%);height:auto;display:block;background:var(--zone);border-radius:8px}
+.fb{margin:12px 48px 0 0;padding:10px 14px;border-radius:8px;font-size:15.5px}
+.fb.ok{background:var(--okb);border-inline-start:4px solid var(--ok)}
+.fb.bad{background:var(--badb);border-inline-start:4px solid var(--bad)}
+.fb b{font-weight:700}
+.submit{margin:36px 0 60px;display:flex;justify-content:center}
+.submit button{font-size:19px;padding:12px 44px}
+#res{display:none}
+.done #res{display:block}
+.score{background:var(--pri);color:#fff;border-radius:12px;padding:24px;margin-top:26px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
+.ring{width:150px;height:150px}
+.big{font-size:clamp(34px,7vw,52px);font-weight:700;line-height:1.05}
+.score p{margin:6px 0 0;font-size:16px}
+.grade{display:inline-block;background:#fff;color:var(--pri);font-weight:700;border-radius:8px;padding:2px 14px;margin-inline-start:6px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;margin-top:16px}
+.stats div{background:var(--zone);border-radius:10px;padding:12px 14px}
+.stats b{display:block;font-size:26px;line-height:1.2}
+.stats span{font-size:14px;color:var(--mute)}
+h3{font-size:20px;margin:28px 0 10px}
+.ub{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;padding:6px 0;font-size:15px}
+.ub .t{height:14px;background:var(--zone);border-radius:7px;overflow:hidden}
+.ub .t i{display:block;height:100%;border-radius:7px}
+.ub em{font-style:normal;font-weight:600;text-align:left;direction:ltr}
+.filt{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 0}
+.done .q.hide{display:none}
+.modal{position:fixed;inset:0;background:#0008;display:none;place-items:center;z-index:20;padding:16px}
+.modal.open{display:grid}
+.modal div{background:var(--bg);color:var(--ink);border-radius:12px;padding:24px;max-width:420px;width:100%}
+.modal h4{margin:0 0 8px;font-size:21px}
+.modal p{margin:0 0 18px}
+.modal nav{display:flex;gap:10px;flex-wrap:wrap}
+footer{color:var(--mute);font-size:14px;padding:10px 0 40px}
+@media(max-width:600px){.opts,.ans,.fb,figure{margin-right:0}.score{grid-template-columns:1fr;justify-items:center;text-align:center}.ub{grid-template-columns:minmax(0,1fr) 4em}.ub .t{grid-column:1/-1;grid-row:2}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>امتحان الرياضيات النهائي - الصف الثامن، الفصل الدراسي الأول</h1>
+<div class="meta"><span><b>65</b> سؤالًا</span><span>المجموع <b>90</b> درجة</span><span>الزمن <b>120</b> دقيقة</span><span>ثلاثة أجزاء: اختيار من متعدد، إجابات قصيرة، صح أو خطأ</span></div>
+<div class="namebox"><label for="nm">اسم الطالب:</label><input type="text" id="nm" placeholder="اكتب اسمك (اختياري)" autocomplete="off"></div>
+</div></header>
+
+<div class="bar"><div class="wrap">
+<span class="cnt" id="cnt">0 / 65</span>
+<div class="prog"><i id="pg"></i></div>
+<span class="timer" id="tm">120:00</span>
+<button id="sub1">تسليم الورقة</button>
+</div></div>
+
+<main class="wrap">
+<div id="res"></div>
+<nav class="dots" id="dots" aria-label="الانتقال إلى سؤال"></nav>
+<form id="ex" autocomplete="off"></form>
+<div class="submit" id="subw"><button id="sub2" type="button">تسليم الورقة وعرض النتيجة</button></div>
+<footer>الأسئلة مصوغة على نمط امتحانات نهاية الفصل الأول للصف الثامن (منهج الرياضيات في سلطنة عُمان) ومحاورها، وليست منسوخة حرفيًا من ورقة امتحان بعينها. في أسئلة الإجابة القصيرة يمكنك الكتابة بالأرقام العربية أو الهندية، وتُقبل الكسور مثل 7/2 والأعداد الكسرية مثل 3 1/2.</footer>
+</main>
+
+<div class="modal" id="md" role="dialog" aria-modal="true" aria-labelledby="mdh"><div>
+<h4 id="mdh">تسليم الورقة؟</h4>
+<p id="mdp"></p>
+<nav><button id="ok">نعم، سلّم وصحّح</button><button class="ghost" id="no">العودة للامتحان</button></nav>
+</div></div>
+
+<script>
+{
+const U={u1:'الأعداد الصحيحة والقوى والجذور',u2:'المتتابعات والتعابير والصيغ',u3:'القيمة المكانية والترتيب والتقريب',u4:'الطول والكتلة والسعة',u5:'الزوايا',u6:'التخطيط لجمع البيانات',u7:'الكسور',u8:'الأشكال والاستدلال الهندسي',u9:'تبسيط التعابير وحل المعادلات'};
+
+const FIG=`<svg viewBox="0 0 320 180" role="img" aria-label="مستقيمان متوازيان يقطعهما مستقيم، زاوية 115 درجة وزاوية x"><g stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"><line x1="20" y1="40" x2="300" y2="40"/><line x1="20" y1="140" x2="300" y2="140"/><line x1="92" y1="0" x2="228" y2="180"/><path d="M262 34l8 6-8 6M262 134l8 6-8 6"/></g><g fill="currentColor" font-size="17" font-family="serif"><text x="66" y="66">115°</text><text x="160" y="128" font-style="italic" font-size="20">x</text></g></svg>`;
+
+const MC=[
+{u:'u1',q:'ناتج [[(−6) × (−4) ÷ (−3)]] يساوي:',o:['8','−8','2','−2'],a:1,e:'(−6)×(−4) = 24 لأن سالب × سالب = موجب، ثم 24 ÷ (−3) = −8.'},
+{u:'u1',q:'العامل المشترك الأكبر (ع.م.أ) للعددين 36 و 60 هو:',o:['6','18','12','180'],a:2,e:'36 = 2²×3² و 60 = 2²×3×5، والعوامل المشتركة 2²×3 = 12.'},
+{u:'u1',q:'المضاعف المشترك الأصغر (م.م.أ) للعددين 8 و 12 هو:',o:['24','48','4','96'],a:0,e:'مضاعفات 8: 8، 16، 24… ومضاعفات 12: 12، 24… وأول مضاعف مشترك هو 24.'},
+{u:'u1',q:'قيمة [[∛(−64)]] هي:',o:['4','8','−8','−4'],a:3,e:'(−4)×(−4)×(−4) = −64.'},
+{u:'u1',q:'تُكتب [[2³ × 2⁴]] على صورة قوة واحدة كالتالي:',o:['2¹²','4⁷','2⁷','4¹²'],a:2,e:'عند ضرب قوى لها الأساس نفسه نجمع الأسس: 3 + 4 = 7.'},
+{u:'u1',q:'قيمة [[7⁰]] تساوي:',o:['0','1','7','70'],a:1,e:'أي عدد غير الصفر مرفوع للقوة صفر يساوي 1.'},
+{u:'u1',q:'تحليل العدد 72 إلى عوامله الأولية هو:',o:['2² × 3³','2³ × 9','2 × 6²','2³ × 3²'],a:3,e:'72 = 8 × 9 = 2³ × 3². الخياران (2³×9) و(2×6²) يساويان 72 لكن 9 و6 ليسا عددين أوليين.'},
+{u:'u2',q:'الحد النوني للمتتابعة [[5, 8, 11, 14, …]] هو:',o:['3n + 5','3n + 2','n + 3','5n + 3'],a:1,e:'الفرق الثابت 3 فيبدأ الحد النوني بـ 3n، وعند n = 1: 3 + 2 = 5، إذن 3n + 2.'},
+{u:'u2',q:'الحد العاشر في المتتابعة التي حدها النوني [[4n − 1]] هو:',o:['41','36','39','40'],a:2,e:'4 × 10 − 1 = 39.'},
+{u:'u2',q:'إذا كان [[a = 3]] و [[b = −2]] فإن قيمة [[2a² − b]] تساوي:',o:['16','20','38','34'],a:1,e:'2 × 3² − (−2) = 18 + 2 = 20. نحسب a² أولًا ثم نضرب في 2.'},
+{u:'u9',q:'تبسيط التعبير [[5x + 3y − 2x + y]] هو:',o:['3x + 4y','7x + 4y','3x + 2y','7xy'],a:0,e:'نجمع الحدود المتشابهة: 5x − 2x = 3x و 3y + y = 4y.'},
+{u:'u9',q:'فك الأقواس [[3(2x − 5)]] يعطي:',o:['6x − 5','6x + 15','5x − 15','6x − 15'],a:3,e:'نضرب 3 في كل حد داخل القوس: 3×2x = 6x و 3×(−5) = −15.'},
+{u:'u9',q:'حل المعادلة [[4x − 7 = 13]] هو:',o:['x = 1.5','x = 5','x = 20','x = 4'],a:1,e:'4x = 13 + 7 = 20 ثم x = 20 ÷ 4 = 5.'},
+{u:'u9',q:'التحليل الكامل للتعبير [[12x + 18]] هو:',o:['3(4x + 6)','2(6x + 9)','6(2x + 3)','6(2x + 18)'],a:2,e:'ع.م.أ للعددين 12 و18 هو 6. الخياران الأول والثاني صحيحان جبريًا لكن التحليل فيهما غير كامل.'},
+{u:'u3',q:'[[0.0457 × 100]] =',o:['0.457','4.57','45.7','0.000457'],a:1,e:'الضرب في 100 ينقل الأرقام منزلتين إلى اليسار (الفاصلة منزلتين إلى اليمين).'},
+{u:'u3',q:'تقريب العدد 0.06348 لأقرب رقمين معنويين هو:',o:['0.06','0.0635','0.063','0.064'],a:2,e:'الرقم المعنوي الأول 6 والثاني 3، والرقم الذي يليه 4 (أقل من 5) فلا نغيّر: 0.063.'},
+{u:'u3',q:'[[3.6 ÷ 0.01]] =',o:['0.036','36','3600','360'],a:3,e:'القسمة على 0.01 تساوي الضرب في 100.'},
+{u:'u4',q:'2.5 كيلوجرام تساوي:',o:['250 جرامًا','2500 جرام','25 جرامًا','25000 جرام'],a:1,e:'1 كجم = 1000 جم، إذن 2.5 × 1000 = 2500 جم.'},
+{u:'u4',q:'إذا علمت أن 8 كيلومترات ≈ 5 أميال، فإن 40 كيلومترًا تساوي تقريبًا:',o:['25 ميلًا','64 ميلًا','50 ميلًا','15 ميلًا'],a:0,e:'40 ÷ 8 = 5، ثم 5 × 5 = 25 ميلًا.'},
+{u:'u5',q:'مجموع قياسات الزوايا الداخلية للمضلع السداسي يساوي:',o:['540°','1080°','900°','720°'],a:3,e:'(n − 2) × 180° = 4 × 180° = 720°.'},
+{u:'u5',q:'قياس الزاوية الخارجية لمضلع منتظم عدد أضلاعه 10 هو:',o:['36°','144°','18°','72°'],a:0,e:'مجموع الزوايا الخارجية لأي مضلع 360°، و 360 ÷ 10 = 36°.'},
+{u:'u5',q:'الزاويتان المتبادلتان الناتجتان عن قطع مستقيم لمستقيمين متوازيين تكونان:',o:['متكاملتين (مجموعهما 180°)','متساويتين','متتامتين (مجموعهما 90°)','لا علاقة بينهما'],a:1,e:'الزوايا المتبادلة متساوية، والمتناظرة متساوية، أما المتحالفة فمتكاملة.'},
+{u:'u6',q:'البيانات «عدد الإخوة لكل طالب» هي بيانات:',o:['نوعية (وصفية)','كمية متصلة','كمية منفصلة (متقطعة)','غير قابلة للجمع'],a:2,e:'تُعدّ عدًّا وتأخذ قيمًا صحيحة فقط (0، 1، 2، …).'},
+{u:'u7',q:'[[2/3 + 1/4]] =',o:['3/7','11/12','3/12','5/6'],a:1,e:'نوحّد المقامات: 8/12 + 3/12 = 11/12.'},
+{u:'u7',q:'[[3/4 ÷ 3/8]] =',o:['9/32','1/2','2','6'],a:2,e:'نضرب في مقلوب المقسوم عليه: 3/4 × 8/3 = 24/12 = 2.'},
+{u:'u7',q:'الكسر العشري 0.375 يساوي:',o:['37/100','3/8','3/5','375/100'],a:1,e:'0.375 = 375/1000 = 3/8 بعد القسمة على 125.'},
+{u:'u8',q:'الشكل الرباعي الذي قطراه متساويان ومتعامدان وينصف كل منهما الآخر هو:',o:['المستطيل','المعيّن','المربع','شبه المنحرف'],a:2,e:'قطرا المستطيل متساويان غير متعامدين، وقطرا المعيّن متعامدان غير متساويين، والمربع يجمع الخاصيتين.'},
+{u:'u8',q:'القطعة المستقيمة التي تصل بين نقطتين على الدائرة ولا تمر بمركزها تُسمى:',o:['نصف القطر','القطر','الوتر','المماس'],a:2,e:'الوتر يصل بين نقطتين على الدائرة، وإذا مرّ بالمركز سُمّي قطرًا.'}
+];
+
+const NUM=[
+{u:'u1',q:'احسب: [[−15 + 8 − (−4)]]',a:-3,e:'−15 + 8 = −7، ثم −7 − (−4) = −7 + 4 = −3.'},
+{u:'u1',q:'احسب: [[√144 + ∛27]]',a:15,e:'√144 = 12 و ∛27 = 3، والمجموع 15.'},
+{u:'u1',q:'احسب: [[3⁴ ÷ 3²]] (اكتب الناتج عددًا)',a:9,e:'3⁴ ÷ 3² = 3² = 9 (نطرح الأسس).'},
+{u:'u1',q:'احسب: [[4³ − 5²]]',a:39,e:'4³ = 64 و 5² = 25، والفرق 39.'},
+{u:'u2',q:'اكتب الحد التالي في المتتابعة [[2, 6, 18, 54, …]]',a:162,e:'كل حد يساوي الحد السابق × 3: 54 × 3 = 162.'},
+{u:'u2',q:'محيط المستطيل [[P = 2(l + w)]]. أوجد P عندما l = 7.5 سم و w = 4 سم.',a:23,e:'P = 2(7.5 + 4) = 2 × 11.5 = 23 سم.'},
+{u:'u2',q:'باستخدام الصيغة [[v = u + at]]، أوجد v عندما u = 5 و a = 3 و t = 4.',a:17,e:'v = 5 + 3 × 4 = 5 + 12 = 17.'},
+{u:'u2',q:'الحد النوني لمتتابعة هو [[n² + 1]]. أوجد الحد الخامس.',a:26,e:'5² + 1 = 25 + 1 = 26.'},
+{u:'u9',q:'حل المعادلة: [[3(x + 2) = 21]]&nbsp; x = ؟',a:5,e:'نقسم على 3: x + 2 = 7، إذن x = 5.'},
+{u:'u9',q:'حل المعادلة: [[5x + 4 = 2x + 25]]&nbsp; x = ؟',a:7,e:'5x − 2x = 25 − 4 ⇒ 3x = 21 ⇒ x = 7.'},
+{u:'u9',q:'حل المعادلة: [[x/4 − 3 = 2]]&nbsp; x = ؟',a:20,e:'x/4 = 5 ⇒ x = 20.'},
+{u:'u9',q:'حل المعادلة: [[2(3x − 1) = 4x + 10]]&nbsp; x = ؟',a:6,e:'6x − 2 = 4x + 10 ⇒ 2x = 12 ⇒ x = 6.'},
+{u:'u3',q:'احسب: [[0.6 × 0.07]]',a:0.042,e:'6 × 7 = 42، وعدد المنازل العشرية 1 + 2 = 3، إذن 0.042.'},
+{u:'u3',q:'احسب: [[4.8 ÷ 0.6]]',a:8,e:'نضرب العددين في 10: 48 ÷ 6 = 8.'},
+{u:'u3',q:'قرّب العدد 38461 لأقرب ثلاثة أرقام معنوية.',a:38500,e:'الأرقام الثلاثة الأولى 384، والرقم التالي 6 (≥ 5) فنقرّب إلى 385: الناتج 38500.'},
+{u:'u4',q:'3.5 لتر = ؟ مليلتر',a:3500,e:'1 لتر = 1000 مل، إذن 3.5 × 1000 = 3500 مل.'},
+{u:'u4',q:'إذا كانت البوصة ≈ 2.5 سم، فكم سنتيمترًا تقريبًا في 12 بوصة؟',a:30,e:'12 × 2.5 = 30 سم.'},
+{u:'u5',q:'في مثلث، قياسا زاويتين 47° و 58°. أوجد قياس الزاوية الثالثة بالدرجات.',a:75,e:'180 − (47 + 58) = 180 − 105 = 75°.'},
+{u:'u5',q:'في الشكل، المستقيمان الأفقيان متوازيان. أوجد قياس الزاوية x بالدرجات.',fig:FIG,a:65,e:'الزاويتان متحالفتان (داخليتان في جهة واحدة من القاطع) فمجموعهما 180°: x = 180 − 115 = 65°.'},
+{u:'u5',q:'أوجد قياس الزاوية الداخلية للمضلع الثماني المنتظم بالدرجات.',a:135,e:'الزاوية الخارجية 360 ÷ 8 = 45°، والداخلية 180 − 45 = 135°.'},
+{u:'u5',q:'قياسات ثلاث زوايا في شكل رباعي هي 85° و 110° و 95°. أوجد قياس الزاوية الرابعة.',a:70,e:'مجموع زوايا الرباعي 360°: 360 − (85 + 110 + 95) = 360 − 290 = 70°.'},
+{u:'u7',q:'احسب: [[2 1/3 × 1 1/2]]',a:3.5,s:'3 1/2 (أو 7/2 أو 3.5)',e:'نحوّل إلى كسور غير فعلية: 7/3 × 3/2 = 21/6 = 7/2 = 3 1/2.'},
+{u:'u7',q:'أوجد [[3/5]] من 45.',a:27,e:'45 ÷ 5 = 9، ثم 9 × 3 = 27.'},
+{u:'u7',q:'احسب: [[4 1/2 − 2 2/3]]',a:11/6,tol:0.01,s:'1 5/6 (أو 11/6)',e:'9/2 − 8/3 = 27/6 − 16/6 = 11/6 = 1 5/6.'},
+{u:'u8',q:'ما رتبة التماثل الدوراني للمضلع السداسي المنتظم؟',a:6,e:'ينطبق السداسي المنتظم على نفسه 6 مرات في دورة كاملة.'}
+];
+
+const TF=[
+{u:'u1',q:'العدد 1 عدد أولي.',a:false,e:'العدد الأولي له عاملان مختلفان بالضبط (1 والعدد نفسه)، والعدد 1 له عامل واحد فقط.'},
+{u:'u1',q:'العدد 51 عدد أولي.',a:false,e:'51 = 3 × 17، فهو عدد غير أولي.'},
+{u:'u1',q:'[[(−3)² = −9]]',a:false,e:'(−3) × (−3) = 9.'},
+{u:'u5',q:'مجموع قياسات الزوايا الداخلية لأي مثلث يساوي 180°.',a:true,e:'خاصية أساسية للمثلث.'},
+{u:'u5',q:'الزاويتان المتناظرتان الناتجتان عن قطع مستقيم لمستقيمين متوازيين متساويتان.',a:true,e:'الزوايا المتناظرة متساوية عند توازي المستقيمين.'},
+{u:'u7',q:'[[7/8 > 5/6]]',a:true,e:'7/8 = 21/24 و 5/6 = 20/24، و 21/24 أكبر.'},
+{u:'u8',q:'كل مربع هو مستطيل.',a:true,e:'المربع له أربع زوايا قائمة وأضلاعه المتقابلة متساوية ومتوازية، فهو حالة خاصة من المستطيل.'},
+{u:'u8',q:'كل معيّن هو مربع.',a:false,e:'المعيّن أضلاعه متساوية لكن زواياه ليست قائمة بالضرورة.'},
+{u:'u6',q:'أطوال الطلاب بالسنتيمتر بيانات كمية متصلة.',a:true,e:'الطول يُقاس ويمكن أن يأخذ أي قيمة ضمن مدى معيّن.'},
+{u:'u4',q:'1 كيلومتر = 100 متر.',a:false,e:'1 كم = 1000 م.'},
+{u:'u9',q:'[[3(x + 4) = 3x + 4]] لجميع قيم x.',a:false,e:'3(x + 4) = 3x + 12، فالضرب يشمل كل حد داخل القوس.'},
+{u:'u6',q:'السؤال «ألا توافق أن كرة القدم هي أفضل رياضة؟» سؤال مناسب في الاستبانة.',a:false,e:'سؤال موجِّه (متحيّز) يدفع المجيب إلى إجابة معيّنة، والسؤال الجيد محايد.'}
+];
+
+const PARTS=[
+{k:'mc',n:'الجزء الأول: اختيار من متعدد',d:'اختر الإجابة الصحيحة — درجة لكل سؤال',l:MC,p:1},
+{k:'num',n:'الجزء الثاني: أسئلة الإجابة القصيرة',d:'اكتب الناتج عددًا — درجتان لكل سؤال',l:NUM,p:2},
+{k:'tf',n:'الجزء الثالث: صح أم خطأ',d:'حدّد صحة العبارة — درجة لكل سؤال',l:TF,p:1}
+];
+const Q=[];PARTS.forEach(P=>P.l.forEach(x=>Q.push({...x,t:P.k,p:P.p,part:P.n})));
+Q.forEach((q,i)=>{q.id='q'+(i+1);q.i=i+1});
+const TOTAL=Q.reduce((s,q)=>s+q.p,0),LIMIT=120*60*1000,KEY='g8-math-t1-exam';
+
+const $=i=>document.getElementById(i);
+const M=s=>s.replace(/\[\[(.+?)\]\]/g,'<bdi class="m" dir="ltr">$1</bdi>');
+const AM=s=>s.replace(/[0-9A-Za-z(√∛−\-][0-9A-Za-z()+\-−×÷=/.²³⁴⁰°⇒≥<>√∛ ]*[0-9A-Za-z)²³⁴°]/g,m=>{let t='';while(m.endsWith(')')&&(m.split(')').length>m.split('(').length)){m=m.slice(0,-1);t=')'+t}return`<bdi dir="ltr" class="m">${m}</bdi>`+t});
+const isAr=s=>/[\u0600-\u06FF]/.test(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+let S;
+function parse(s){
+  if(s==null)return NaN;
+  s=String(s).trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+   .replace(/[−–—]/g,'-').replace(/٫/g,'.').replace(/[^\d.,،\-\/\s]/g,'').trim().replace(/\s*\/\s*/g,'/');
+  if(/^-?\d{1,3}([,،]\d{3})+$/.test(s)||/^-?\d{1,3}(\s\d{3})+$/.test(s))s=s.replace(/[,،\s]/g,'');
+  s=s.replace(/[,،]/g,'.');
+  let m=s.match(/^(-?)(\d+)\s+(\d+)\/(\d+)$/);
+  if(m)return(m[1]?-1:1)*(+m[2]+m[3]/m[4]);
+  m=s.match(/^(-?\d*\.?\d+)\/(\d*\.?\d+)$/);
+  if(m)return m[2]==0?NaN:m[1]/m[2];
+  return /^-?\d*\.?\d+$/.test(s)?+s:NaN;
+}
+function correct(q,v){
+  if(v===undefined||v==='')return false;
+  if(q.t==='mc')return +v===q.a;
+  if(q.t==='tf')return v===String(q.a);
+  const x=parse(v);return !isNaN(x)&&Math.abs(x-q.a)<=(q.tol??1e-6);
+}
+const fmt=n=>(Math.round(n*100)/100).toString();
+function show(q){
+  if(q.t==='mc')return M(q.o[q.a]);
+  if(q.t==='tf')return q.a?'صح':'خطأ';
+  return esc(q.s??fmt(q.a));
+}
+
+function render(){
+  let h='',n=0;
+  PARTS.forEach(P=>{
+    h+=`<section class="part"><div class="ph"><h2>${P.n}</h2><span>${P.d}</span></div>`;
+    P.l.forEach(()=>{
+      const q=Q[n++];
+      h+=`<div class="q" id="b${q.id}"><div class="qh"><span class="qn">${q.i}</span><div class="qt">${q.q.includes('[[')?M(q.q):AM(q.q)}<span class="tag">${U[q.u]}</span></div><span class="pts">${q.p===1?'درجة':'درجتان'}</span></div>`;
+      if(q.fig)h+=`<figure>${q.fig}</figure>`;
+      if(q.t==='mc')h+=`<div class="opts">${q.o.map((o,j)=>`<label class="opt"><input type="radio" name="${q.id}" value="${j}"><span${isAr(o)?'':' dir="ltr" class="m"'}>${isAr(o)?AM(o):M(o)}</span></label>`).join('')}</div>`;
+      else if(q.t==='tf')h+=`<div class="opts">${['true','false'].map(v=>`<label class="opt"><input type="radio" name="${q.id}" value="${v}"><span>${v==='true'?'صح ✓':'خطأ ✗'}</span></label>`).join('')}</div>`;
+      else h+=`<div class="ans"><input type="text" id="${q.id}" name="${q.id}" inputmode="decimal" aria-label="إجابة السؤال ${q.i}" placeholder="الإجابة"><span class="hint">أرقام فقط، ويمكن كتابة كسر</span></div>`;
+      h+=`<div class="fbw"></div></div>`;
+    });
+    h+='</section>';
+  });
+  $('ex').innerHTML=h;
+  $('dots').innerHTML=Q.map(q=>`<a href="#b${q.id}" id="d${q.id}">${q.i}</a>`).join('');
+}
+
+function fill(){
+  $('nm').value=S.name||'';
+  Q.forEach(q=>{
+    const v=S.ans[q.id];if(v===undefined)return;
+    if(q.t==='num')$(q.id).value=v;
+    else{const r=document.querySelector(`input[name="${q.id}"][value="${v}"]`);if(r)r.checked=true}
+  });
+}
+const answered=q=>S.ans[q.id]!==undefined&&String(S.ans[q.id]).trim()!=='';
+function progress(){
+  const c=Q.filter(answered).length;
+  $('cnt').textContent=`${c} / ${Q.length}`;
+  $('pg').style.width=(c/Q.length*100)+'%';
+  if(!S.done)Q.forEach(q=>$('d'+q.id).className=answered(q)?'f':'');
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+function tick(){
+  if(S.done){$('tm').textContent='تم التسليم';$('tm').classList.remove('low');return}
+  const left=Math.max(0,LIMIT-(Date.now()-S.start));
+  const mm=Math.floor(left/60000),ss=Math.floor(left%60000/1000);
+  $('tm').textContent=`${mm}:${String(ss).padStart(2,'0')}`;
+  $('tm').classList.toggle('low',left<10*60000);
+  if(left<=0)grade();
+}
+
+function ask(){
+  if(S.done){resetAll();return}
+  const un=Q.length-Q.filter(answered).length;
+  $('mdp').textContent=un?`لم تُجب عن ${un} سؤالًا. ستُحسب الأسئلة غير المجاب عنها خطأ. هل تريد التسليم الآن؟`:'أجبت عن جميع الأسئلة. هل تريد تسليم الورقة وعرض النتيجة؟';
+  $('md').classList.add('open');$('ok').focus();
+}
+
+function letter(p){return p>=90?['أ','ممتاز']:p>=80?['ب','جيد جدًا']:p>=65?['ج','جيد']:p>=50?['د','مقبول']:['هـ','يحتاج إلى مساعدة']}
+
+function grade(){
+  if(!S.done){S.done=true;S.end=Date.now();save()}
+  document.body.classList.add('done');
+  document.querySelectorAll('#ex input').forEach(i=>i.disabled=true);
+  let got=0;const per={},bp={};
+  Q.forEach(q=>{
+    const v=S.ans[q.id],ok=correct(q,v),box=$('b'+q.id);
+    if(ok)got+=q.p;
+    (per[q.u]??={g:0,t:0}).t+=q.p;if(ok)per[q.u].g+=q.p;
+    (bp[q.part]??={g:0,t:0,r:0,n:0}).t+=q.p;bp[q.part].n++;if(ok){bp[q.part].g+=q.p;bp[q.part].r++}
+    box.dataset.ok=ok?'1':'0';
+    $('d'+q.id).className=ok?'r':'w';
+    if(q.t==='num')$(q.id).className=ok?'ok':'bad';
+    else box.querySelectorAll('.opt').forEach(l=>{const iv=l.querySelector('input').value;
+      const right=q.t==='mc'?+iv===q.a:iv===String(q.a);
+      if(right)l.classList.add('ok');else if(iv===String(v))l.classList.add('bad')});
+    const mine=v===undefined||String(v).trim()===''?'لم تُجب':q.t==='mc'?M(q.o[+v]):q.t==='tf'?(v==='true'?'صح':'خطأ'):esc(v);
+    box.querySelector('.fbw').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><b>${ok?'✓ إجابة صحيحة':'✗ إجابة غير صحيحة'}</b> — ${ok?q.p:0} / ${q.p}<br>${ok?'':`إجابتك: ${mine}<br>`}الإجابة الصحيحة: <b>${show(q)}</b>${q.e?`<br>الشرح: ${AM(q.e)}`:''}</div>`;
+  });
+  const pct=got/TOTAL*100,[L,LT]=letter(pct),r=Q.filter(q=>$('b'+q.id).dataset.ok==='1').length;
+  const used=Math.round(((S.end||Date.now())-S.start)/60000),C=2*Math.PI*62;
+  const col=p=>p>=80?'var(--ok)':p>=50?'var(--pri)':'var(--bad)';
+  $('res').innerHTML=`
+  <div class="score">
+    <svg class="ring" viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="62" fill="none" stroke="#ffffff33" stroke-width="14"/><circle cx="75" cy="75" r="62" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C*pct/100} ${C}" transform="rotate(-90 75 75)"/><text x="75" y="84" text-anchor="middle" fill="#fff" font-size="28" font-weight="700" font-family="IBM Plex Sans Arabic,sans-serif">${Math.round(pct)}%</text></svg>
+    <div><div class="big">${fmt(got)} / ${TOTAL} درجة</div>
+    <p>${S.name?esc(S.name)+' — ':''}التقدير: <span class="grade">${L}</span> ${LT}</p>
+    <p>أجبت إجابة صحيحة عن ${r} من ${Q.length} سؤالًا في ${used} دقيقة.</p></div>
+  </div>
+  <div class="stats">${PARTS.map(P=>{const b=bp[P.n];return`<div><b>${fmt(b.g)} / ${b.t}</b><span>${P.n.split(':')[0]} — ${b.r} من ${b.n} صحيحة</span></div>`}).join('')}</div>
+  <h3>الأداء حسب الوحدة</h3>
+  ${Object.keys(U).filter(k=>per[k]).map(k=>{const p=per[k].g/per[k].t*100;return`<div class="ub"><span>${U[k]}</span><div class="t"><i style="width:${p}%;background:${col(p)}"></i></div><em>${fmt(per[k].g)}/${per[k].t}</em></div>`}).join('')}
+  <div class="filt"><button type="button" class="ghost on" data-f="all">كل الأسئلة</button><button type="button" class="ghost" data-f="bad">الأخطاء فقط (${Q.length-r})</button><button type="button" class="ghost" data-f="ok">الصحيحة فقط (${r})</button><button type="button" id="again">إعادة الامتحان</button></div>`;
+  $('sub1').textContent='إعادة الامتحان';
+  $('subw').style.display='none';
+  progress();tick();
+}
+
+function filt(f){
+  document.querySelectorAll('.filt [data-f]').forEach(b=>b.classList.toggle('on',b.dataset.f===f));
+  Q.forEach(q=>{const b=$('b'+q.id),ok=b.dataset.ok==='1';b.classList.toggle('hide',f==='bad'?ok:f==='ok'?!ok:false)});
+}
+
+function resetAll(){
+  S={ans:{},done:false,start:Date.now(),name:S.name||''};save();
+  document.body.classList.remove('done');$('res').innerHTML='';
+  render();fill();progress();tick();
+  $('sub1').textContent='تسليم الورقة';$('subw').style.display='';
+  scrollTo({top:0,behavior:'smooth'});
+}
+
+function start(d){
+  let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  S=(d&&d.ans)?d:(saved&&saved.ans)?saved:{ans:{},done:false,start:Date.now(),name:''};
+  render();fill();progress();
+  if(S.done)grade();
+  tick();setInterval(tick,1000);
+}
+
+$('ex').addEventListener('input',e=>{const t=e.target;if(!t.name||S.done)return;S.ans[t.name]=t.value;save();progress()});
+$('ex').addEventListener('change',e=>{const t=e.target;if(!t.name||S.done)return;S.ans[t.name]=t.value;save();progress()});
+$('ex').addEventListener('submit',e=>e.preventDefault());
+$('nm').addEventListener('input',e=>{S.name=e.target.value;save()});
+$('sub1').addEventListener('click',ask);
+$('sub2').addEventListener('click',ask);
+$('ok').addEventListener('click',()=>{$('md').classList.remove('open');grade();scrollTo({top:0,behavior:'smooth'})});
+$('no').addEventListener('click',()=>$('md').classList.remove('open'));
+addEventListener('keydown',e=>{if(e.key==='Escape')$('md').classList.remove('open')});
+$('res').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='again')resetAll();else filt(b.dataset.f)});
+
+window.claude?.hot?.snapshot(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
