@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>امتحان التربية الإسلامية للصف الثامن</title>
+<meta name="claude:search" content="امتحان تفاعلي في التربية الإسلامية للصف الثامن، الفصل الدراسي الأول، وفق المنهج العُماني. يجيب الطالب عن أسئلة اختيار من متعدد وصح وخطأ وإكمال وتصنيف تجويد وأسئلة مقالية، ويحصل على تصحيح فوري ودرجة وتحليل لكل درس. صفحة عربية بشريط علوي أحمر وزخرفة هندسية إسلامية، تشبه بنك أسئلة أو اختبارًا إلكترونيًا.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#120c0e);--ink:light-dark(#1d1416,#f4eeee);--mute:light-dark(#6b5c60,#b9a9ad);
+--red:#b3122e;--red2:light-dark(#8e0d24,#5c0817);--teal:light-dark(#007f7a,#3fd1c8);
+--card:light-dark(#ffffff,#1c1316);--line:light-dark(#eadfe1,#352629);--soft:light-dark(#fbf3f4,#241a1c);
+--ok:light-dark(#0b7a3b,#4fd68a);--okbg:light-dark(#e8f6ee,#10281a);--no:light-dark(#b3122e,#ff7a8f);--nobg:light-dark(#fdecef,#2e1117)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;line-height:1.2;margin:0}
+button,select{font:inherit}
+.wrap{max-width:1000px;margin:0 auto;padding-inline:max(16px,4vw)}
+header{background:var(--red);color:#fff;position:relative;overflow:hidden}
+header svg.pat{position:absolute;inset:0;width:100%;height:100%;opacity:.16}
+header .wrap{position:relative;padding-block:clamp(28px,5vw,56px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+header h1{font-size:clamp(30px,5vw,48px)}
+header p{margin:10px 0 0;font-size:17px;opacity:.92;max-width:60ch}
+.star{width:clamp(96px,16vw,168px);height:auto}
+@media(max-width:560px){header .wrap{grid-template-columns:1fr}.star{display:none}}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;font-size:15px}
+.facts b{font-size:22px;font-family:"Reem Kufi",sans-serif;margin-inline-end:4px}
+.ctrl{background:var(--red2);color:#fff}
+.ctrl .wrap{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding-block:14px}
+.seg{display:inline-flex;background:rgba(255,255,255,.12);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;color:#fff;padding:8px 16px;border-radius:999px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:var(--red)}
+.ctrl select{min-height:44px;border-radius:10px;border:0;padding:0 12px;font-size:16px;background:#fff;color:#1d1416;max-width:100%}
+.ctrl label{font-size:15px;display:flex;gap:8px;align-items:center}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;gap:14px;align-items:center;padding-block:10px;font-size:15px}
+.prog{flex:1;height:10px;background:var(--soft);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+.timer{font-variant-numeric:tabular-nums;font-weight:700}
+.secnav{display:flex;gap:8px;overflow-x:auto;padding-block:14px}
+.secnav a{flex:none;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:15px}
+.secnav a:hover{border-color:var(--red)}
+section.sec{padding-block:18px 8px}
+section.sec>h2{font-size:clamp(22px,3vw,28px);margin-bottom:4px;color:var(--red)}
+:root[data-theme=dark] section.sec>h2{color:#ff8fa0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) section.sec>h2{color:#ff8fa0}}
+.sec>p.hint{margin:0 0 14px;color:var(--mute);font-size:15px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px clamp(14px,3vw,24px);margin-bottom:14px}
+.q .top{display:flex;gap:10px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.q .n{font-family:"Reem Kufi",sans-serif;color:var(--red);font-size:18px}
+:root[data-theme=dark] .q .n{color:#ff8fa0}
+.tag{font-size:13px;color:var(--teal);background:var(--soft);border-radius:99px;padding:2px 10px}
+.q .stem{margin:6px 0 12px;font-weight:500}
+.ayah{font-family:"Amiri","Traditional Arabic",serif;color:var(--teal)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px}
+.opt{display:flex;align-items:center;gap:10px;text-align:start;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer}
+.opt:hover{border-color:var(--teal)}
+.opt:focus-visible,.seg button:focus-visible,select:focus-visible,.btn:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.opt .k{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-weight:700;font-size:14px}
+.opt[aria-pressed=true]{border-color:var(--teal);background:var(--soft)}
+.opt[aria-pressed=true] .k{background:var(--teal);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.right .k{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--no);background:var(--nobg)}
+.opt.wrong .k{background:var(--no);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:12px;border-radius:12px;padding:10px 14px;font-size:15.5px}
+.fb.ok{background:var(--okbg);color:var(--ok)}
+.fb.no{background:var(--nobg);color:var(--no)}
+.fb span{color:var(--ink)}
+.inl{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;padding:0 10px;margin:4px;max-width:100%}
+.inl.right{border-color:var(--ok);background:var(--okbg)}
+.inl.wrong{border-color:var(--no);background:var(--nobg)}
+textarea{width:100%;min-height:110px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:16px/1.7 inherit;font-family:inherit;padding:10px 12px}
+.model{margin-top:12px;background:var(--soft);border-radius:12px;padding:12px 16px}
+.model h3{font-size:17px;margin-bottom:6px;color:var(--teal)}
+.model label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}
+.model input{width:22px;height:22px;flex:none;margin-top:4px;accent-color:var(--teal)}
+.btn{border:0;border-radius:12px;min-height:48px;padding:0 22px;cursor:pointer;font-weight:700}
+.btn.p{background:var(--red);color:#fff}
+.btn.s{background:var(--soft);color:var(--ink);border:1.5px solid var(--line)}
+.btn.t{background:var(--teal);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.submit{padding-block:20px 40px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+#res{background:var(--red);color:#fff}
+#res[hidden]{display:none}
+#res .wrap{padding-block:clamp(28px,5vw,52px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px}
+@media(max-width:720px){#res .wrap{grid-template-columns:1fr}}
+.big{font-family:"Reem Kufi",sans-serif;font-size:clamp(56px,12vw,104px);line-height:1}
+.big small{font-size:.35em;opacity:.85}
+.grade{font-size:22px;margin-top:8px}
+.lrows{display:grid;gap:8px}
+.lr{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:15px}
+.lr .tr{height:12px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden}
+.lr .tr i{display:block;height:100%;background:#fff}
+.lr.weak .tr i{background:#ffd166}
+.lr b{text-align:start;font-variant-numeric:tabular-nums}
+#res .btn.s{background:#fff;color:var(--red);border:0}
+#res .btn.t{background:rgba(255,255,255,.16)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{padding-block:22px 40px}
+footer a{color:var(--teal)}
+.hide{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+<svg class="pat" aria-hidden="true"><defs><pattern id="g" width="80" height="80" patternUnits="userSpaceOnUse"><g fill="none" stroke="#fff" stroke-width="1.4"><path d="M40 4 50 30 76 40 50 50 40 76 30 50 4 40 30 30Z"/><rect x="22" y="22" width="36" height="36" transform="rotate(45 40 40)"/><rect x="22" y="22" width="36" height="36"/><circle cx="40" cy="40" r="8"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#g)"/></svg>
+<div class="wrap">
+<div>
+<h1>امتحان التربية الإسلامية<br>الصف الثامن · الفصل الدراسي الأول</h1>
+<p>امتحان تفاعلي على نمط امتحانات الوزارة في السنوات الخمس الأخيرة (2021–2026)، يغطي دروس الوحدتين الأولى والثانية من المنهج العُماني، مع تصحيح فوري وتحليل لمستواك في كل درس.</p>
+<div class="facts"><span><b id="fQ">0</b>سؤالًا</span><span><b id="fM">0</b>درجة</span><span><b>14</b>درسًا</span><span><b>90</b>دقيقة</span></div>
+</div>
+<svg class="star" viewBox="0 0 200 200" aria-hidden="true"><g transform="translate(100 100)"><rect x="-62" y="-62" width="124" height="124" rx="6" fill="#fff" opacity=".95"/><rect x="-62" y="-62" width="124" height="124" rx="6" fill="#fff" opacity=".95" transform="rotate(45)"/><rect x="-46" y="-46" width="92" height="92" fill="#b3122e"/><rect x="-46" y="-46" width="92" height="92" fill="#b3122e" transform="rotate(45)"/><circle r="30" fill="#fff"/><path d="M8-14a18 18 0 1 0 0 28a14 14 0 1 1 0-28z" fill="#b3122e"/><path d="M16-4l3 7 7 0-6 4 2 7-6-4-6 4 2-7-6-4 7 0z" fill="#b3122e"/></g></svg>
+</div>
+</header>
+
+<div class="ctrl"><div class="wrap">
+<div class="seg" role="group" aria-label="طريقة الحل">
+<button id="mTrain" aria-pressed="true">تدريب: تصحيح فوري</button>
+<button id="mExam" aria-pressed="false">امتحان: تصحيح في النهاية</button>
+</div>
+<label for="lesson">الدرس
+<select id="lesson"></select></label>
+<button class="btn s" id="restart" style="min-height:44px">ابدأ من جديد</button>
+</div></div>
+
+<div class="bar"><div class="wrap">
+<span id="cnt">0 / 0</span>
+<div class="prog" aria-hidden="true"><i id="pg"></i></div>
+<span class="timer" id="tm" title="الوقت المتبقي">90:00</span>
+</div></div>
+
+<main class="wrap">
+<nav class="secnav" id="nav" aria-label="أقسام الامتحان"></nav>
+<div id="qs"></div>
+<div class="submit">
+<button class="btn p" id="sub">إنهاء الامتحان وعرض النتيجة</button>
+<span id="left" style="color:var(--mute);font-size:15px"></span>
+</div>
+</main>
+
+<section id="res" hidden aria-live="polite"><div class="wrap">
+<div>
+<h2 style="font-size:24px">نتيجتك</h2>
+<div class="big" id="score">0<small>/0</small></div>
+<div class="grade" id="grade"></div>
+<p id="adv" style="opacity:.92"></p>
+<div class="row">
+<button class="btn s" id="retryW">أعد الأسئلة الخاطئة فقط</button>
+<button class="btn t" id="again">امتحان جديد</button>
+</div>
+</div>
+<div>
+<h2 style="font-size:20px;margin-bottom:12px">مستواك في كل درس</h2>
+<div class="lrows" id="lrows"></div>
+</div>
+</div></section>
+
+<footer><div class="wrap">
+الأسئلة من إعداد هذه الصفحة على نمط امتحانات الدور الأول للصف الثامن (أسئلة الاختيار، والصح والخطأ، والإكمال، والتصنيف، والتعليل، والمواقف) ووفق دروس كتاب الطالب للفصل الأول، وليست نسخة حرفية من أوراق الوزارة. للاطلاع على الأوراق الرسمية ونماذج إجاباتها راجع
+<a href="https://zawity.moe.gov.om/module.php?module=library-books&CatID=80">مكتبة الاختبارات في بوابة زاويتي</a>.
+</div></footer>
+
+<script>
+{
+const L=["أسباب النزول","سورة الحجرات (1–5)","وصايا نبوية","الله البصير","مقاصد الشريعة: الدين والنفس","غزوة الأحزاب","الأناة","إدغام المتجانسين والمتقاربين","سورة الحجرات (6–10)","المؤمن القوي","الغلو في الدين","مقاصد الشريعة: العقل والعرض والمال","حصار بني قريظة","تحمّل المسؤولية"];
+const S=[
+{id:"mc",t:"السؤال الأول: اختر الإجابة الصحيحة",h:"لكل سؤال درجة واحدة."},
+{id:"tf",t:"السؤال الثاني: صح أم خطأ",h:"لكل عبارة درجة واحدة. اقرأ التعليل بعد الإجابة."},
+{id:"fill",t:"السؤال الثالث: أكمل الفراغ",h:"اختر الكلمة المناسبة من القائمة. لكل فراغ درجة."},
+{id:"cls",t:"السؤال الرابع: التجويد — صنّف نوع الإدغام",h:"حدد نوع العلاقة بين الحرفين المدغمين. لكل كلمة درجة."},
+{id:"es",t:"السؤال الخامس: أجب بإيجاز",h:"اكتب إجابتك ثم اعرض الإجابة النموذجية وصحّح نفسك بتحديد النقاط التي ذكرتها. لكل سؤال درجتان."}];
+const Q=[
+// اختيار من متعدد
+{s:"mc",l:0,q:"القاعدة الصحيحة في فهم الآيات التي نزلت بسبب:",o:["العبرة بخصوص السبب لا بعموم اللفظ","العبرة بعموم اللفظ لا بخصوص السبب","الحكم خاص بمن نزلت فيه الآية","لا يُعمل بالآية بعد وفاة صاحب السبب"],a:1,w:"حكم الآية يشمل كل من يشبه حاله حال من نزلت فيه، لأن العبرة بعموم اللفظ."},
+{s:"mc",l:0,q:"الطريق الوحيد لمعرفة سبب نزول الآية هو:",o:["الاجتهاد والرأي","القياس على آيات أخرى","النقل الصحيح الصريح عن الصحابة","سياق السورة فقط"],a:2,w:"أسباب النزول لا تُعرف إلا بالرواية والنقل الصحيح الصريح عمن شهدوا التنزيل."},
+{s:"mc",l:1,q:"نزل قوله تعالى: «إِنَّ الَّذِينَ يُنَادُونَكَ مِن وَرَاءِ الْحُجُرَاتِ أَكْثَرُهُمْ لَا يَعْقِلُونَ» في:",o:["وفد بني تميم","يهود بني قريظة","الأوس والخزرج","بني المصطلق"],a:0,w:"نادى وفد بني تميم النبي ﷺ من خارج حجراته بصوت عالٍ، فنزلت الآية تأديبًا لهم."},
+{s:"mc",l:1,q:"معنى «لَا تُقَدِّمُوا بَيْنَ يَدَيِ اللَّهِ وَرَسُولِهِ»:",o:["لا تمشوا أمام النبي ﷺ","لا تقطعوا أمرًا قبل أن يحكم الله ورسوله فيه","لا تسألوا النبي ﷺ عن شيء","لا تجلسوا قريبًا من النبي ﷺ"],a:1,w:"المؤمن يقدّم حكم الله ورسوله على رأيه وهواه."},
+{s:"mc",l:2,q:"معنى «تجده تجاهك» في حديث: «احفظ الله تجده تجاهك»:",o:["تراه بعينك","تجده أمامك يعينك وينصرك ويحفظك","تجد ثوابه في الآخرة فقط","تجده في المسجد"],a:1,w:"من حفظ حدود الله وجد الله معه بالعون والتأييد والحفظ."},
+{s:"mc",l:2,q:"راوي حديث «يا غلام، إني أعلمك كلمات...» هو:",o:["أبو هريرة","أنس بن مالك","عبد الله بن عباس","معاذ بن جبل"],a:2,w:"قاله النبي ﷺ لعبد الله بن عباس رضي الله عنهما وهو غلام رديف له."},
+{s:"mc",l:3,q:"من آثار الإيمان باسم الله «البصير» في سلوك المسلم:",o:["كثرة الكلام","مراقبة الله في السر والعلن","الاكتفاء بالعبادة أمام الناس","ترك الأخذ بالأسباب"],a:1,w:"من علم أن الله يراه استحيا منه وأخلص عمله وأتقنه."},
+{s:"mc",l:4,q:"شرع الله القصاص حفظًا لـ:",o:["الدين","المال","النفس","العقل"],a:2,w:"القصاص يردع عن الاعتداء على الأرواح فيحفظ النفس."},
+{s:"mc",l:4,q:"من وسائل الشريعة في حفظ الدين:",o:["تحريم الخمر","إقامة العبادات والدعوة إلى الله","مشروعية البيع","تحريم السرقة"],a:1,w:"حفظ الدين يكون بإقامته (العبادات وتعلّمه) والدعوة إليه والدفاع عنه."},
+{s:"mc",l:5,q:"الصحابي الذي أشار بحفر الخندق هو:",o:["سلمان الفارسي","خالد بن الوليد","سعد بن معاذ","نعيم بن مسعود"],a:0,w:"أشار سلمان الفارسي بحفر الخندق، وهي خطة كانت معروفة عند الفرس، فقبلها النبي ﷺ."},
+{s:"mc",l:5,q:"وقعت غزوة الأحزاب (الخندق) في السنة:",o:["الثالثة للهجرة","الخامسة للهجرة","السابعة للهجرة","الثامنة للهجرة"],a:1,w:"كانت في شوال من السنة الخامسة للهجرة."},
+{s:"mc",l:5,q:"الصحابي الذي فرّق الله به بين الأحزاب وخذّل بعضهم عن بعض:",o:["علي بن أبي طالب","حذيفة بن اليمان","نعيم بن مسعود","سلمان الفارسي"],a:2,w:"أسلم نعيم بن مسعود سرًّا وأوقع الشك بين قريش وغطفان وبني قريظة."},
+{s:"mc",l:6,q:"قال النبي ﷺ لأشجّ عبد القيس: «إن فيك خصلتين يحبهما الله» وهما:",o:["الصدق والأمانة","الحلم والأناة","الكرم والشجاعة","الصبر والشكر"],a:1,w:"الحلم والأناة خصلتان يحبهما الله، والأناة هي التثبت وعدم العجلة."},
+{s:"mc",l:7,q:"الحكم التجويدي في «قَد تَّبَيَّنَ»:",o:["إدغام متماثلين","إدغام متجانسين","إدغام متقاربين","إظهار"],a:1,w:"الدال والتاء يخرجان من مخرج واحد (طرف اللسان مع أصول الثنايا العليا) ويختلفان في الصفات، فهما متجانسان."},
+{s:"mc",l:7,q:"الحكم التجويدي في «قُل رَّبِّ»:",o:["إدغام متقاربين","إدغام متجانسين","إدغام متماثلين","إخفاء"],a:0,w:"اللام والراء متقاربان في المخرج، فتُدغم اللام الساكنة في الراء."},
+{s:"mc",l:8,q:"معنى «فَتَبَيَّنُوا» في قوله تعالى: «إِن جَاءَكُمْ فَاسِقٌ بِنَبَإٍ فَتَبَيَّنُوا»:",o:["فاكتبوا الخبر","فتثبّتوا وتحققوا من صحة الخبر","فانشروا الخبر","فاتركوا الخبر"],a:1,w:"الآية تأمر بالتثبت من الأخبار قبل الحكم بها حتى لا نصيب قومًا بجهالة."},
+{s:"mc",l:8,q:"معنى «تَفِيءَ» في قوله تعالى: «حَتَّى تَفِيءَ إِلَى أَمْرِ اللَّهِ»:",o:["تهرب","ترجع","تنتصر","تتفرق"],a:1,w:"تفيء: ترجع إلى حكم الله وتكفّ عن البغي."},
+{s:"mc",l:9,q:"أكمل الحديث: «احرص على ما ينفعك، واستعن بالله ولا ...»:",o:["تغضب","تعجز","تحزن","تسأل"],a:1,w:"النبي ﷺ يحث على الجد والعمل وترك العجز والكسل."},
+{s:"mc",l:10,q:"الغلو في الدين هو:",o:["الالتزام بالفرائض","مجاوزة الحد المشروع بالتشدد والزيادة","التساهل في ترك الواجبات","طلب العلم الشرعي"],a:1,w:"الغلو مجاوزة الحد، وقد نهى عنه النبي ﷺ: «إياكم والغلو في الدين»."},
+{s:"mc",l:11,q:"حرّم الإسلام الخمر والمخدرات حفظًا لـ:",o:["العرض","المال","العقل","الدين"],a:2,w:"المسكرات تذهب العقل، والعقل مناط التكليف."},
+{s:"mc",l:11,q:"من وسائل الشريعة في حفظ المال:",o:["تحريم السرقة والربا","تحريم القذف","مشروعية الزواج","إقامة الصلاة"],a:0,w:"حفظ المال بمشروعية الكسب الحلال وتحريم السرقة والربا والغش وأكل أموال الناس بالباطل."},
+{s:"mc",l:12,q:"الصحابي الذي حكم في يهود بني قريظة بعد نزولهم من حصونهم:",o:["سعد بن عبادة","سعد بن معاذ","أبو بكر الصديق","عمر بن الخطاب"],a:1,w:"رضي بنو قريظة بحكم سعد بن معاذ سيد الأوس وكانوا حلفاءه."},
+{s:"mc",l:12,q:"سبب خروج المسلمين إلى بني قريظة:",o:["رفضهم دفع الجزية","نقضهم العهد مع المسلمين وتحالفهم مع الأحزاب","اعتداؤهم على قافلة تجارية","طلبهم الحرب صراحة"],a:1,w:"غدر بنو قريظة بالعهد في أشد أوقات غزوة الأحزاب، فكانت الخيانة سبب حصارهم."},
+{s:"mc",l:13,q:"يدل حديث «كلكم راعٍ وكلكم مسؤول عن رعيته» على أن:",o:["المسؤولية خاصة بالحاكم","كل فرد مسؤول عمّا تحت يده بحسب موقعه","المسؤولية خاصة بالكبار","المسؤولية في الآخرة فقط"],a:1,w:"الإمام والرجل والمرأة والخادم والولد... كلٌّ مسؤول بحسب موقعه."},
+// صح وخطأ
+{s:"tf",l:0,q:"نزل القرآن الكريم مفرّقًا على مدى ثلاث وعشرين سنة.",a:0,w:"نزل منجّمًا (مفرّقًا) بحسب الوقائع والأحوال طوال مدة البعثة."},
+{s:"tf",l:0,q:"لكل آية في القرآن الكريم سبب نزول.",a:1,w:"أكثر القرآن نزل ابتداءً دون سبب، وبعض الآيات فقط لها أسباب نزول."},
+{s:"tf",l:1,q:"رفع الصوت فوق صوت النبي ﷺ قد يكون سببًا في حبوط العمل.",a:0,w:"قال تعالى: «أَن تَحْبَطَ أَعْمَالُكُمْ وَأَنتُمْ لَا تَشْعُرُونَ»."},
+{s:"tf",l:3,q:"بصر الله تعالى يحتاج إلى آلة كبصر الإنسان.",a:1,w:"الله يبصر كل شيء ظاهره وباطنه دون حاجة إلى آلة، أما بصر الإنسان فمحدود."},
+{s:"tf",l:4,q:"قصر الصلاة في السفر مثال على الضروريات.",a:1,w:"هو من الحاجيات التي شُرعت لرفع الحرج والمشقة."},
+{s:"tf",l:5,q:"شارك النبي ﷺ أصحابه في حفر الخندق.",a:0,w:"شارك بنفسه في الحفر ونقل التراب، فكان قدوة في العمل."},
+{s:"tf",l:6,q:"الأناة تعني تأخير الأعمال والتكاسل عن إنجازها.",a:1,w:"الأناة تثبّت وتروٍّ دون تسويف أو كسل."},
+{s:"tf",l:7,q:"المتقاربان حرفان تقاربا في المخرج أو الصفة.",a:0,w:"أما المتجانسان فاتفقا مخرجًا واختلفا صفةً، والمتماثلان اتفقا مخرجًا وصفة."},
+{s:"tf",l:8,q:"أمر الله المؤمنين بالإصلاح بين الطائفتين المتقاتلتين من المؤمنين.",a:0,w:"«وَإِن طَائِفَتَانِ مِنَ الْمُؤْمِنِينَ اقْتَتَلُوا فَأَصْلِحُوا بَيْنَهُمَا»."},
+{s:"tf",l:9,q:"أرشد الحديث المسلم أن يقول عند المصيبة: لو أني فعلت كذا لكان كذا.",a:1,w:"بل يقول: «قدر الله وما شاء فعل»، فإن «لو» تفتح عمل الشيطان."},
+{s:"tf",l:10,q:"من مظاهر الغلو التشدد على النفس فيما لم يوجبه الله، وتكفير المسلمين.",a:0,w:"كحال النفر الثلاثة الذين أرادوا التشدد فقال ﷺ: «فمن رغب عن سنتي فليس مني»."},
+{s:"tf",l:12,q:"قال النبي ﷺ لأصحابه: «لا يصلّينّ أحد العصر إلا في بني قريظة».",a:0,w:"قالها بعد عودته من الخندق مباشرة حثًّا على الإسراع."},
+{s:"tf",l:13,q:"تحمّل المسؤولية خاص بالحكام والمسؤولين فقط.",a:1,w:"كل فرد مسؤول: الطالب عن دراسته، والابن عن بره بوالديه، والموظف عن عمله."},
+// إكمال
+{s:"fill",l:2,q:"«وإذا سألتَ فاسأل الله، وإذا استعنتَ ____».",o:["فاستعن بالناس","فاستعن بالله","فاصبر","فتوكل"],a:1,w:"الاستعانة الحقيقية بالله وحده مع الأخذ بالأسباب."},
+{s:"fill",l:1,q:"«إِنَّ الَّذِينَ يَغُضُّونَ أَصْوَاتَهُمْ عِندَ رَسُولِ اللَّهِ أُولَئِكَ الَّذِينَ امْتَحَنَ اللَّهُ قُلُوبَهُمْ ____».",o:["للإيمان","للتقوى","للصبر","للهدى"],a:1,w:"امتحن الله قلوبهم للتقوى: أخلصها وطهّرها."},
+{s:"fill",l:4,q:"الضروريات الخمس: الدين والنفس والعقل والعرض و____.",o:["المال","الوطن","العلم","الصحة"],a:0,w:"هذه الكليات الخمس التي جاءت الشريعة لحفظها."},
+{s:"fill",l:5,q:"بلغ عدد جيش الأحزاب قرابة ____ مقاتل.",o:["ألف","ثلاثة آلاف","عشرة آلاف","مئة ألف"],a:2,w:"اجتمعت قريش وغطفان ومن معهم في نحو عشرة آلاف، والمسلمون نحو ثلاثة آلاف."},
+{s:"fill",l:8,q:"«إِنَّمَا الْمُؤْمِنُونَ ____ فَأَصْلِحُوا بَيْنَ أَخَوَيْكُمْ».",o:["أولياء","إخوة","رحماء","أصحاب"],a:1,w:"الأخوة الإيمانية توجب الإصلاح بين المتخاصمين."},
+{s:"fill",l:9,q:"«المؤمن القوي خير وأحب إلى الله من المؤمن ____، وفي كلٍّ خير».",o:["الفقير","الضعيف","الكسول","الجاهل"],a:1,w:"القوة تشمل قوة الإيمان والعلم والجسد والإرادة."},
+{s:"fill",l:10,q:"«إياكم والغلوَّ في الدين، فإنما أهلك من كان قبلكم ____».",o:["الكِبر","الغلوُّ في الدين","البخل","الحسد"],a:1,w:"حذّر النبي ﷺ من الغلو لأنه سبب هلاك الأمم السابقة."},
+{s:"fill",l:11,q:"شرع الإسلام الزواج وحرّم الزنا والقذف حفظًا لـ____.",o:["العقل","المال","العرض","النفس"],a:2,w:"حفظ العرض (النسل) بالزواج وتحريم الزنا وإقامة حد القذف."},
+// تصنيف
+{s:"cls",l:7,q:"«قَد تَّبَيَّنَ»",a:1,w:"د + ت: مخرج واحد، صفات مختلفة."},
+{s:"cls",l:7,q:"«اضْرِب بِّعَصَاكَ»",a:0,w:"باء ساكنة بعدها باء متحركة."},
+{s:"cls",l:7,q:"«أَلَمْ نَخْلُقكُّم»",a:2,w:"ق + ك: مخرجان متقاربان من أقصى اللسان."},
+{s:"cls",l:7,q:"«إِذ ظَّلَمُوا»",a:1,w:"ذ + ظ: مخرج واحد (طرف اللسان مع أطراف الثنايا العليا)."},
+{s:"cls",l:7,q:"«ارْكَب مَّعَنَا»",a:1,w:"ب + م: كلاهما من الشفتين، ويختلفان في الصفات."},
+{s:"cls",l:7,q:"«بَل رَّفَعَهُ»",a:2,w:"ل + ر: متقاربان في المخرج."},
+{s:"cls",l:7,q:"«وَدَّت طَّائِفَةٌ»",a:1,w:"ت + ط: مخرج واحد، صفات مختلفة."},
+// مقالي
+{s:"es",l:0,q:"عدّد ثلاثًا من فوائد معرفة أسباب النزول.",p:["فهم معنى الآية فهمًا صحيحًا وإزالة الإشكال عنها","معرفة حكمة التشريع","معرفة من نزلت فيه الآية / تثبيت قلب النبي ﷺ والمؤمنين"]},
+{s:"es",l:5,q:"علّل: انتصار المسلمين في غزوة الأحزاب رغم كثرة عدد عدوهم. (اذكر سببين)",p:["حفر الخندق الذي فاجأ الأحزاب ومنعهم من اقتحام المدينة","تأييد الله بالريح والملائكة، وتخذيل نعيم بن مسعود بين الأحزاب، وصبر المسلمين وثباتهم"]},
+{s:"es",l:8,q:"استنبط من سورة الحجرات (6–10) ثلاثة توجيهات لبناء مجتمع متماسك.",p:["التثبت من الأخبار قبل نشرها والحكم بها","الإصلاح بين المتخاصمين بالعدل (وأقسطوا)","تقوية الأخوة الإيمانية بين المؤمنين"]},
+{s:"es",l:10,q:"اذكر سببًا من أسباب الغلو في الدين، وطريقةً لعلاجه.",p:["من الأسباب: الجهل بأحكام الدين، أو أخذ العلم من غير أهله، أو اتباع الهوى","من العلاج: طلب العلم من العلماء الموثوقين، والاعتدال واتباع سنة النبي ﷺ في الوسطية"]},
+{s:"es",l:11,q:"وضّح وسيلتين شرعهما الإسلام لحفظ العقل.",p:["تحريم الخمر والمخدرات وكل ما يذهب العقل","الحث على طلب العلم والتفكر والتدبر"]},
+{s:"es",l:13,q:"موقف: زميلك أهمل نصيبه في مشروع جماعي ثم ألقى اللوم على غيره. بماذا تنصحه في ضوء درس تحمّل المسؤولية؟",p:["أن يعترف بخطئه ولا يلقي اللوم على غيره، فكل إنسان مسؤول عن عمله","أن يؤدي ما كُلّف به بإتقان ويتدارك تقصيره، مستشهدًا بحديث «كلكم راعٍ وكلكم مسؤول عن رعيته»"]}
+];
+const CLS=["متماثلين","متجانسين","متقاربين"];
+Q.forEach((q,i)=>{q.id="q"+i;q.m=q.s==="es"?2:1});
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const AR="أبجد";
+let st={mode:"train",les:-1,ans:{},txt:{},rev:{},pts:{},done:false,end:0,only:null};
+const KEY="g8-islamic-s1-v1";
+const hot=window.claude?.hot;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+hot?.snapshot?.(()=>st);
+const active=()=>Q.filter(q=>(st.les<0||q.l===st.les)&&(!st.only||st.only.includes(q.id)));
+const isAns=q=>q.s==="es"?!!st.rev[q.id]:st.ans[q.id]!==undefined;
+const shown=q=>st.done||(st.mode==="train"&&isAns(q));
+function got(q){if(q.s==="es"){const p=st.pts[q.id]||[];return q.m*p.filter(Boolean).length/q.p.length}return st.ans[q.id]===q.a?1:0}
+function fb(q){
+ if(q.s==="es")return"";
+ const ok=st.ans[q.id]===q.a;
+ if(st.ans[q.id]===undefined)return`<div class="fb no">لم تُجب. الإجابة الصحيحة: <b>${esc(corr(q))}</b> — <span>${esc(q.w)}</span></div>`;
+ return`<div class="fb ${ok?"ok":"no"}">${ok?"إجابة صحيحة.":"إجابة خاطئة. الصحيح: <b>"+esc(corr(q))+"</b>"} — <span>${esc(q.w)}</span></div>`}
+function corr(q){return q.s==="tf"?["صح","خطأ"][q.a]:q.s==="cls"?"إدغام "+CLS[q.a]:q.o[q.a]}
+function opts(q,list){
+ const sh=shown(q);
+ return`<div class="opts">${list.map((t,k)=>{let c="";if(sh){if(k===q.a)c="right";else if(st.ans[q.id]===k)c="wrong"}
+ return`<button class="opt ${c}" data-q="${q.id}" data-k="${k}" aria-pressed="${st.ans[q.id]===k}" ${sh?"disabled":""}><span class="k">${AR[k]}</span><span>${esc(t)}</span></button>`}).join("")}</div>`}
+function card(q,n){
+ const sh=shown(q);let body="";
+ if(q.s==="mc")body=`<div class="stem">${esc(q.q)}</div>${opts(q,q.o)}`;
+ else if(q.s==="tf")body=`<div class="stem">${esc(q.q)}</div>${opts(q,["صح","خطأ"])}`;
+ else if(q.s==="cls")body=`<div class="stem">نوع الإدغام في <span class="ayah">${esc(q.q)}</span>:</div>${opts(q,CLS.map(c=>"إدغام "+c))}`;
+ else if(q.s==="fill"){
+  const cls=sh?(st.ans[q.id]===q.a?"right":"wrong"):"";
+  const sel=`<select class="inl ${cls}" id="f-${q.id}" data-f="${q.id}" aria-label="اختر الكلمة" ${sh?"disabled":""}><option value="">— اختر —</option>${q.o.map((t,k)=>`<option value="${k}" ${st.ans[q.id]===k?"selected":""}>${esc(t)}</option>`).join("")}</select>`;
+  body=`<div class="stem">${esc(q.q).replace("____",sel)}</div>`}
+ else{
+  const r=st.rev[q.id],p=st.pts[q.id]||[];
+  body=`<div class="stem">${esc(q.q)}</div><textarea id="t-${q.id}" data-t="${q.id}" placeholder="اكتب إجابتك هنا…">${esc(st.txt[q.id]||"")}</textarea>
+  ${r?`<div class="model"><h3>الإجابة النموذجية — حدّد ما ذكرته في إجابتك</h3>${q.p.map((x,k)=>`<label><input type="checkbox" id="c-${q.id}-${k}" data-c="${q.id}" data-k="${k}" ${p[k]?"checked":""}><span>${esc(x)}</span></label>`).join("")}<div style="font-size:15px;color:var(--mute)">درجتك: ${fmt(got(q))} من ${q.m}</div></div>`:`<div class="row"><button class="btn t" data-r="${q.id}">اعرض الإجابة النموذجية</button></div>`}`}
+ return`<article class="q" id="${q.id}"><div class="top"><span class="n">${n}</span><span class="tag">${esc(L[q.l])}</span></div>${body}${sh?fb(q):""}</article>`}
+const fmt=x=>Math.round(x*10)/10;
+function render(){
+ $("mTrain").setAttribute("aria-pressed",st.mode==="train");$("mExam").setAttribute("aria-pressed",st.mode==="exam");
+ $("lesson").value=st.les;
+ const A=active();let h="",nav="";
+ S.forEach(s=>{const qs=A.filter(q=>q.s===s.id);if(!qs.length)return;
+  nav+=`<a href="#s-${s.id}">${esc(s.t.split(":")[0])}</a>`;
+  h+=`<section class="sec" id="s-${s.id}"><h2>${esc(s.t)}</h2><p class="hint">${esc(s.h)}</p>${qs.map((q,i)=>card(q,(i+1)+".")).join("")}</section>`});
+ $("qs").innerHTML=h||`<p>لا توجد أسئلة لهذا الاختيار.</p>`;$("nav").innerHTML=nav;
+ const tot=A.reduce((a,q)=>a+q.m,0);$("fQ").textContent=Q.length;$("fM").textContent=Q.reduce((a,q)=>a+q.m,0);
+ $("sub").classList.toggle("hide",st.done);
+ prog();if(st.done)results();else $("res").hidden=true;save()}
+function prog(){const A=active(),d=A.filter(isAns).length;$("cnt").textContent=`أجبت ${d} من ${A.length}`;$("pg").style.width=(A.length?d/A.length*100:0)+"%";
+ const left=A.length-d;$("left").textContent=st.done?"":left?`بقي ${left} سؤالًا دون إجابة.`:"أجبت عن جميع الأسئلة."}
+function results(){
+ const A=active(),tot=A.reduce((a,q)=>a+q.m,0),sc=A.reduce((a,q)=>a+got(q),0),pc=tot?sc/tot*100:0;
+ $("score").innerHTML=`${fmt(sc)}<small>/${tot}</small>`;
+ $("grade").textContent=`${Math.round(pc)}% — `+(pc>=90?"ممتاز، أحسنت!":pc>=80?"جيد جدًا":pc>=65?"جيد":pc>=50?"مقبول، تحتاج إلى مراجعة":"تحتاج إلى مراجعة الدروس جيدًا");
+ const by=L.map((n,i)=>{const qs=A.filter(q=>q.l===i);const t=qs.reduce((a,q)=>a+q.m,0);return{n,t,g:qs.reduce((a,q)=>a+got(q),0)}}).filter(x=>x.t);
+ const weak=by.filter(x=>x.g/x.t<.7).map(x=>x.n);
+ $("adv").textContent=weak.length?"راجع هذه الدروس: "+weak.join("، ")+".":"مستواك جيد في جميع الدروس.";
+ $("lrows").innerHTML=by.map(x=>`<div class="lr ${x.g/x.t<.7?"weak":""}"><span>${esc(x.n)}</span><span class="tr"><i style="width:${x.g/x.t*100}%"></i></span><b>${fmt(x.g)}/${x.t}</b></div>`).join("");
+ $("retryW").classList.toggle("hide",!A.some(q=>got(q)<q.m));
+ $("res").hidden=false}
+function finish(){st.done=true;render();$("res").scrollIntoView({behavior:"smooth"})}
+function reset(only){st.ans={};st.txt={};st.rev={};st.pts={};st.done=false;st.only=only||null;st.end=Date.now()+90*60e3;render();scrollTo({top:0,behavior:"smooth"})}
+$("qs").addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b||st.done)return;
+ if(b.dataset.q){const q=Q.find(x=>x.id===b.dataset.q);if(shown(q))return;st.ans[q.id]=+b.dataset.k;update(q)}
+ else if(b.dataset.r){st.rev[b.dataset.r]=true;update(Q.find(x=>x.id===b.dataset.r))}});
+$("qs").addEventListener("change",e=>{
+ const t=e.target;
+ if(t.dataset.f){const q=Q.find(x=>x.id===t.dataset.f);if(t.value==="")delete st.ans[q.id];else st.ans[q.id]=+t.value;update(q)}
+ else if(t.dataset.c){const p=st.pts[t.dataset.c]||(st.pts[t.dataset.c]=[]);p[+t.dataset.k]=t.checked;update(Q.find(x=>x.id===t.dataset.c))}});
+$("qs").addEventListener("input",e=>{const t=e.target;if(t.dataset.t){st.txt[t.dataset.t]=t.value;save()}});
+function update(q){const el=$(q.id),n=el.querySelector(".n").textContent;el.outerHTML=card(q,n);prog();save();if(st.done)results()}
+$("mTrain").onclick=()=>{st.mode="train";render()};
+$("mExam").onclick=()=>{st.mode="exam";render()};
+$("lesson").innerHTML=`<option value="-1">كل الدروس (امتحان شامل)</option>`+L.map((n,i)=>`<option value="${i}">${esc(n)}</option>`).join("");
+$("lesson").onchange=e=>{st.les=+e.target.value;st.only=null;render()};
+$("restart").onclick=()=>reset();
+$("again").onclick=()=>reset();
+$("retryW").onclick=()=>reset(active().filter(q=>got(q)<q.m).map(q=>q.id));
+$("sub").onclick=finish;
+function tick(){const ms=Math.max(0,st.end-Date.now());const m=Math.floor(ms/60e3),s=Math.floor(ms%60e3/1e3);
+ $("tm").textContent=st.done?"انتهى":`${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+ if(!st.done&&ms===0&&st.mode==="exam")finish()}
+function start(d){
+ let saved=d&&d.ans?d:null;if(!saved){try{saved=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}}
+ if(saved&&saved.ans)st=Object.assign(st,saved);
+ if(!st.end||st.end<Date.now()-864e5)st.end=Date.now()+90*60e3;
+ render();tick();setInterval(tick,1000)}
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
