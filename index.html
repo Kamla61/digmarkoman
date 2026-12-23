@@ -29,7 +29,7 @@ label:has(:checked){border-color:var(--line);background:var(--sand)}
 label:has(:focus-visible),button:focus-visible,textarea:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
 input{accent-color:var(--line);width:20px;height:20px;flex:none}
 .good{border-color:var(--ok)!important;box-shadow:inset 0 0 0 1px var(--ok)}.bad{border-color:var(--hot)!important;box-shadow:inset 0 0 0 1px var(--hot)}
-.why{margin:8px 0 0}.why b{color:var(--ok)}.why.n b{color:var(--hot)}
+.why p{margin:6px 0 0}.why.p b:not(.k){color:inherit}.why b.k{color:inherit!important}.pt{display:inline-block;padding:0 10px;border-radius:8px;background:var(--sand);font-size:15px;white-space:nowrap}fieldset{scroll-margin-top:70px}fieldset:focus{outline:none}#rev ol{list-style:none;margin:0;padding:0}#rev li{padding:14px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 35%,transparent)}#rev p{margin:0 0 4px;overflow-wrap:anywhere}#rev .x b{color:var(--hot)}#rev .y b{color:var(--ok)}#rev a{color:var(--line);display:inline-block;padding:6px 0}#res a{color:inherit}.why{margin:8px 0 0}.why b{color:var(--ok)}.why.n b{color:var(--hot)}
 textarea{width:100%;margin-top:8px;font:18px/2 'Noto Naskh Arabic',serif;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 button{min-height:48px;padding:8px 24px;border:0;border-radius:10px;background:var(--hot);color:light-dark(#fff,#2a0d06);font-size:16px;cursor:pointer}
 button.s{background:none;color:var(--ink);border:1.5px solid var(--line)}
@@ -47,8 +47,8 @@ h2 small{font-weight:500;font-size:15px}.v{display:grid;grid-template-columns:re
 <header><div class="w"><h1>امتحانات اللغة العربية السابقة</h1><p>الصف الخامس، الفصل الدراسي الأول، سلطنة عُمان</p><div id="pick"><label for="sel">اختر امتحانًا من البنك</label><select id="sel"></select><button id="mix" type="button">امتحان مختلط جديد</button></div><p id="src"></p></div>
 <svg viewBox="0 0 1000 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#2b7f83" d="M0 130Q160 50 330 110T640 80T1000 120V220H0"/><path fill="#e2bd7c" d="M560 190V95h22v-12h14v12h14v-12h14v12h16V60h14V48h16v12h18V48h16v12h16V48h16v12h12v35h16v-12h14v12h14v-12h14v12h20v95z"/><path fill="#c79a58" d="M736 60h12v35h16v-12h14v12h14v-12h14v12h20v95h-90z"/><path fill="#6b4022" d="M668 190v-38q18-26 36 0v38zM600 120h12v20h-12zM770 120h12v20h-12z"/><path fill="#d3a765" d="M0 186H1000V220H0"/><path fill="#7fd6dc" d="M0 203Q250 190 500 203T1000 201V213Q750 206 500 214T0 214"/><g id="palm"><path stroke="#6b4022" stroke-width="13" fill="none" d="M250 194Q262 130 248 84"/><g fill="none" stroke="#1e6b3c" stroke-width="12" stroke-linecap="round"><path d="M248 84Q200 50 168 96M248 84Q296 48 330 92M248 84Q206 82 190 130M248 84Q292 80 308 126M248 84Q226 34 192 40M248 84Q272 32 306 38"/></g><path stroke="#b3361f" stroke-width="9" stroke-linecap="round" d="M240 94v16M257 94v16"/></g><use href="#palm" transform="translate(-60 62) scale(.68)"/></svg></header>
 <div class="bar"><div class="w"><span id="cnt"></span><progress id="pg" aria-label="التقدم في الإجابة"></progress><span id="tm"></span></div></div>
-<main class="w"><div id="res" tabindex="-1" aria-live="polite"></div><div id="ex"></div>
-<div class="act"><p id="msg" role="status"></p><button id="go">سلّم الإجابات</button><button id="again" class="s" hidden>أعد ما أخطأت فيه</button><button id="new" class="s">ابدأ من جديد</button></div><p class="ft">الأسئلة ونماذج الإجابة من «تجميع امتحانات نهاية الفصل الأول، اللغة العربية، الصف الخامس»، إعداد وتصميم الأستاذ محمود بن يوسف بن راشد البلوشي. حُوّلت بعض أسئلة الجداول والتصويب والضبط والترقيم إلى اختيارات لتُصحَّح آليًّا، وأُضيفت تعليلات قصيرة. هذه صفحة تدريب غير رسمية.</p></main>
+<main class="w"><div id="res" tabindex="-1" aria-live="polite"></div><section id="rev"></section><div id="ex"></div>
+<div class="act"><p id="msg" role="status"></p><button id="go">سلّم الإجابات</button><button id="again" class="s" hidden>أعد ما أخطأت فيه</button><button id="new" class="s">ابدأ من جديد</button></div><p class="ft">الأسئلة ونماذج الإجابة من «تجميع امتحانات نهاية الفصل الأول، اللغة العربية، الصف الخامس»، إعداد وتصميم الأستاذ محمود بن يوسف بن راشد البلوشي. حُوّلت بعض أسئلة الجداول والتصويب والضبط والترقيم إلى اختيارات لتُصحَّح آليًّا، وأُضيفت تعليلات قصيرة. درجات الأسئلة المقالية مقترحة بمطابقة الكلمات الأساسية في نموذج الإجابة، وقد تحتاج إلى تعديل. هذه صفحة تدريب غير رسمية.</p></main>
 <script>{
 // أنواع الأسئلة: C اختيار (رقم الصحيح من صفر)، S إجابة قصيرة تُصحح آليًا، O إجابة مفتوحة يقدّرها الطالب من النموذج. m: الدرجة
 const C=(q,o,a,w='',m=1)=>({k:'c',q,o,a,w,m}),S=(q,ok,w,m=1)=>({k:'s',q,ok,w,m}),O=(q,w,m=1)=>({k:'o',q,w,m});
@@ -511,10 +511,53 @@ KH('عليه توكلت وإليه أنيب')]}]});
 [['2025/2026','الدور الأول، صباحي','اليد الماهرة'],['2025/2026','الدور الأول، مسائي','الرياضة'],['2023/2024','الظاهرة، الدور الأول','بر الوالدين']].forEach((v,i)=>[EXAMS[i].y,EXAMS[i].l,EXAMS[i].x]=v);
 const ORDER=[0,1,3,4,5,6,7,8,2,9,10];
 
+// معايير تصحيح الأسئلة المقالية: «;» عناصر الإجابة، «|» بدائل، «&» كلمات مجتمعة، «=» كلمة كاملة، «!» بالضبط كما كُتبت،
+// «ن:» يكفي ن عناصر، «^» الترتيب شرط، «~» سؤال رأي: لا يُخطَّأ آليًّا بل يُترك للتقدير
+const BN='=بن;علمين|اسمين',AM='بالام|كالام|شبه&=الام|شبه&=ام|شبه&=بام|مثل&=الام|مثل&=ام';
+Object.entries({
+'0-0-4':'2:ملاحظ;مسافات|قياس;ضبط|احكام;ضجيج|صوت;حديث|يلهي','0-0-5':'رسم;نحت','0-0-6':'~تقصير|مخلص|خطا|غير|سلبي|ليس|سيء|اهمال|يندم|فشل|رسوب|يضر','0-0-7':'~وقت|جدول|اول باول|تنظيم|تاجيل|يوم|تركيز|هاتف|مراجع|هدوء|هادئ|خطه',
+'0-1-2':'2:عزم;قوه;تغلب','0-1-4':'دابه|حيوان|حصان|خيل|فرس|جمل|شبه&يركب','0-1-5':'يهاب;ينثن','0-1-7':'قيم|مكان|اهمي|حب|تقدير|يقدر|فضل','0-4-7':'=بن;نداء|بعد يا|بيا',
+'1-0-4':'عضل|قلب|رئتين|رئه|امراض|مرض|وزن|سمن|جسم|لياق;توتر|اكتئاب|قلق|مزاج|ثقه|ذاكر|تركيز|سعاد|راحه','1-0-7':'~خطا|صحه|صحي|غير|فوائد|مفيد|ضار|يضر|سلبي|مرض|ليس','1-0-8':'~مشي|برنامج|مساب|نادي|وقت|كره|تشجيع|فوائد|اشجع|معا|تدريج|يوم',
+'1-1-4':'عظم|مكان|مجد|امجاد|فخر|افتخار|تاريخ|خلود|عريق','1-1-5':AM,'1-1-6':'قدره البارئ|خير الخالقين|تدبر;المبين','1-1-8':'=نا|وفدنا|تبلغنا','1-4-7':BN,
+'2-0-2':'طاع|حترم|احترام|حب|حديث|ادب|انصات|استماع|مساعد|خدم;صدق|عهد|دعاء|ندعو|يدعو|رحم|مغفر|اكرام|يكرم|اصدقا','2-0-3':'اهتمام|عظيم|عظم|مكان|اهمي|فضل|قدر|منزل','2-0-4':'عذاب|عقوب|عقاب|يعاقب|يعذب;دنيا|حياه|موت','2-0-5':'وقضي&تعبدوا;احسانا','2-0-6':'~بر|حترم|احترام|طاع|اطع|احسن|صوتك|حق|رضا|يرضي|توب',
+'2-1-2':'خيان|خان|فتح|اطلاع|اطلع|قراء','2-1-3':'فتح|قرا|اطلع|اطلاع|خان|خيان','2-1-5':'2:رياض|حدائق|مزارع;رعايه|اقام|رحيل|تكرم;تاج','2-3-10':'ممتعه;!ٌ|ضمه|بالضم|مرفوع','2-4-4':'نداء|بعد يا|بيا',
+'3-0-4':'2:ركوب|مسابق;رمي|نشاب|قوس;رمح|رماح','3-0-5':'2:جسد|جسم|قوه;رجاح|=العقل;موازن;شرف|خلق|اخلاق|حلم;صبر;غدر|خديع;شجاع','3-0-6':'~عرب|عروب|اصال|تراث|اخلاق|شجاع|سنه|رسول|رياض|صحه|اجداد|صبر','3-0-7':'~مساب|ناد|مدارس|مدرس|تشجيع|سباق|مهرجان|تدريب|اهتمام',
+'3-1-2':'مربوط|حبل|عقد|رباط|يربط','3-1-3':'رسول|تبليغ|بلغ|دعو|كتاب|رسال','3-1-5':'وفد|ذهب|اول&اسلم|سافر|دعو','3-1-8':'2:خير المرسلين;ثاني اثنين;الحق المبين','3-4-7':BN,
+'4-0-4':'2:ارقام|تواريخ;معادلات|رياضي;يدوي|مهار;علمي|انجاز','4-0-7':'~تكرار|يكرر|مراجع|يراجع|ترديد|حفظ|تمرين|تلخيص|كتاب|فهم','4-1-3':'2:التزمنا;ننقض;دفعنا;نزعنا;عمين','4-1-4':'قوه|سيطر|حكم|مكان|ملك|سلط|علو|رفع','4-1-5':'^وافي بكتاب المصطفي;يدعونا فكنا الارشدين','4-1-6':'2:ثاني اثنين;الحق المبين;يد الله;عمين','4-1-7':'حافظ|حماي|بناء|مشارك|صون;دراس|يدرس|استفاد|اعتزاز|يعتز|فخر|افتخ|معرف|تعلم',
+'4-3-9':'^=اجتهد;=الطالب','4-4-7':BN,
+'5-0-2':'بحر|ملاح|اسطول|تجار','5-0-4':'سند;احباش|سقطري','5-0-5':'ميناء|موانئ|تجار|قصبه;صين|شرق|افريقيا|عراق|يمن','5-0-6':'~غير|خطا|=لا|سلبي|ليس;سماح|دين|اسلام|صدق|امان|غش|اخلاق|حرام','5-1-2':'تاريخ|فخر|افتخار|مجد|امجاد|تامل','5-1-3':'تحليل|حلل|تامل|فكر','5-1-4':AM,'5-1-5':'^كم قام فينا كاتبا;يملا الاوراق بالحق المبين','5-1-6':'ياء&نون|=ين|=ي&=ن','5-1-7':'~فخر|فخور|اعتزاز|اعتز|حب|انتماء|سعاد|شكر',
+'5-3-10':'^=الكتاب;=مفيد','5-4-4':'علمين|اسمين','5-4-5':'=ابن;=بن',
+'6-0-2':'~شتاء|عاصف|عواصف|ثلج|ثلوج|برد|ريح|رياح','6-0-4':'رعب|خوف|خاف|فزع','6-0-5':'عاصف&تضج|العاصفه القويه|الرياح العنيفه','6-0-6':'2:ثلوج;ثلج;عواصف;عاصف;رياح;ريح;ترتعش;برد','6-0-7':'نفد|نفذ|انتهي|انطفا|خلص|ضعف|خفت|فرغ','6-0-8':'~ملابس|طعام|مدف|سخان|ثقيل|بطاني|تدف',
+'6-1-2':'ندم;فتح|قرا|خان|خيان|رسائل','6-1-3':'انسان|شخص|رجل|بشر','6-1-6':'^واتت نبي الله;تقول يا رب السلامه','6-1-7':'~امان|اوصل|اصون|احافظ|صادق|صدق|رسائل|اخون','6-4-4':'علمين|اسمين',
+'7-0-5':'احاديث|نعم|يسرد|يتحدث|يتفاخر','7-0-6':'نقود|خزائن|=عد|مال|اموال','7-0-7':'يعطي|اعطي|تصدق|زاد|زائد|فضل|يساعد|يشارك|يقسم','7-0-8':'~تعس|تعاس|سعاد|سعداء|مال|قناع|رضا','7-1-1':'قرا|فتح|اطلاع|اطلع','7-1-2':'تاج;رياض|حدائق|مزارع;زعام','7-1-3':'فقد|ضاع|ضيع|باز|صقر|يمام','7-1-6':'~صادق|الصدق|كذب|خطا|امان|حرام','7-4-6':'علمين|اسمين',
+'8-0-2':'ازياء|زينه|مختلف|فراش','8-0-3':'عطر|شذ','8-0-4':'2:بصر|نظر|رؤيه;=شم|=الشم|=والشم;تذوق|ذوق;سمع;لمس','8-0-5':'محرك|حافل|باص','8-0-6':'نظام|اكل|نوم|ترفيه|خلايا|نشط|جسم|طاق|اولويات|ممارس','8-0-7':'كتاب;قلم','8-0-8':'لوح|الواح;هاتف|هواتف','8-0-9':'~افطار|فطور|صحه|طاق|وجب|تركيز',
+'8-1-4':'تضاد|طباق|ضد','8-1-5':'تاج;رعاي|رحيل|اقام;رياض|حدائق|مزارع|تهام','8-1-6':'خان|خيان|فتح|كذب|اضاع|قرا|فرص|امان','8-3-4':'مبتدا;خبر','8-4-4':'=ابن;=بن','8-4-6':'اول|بداي',
+'9-0-2':'2020;يناير|11 1|1 11','9-0-3':'تقدير|اعجاب|يقدر|احترام','9-0-4':'كاس الخليج|خليجي 7|خليجي سبع','9-0-5':'اتحاد|كره;لجنه|شاطئ|اسيوي|العاب|كاس الخليج','9-0-6':'دعاء|رحم|يدعو|ادعو|ندعو|مغفر','9-1-3':'عز|رفع|مجد|تقدم','9-1-4':'ارتقاء|رفع|مكان|تقدم|تطور|ازدهار|رقي|بناء|يرتقي','9-1-5':'انسان|كائن|باعث|شبه&حي','9-1-6':'بناء|بناؤ|نبني|ابني|علم|عمل|خدم;حماي|احمي|دفاع|ادافع|محافظ|احافظ|اخلاص|حب','9-3-10':'خير|امان;ذلك','9-4-7':'=ابن;اول|بداي',
+'10-0-2':'دوره المياه|صنبور|حمام','10-0-3':'دولاب|قميص|معطف|البست|ملابس','10-0-4':'2:جميل;لوحات|بالون;معلم;اطفال|طلاب','10-0-5':'تعلق|حب|انفصال|خوف|خائف|لا يريد','10-0-6':'~علم|درس|صديق|اصدقا|اصحاب|زملا|لعب|مستقبل','10-1-2':'=قف;تامل','10-1-4':AM,'10-1-5':'مسارع|سارع|طوع|قبل ان|دون','10-3-10':'حديق;هذه','10-4-5':'نعم|جمل|نداء|اقسام','10-4-6':BN,'10-4-7':'!أساس;قطع'
+}).forEach(([k,r])=>{const [x,i,j]=k.split('-');EXAMS[x].s[i].q[j].r=r});
+EXAMS.forEach(e=>e.s.forEach((s,i)=>s.q.forEach(q=>{if(q.k==='o'){if(/^أعرب/.test(q.q))q.r='أ';else if(i===2)q.r='ح'}})));
+const nz=t=>String(t).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[أإآٱ]/g,'ا').replace(/[ىئ]/g,'ي').replace(/ؤ/g,'و').replace(/ة/g,'ه').replace(/[^\u0621-\u064A0-9 ]/g,' ').replace(/ +/g,' ').trim();
+const near=(a,b)=>{if(a===b)return true;if(Math.min(a.length,b.length)<4||Math.abs(a.length-b.length)>1)return false;let i=0;while(a[i]===b[i])i++;return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i)};
+// يعيد الدرجة المقترحة، أو null إذا لزم تقدير بشري
+const grade=(q,v)=>{const t=nz(v),W=t.split(' '),half=x=>Math.floor(x*2+1e-9)/2;
+ if(!q.r||W.length>1&&nz(q.q.replace(/<.*?>/g,' ')).includes(t))return null; // جملة من إنشاء الطالب، أو نسخ لنص السؤال
+ if(q.r==='أ'){const w=nz(q.w),cs=['مرفوع','منصوب','مجرور','مجزوم'],sg=['ضمه','فتحه','كسره','سكون'],c=cs.findIndex(x=>w.includes(x)),g=sg.findIndex(x=>w.includes(x)),role=c===2?'مجرور':w.split(' ')[0],only=(l,k)=>!l.some((x,i)=>i!==k&&t.includes(x));
+  return q.m*((t.includes(role)&&only(cs,c)?.5:0)+(t.includes(sg[g])&&only(sg,g)?.5:0))}
+ if(q.r==='ح'){const H=q.w.split('<br>').filter(l=>!/^\((لكل|يراعى)/.test(l)).map(l=>l.replace(/\(.*?\)/g,'').split('…').map(h=>nz(h).split(' ')));let n=0,ok=0,last=-1,ord=true;
+  H.forEach(l=>{let any=false;l.forEach(h=>{n++;if(h.filter(x=>W.some(y=>near(x,y))).length/h.length>=.75){ok++;any=true}});
+   if(any){const p=Math.min(...l.flat().filter(x=>x.length>3).map(x=>W.findIndex(y=>near(x,y))).filter(x=>x>=0));if(p<last)ord=false;last=p}});
+  return ord?half(q.m*ok/n):0}
+ let r=q.r;const free=r[0]==='~',seq=r[0]==='^';if(free||seq)r=r.slice(1);
+ const m=r.match(/^(\d):/),G=(m?r.slice(2):r).split(';'),pad=' '+t+' ';
+ const at=x=>x[0]==='!'?String(v).indexOf(x.slice(1)):x[0]==='='?pad.indexOf(' '+nz(x.slice(1))+' '):pad.indexOf(nz(x));
+ const P=G.map(g=>Math.max(...g.split('|').map(a=>{const l=a.split('&').map(at);return l.includes(-1)?-1:l[0]}))),hit=P.filter(p=>p>=0).length,need=m?+m[1]:G.length;
+ if(free)return hit===need?q.m:null;
+ if(seq&&hit===need&&P.some((p,i)=>i&&p<P[i-1]))return 0;
+ return half(q.m*Math.min(hit,need)/need)};
+
 const $=i=>document.getElementById(i),KEY='arabic5-past-v1',ar=x=>x.toLocaleString('ar-EG',{maximumFractionDigits:1,useGrouping:false});
 const list=(ss,p)=>ss.flatMap((s,i)=>s.q.map((q,j)=>({...q,s:i,id:`${p}-${i}-${j}`}))),QS=EXAMS.map((e,x)=>list(e.s,'e'+x));
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const norm=t=>t.replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/[^\u0621-\u064A ]/g,' ').replace(/ +/g,' ').trim();
 const fresh=()=>({a:{},g:{},done:false,start:Date.now(),end:0});
 // الامتحان المختلط: كل قسم من امتحان عشوائي، ومجموعه 40 دائمًا
 const shuffle=()=>{const p=EXAMS.map((_,i)=>i);for(let i=p.length-1;i;i--){const j=Math.floor(Math.random()*(i+1));[p[i],p[j]]=[p[j],p[i]]}return p.slice(0,5)};
@@ -526,14 +569,15 @@ const has=q=>{const v=E().a[q.id];return v!=null&&String(v).trim()!==''};
 // درجة السؤال، أو null إذا كان ينتظر تقدير الطالب
 const mark=q=>{const v=E().a[q.id],g=E().g[q.id];
  if(q.k==='c')return v===q.a?q.m:0;
- if(g!=null)return g;if(!has(q))return 0;if(q.k==='o')return null;
- const t=norm(v),l=t.split(' '),A=q.ok.map(norm);return A.some(a=>a===t||l.length<=3&&l.includes(a))?q.m:0};
+ if(g!=null)return g;if(!has(q))return 0;if(q.k==='o')return grade(q,v);
+ const t=nz(v),l=t.split(' '),A=q.ok.map(nz);return A.some(a=>a===t||l.length<=3&&l.includes(a))?q.m:0};
 const word=m=>m===.5?'نصف درجة':m===1?'درجة':m===2?'درجتان':ar(m)+' درجات';
-const after=q=>{if(!E().done)return'';const g=mark(q),
- h=!has(q)?'لم تُجب.':g==null?'قدّر درجتك.':g===q.m?'صحيح.':g?'صحيح جزئيًّا.':'خطأ.';
- const w=q.k==='c'?(g===q.m?'':`الإجابة: ${q.o[q.a]}. `)+q.w:`<span class="mod">نموذج الإجابة: ${q.w}</span>`;
- const st2=q.m>1?[...Array(q.m+1).keys()]:[0,.5,1];
- return `<div class="why ${g===q.m?'':'n'}"><b>${h}</b> ${w}</div>`+(q.k!=='c'&&has(q)?`<div class="mk" role="group" aria-label="تقدير الدرجة"><span>قارن إجابتك بالنموذج، وامنحها:</span>${st2.map(x=>`<button type="button" class="s" data-q="${q.id}" data-g="${x}" aria-pressed="${g===x}">${x===.5?'½':ar(x)}</button>`).join('')}</div>`:'')};
+const opt=o=>/^\d$/.test(o)?ar(+o):o,right=q=>q.k==='c'?opt(q.o[q.a]):q.w,state=(q,g)=>!has(q)?'لم تُجب':g==null?'قدّر درجتك':g===q.m?'صحيح':g?'صحيح جزئيًّا':'خطأ';
+const ans=q=>{const v=E().a[q.id];return !has(q)?'لم تُجب':q.k==='c'?opt(q.o[v]):esc(v)},of=(q,g)=>g==null?`؟ من ${ar(q.m)}`:`${ar(g)} من ${ar(q.m)}`;
+const after=q=>{if(!E().done)return'';const g=mark(q),ok=g===q.m;
+ const w=q.k==='c'?(ok?q.w:`<b class="k">الإجابة الصحيحة:</b> ${right(q)}${q.w?'. '+q.w:''}`):`<b class="k">${q.k==='s'?'الإجابة الصحيحة':'الإجابة النموذجية'}:</b> ${q.w}`;
+ const st2=q.m>2?[...Array(q.m+1).keys()]:[...Array(q.m*2+1).keys()].map(x=>x/2),man=E().g[q.id]!=null;
+ return `<div class="why ${ok?'':g==null?'p':'n'}"><p><b>${state(q,g)}</b> <span class="pt">${of(q,g)}</span></p>${w?`<p>${w}</p>`:''}</div>`+(q.k!=='c'&&has(q)?`<div class="mk" role="group" aria-label="تعديل الدرجة"><span>${g==null?'قارن إجابتك بالنموذج، واختر درجتها:':man?'الدرجة التي اخترتها:':'درجة مقترحة، عدّلها إن لزم:'}</span>${st2.map(x=>`<button type="button" class="s" data-q="${q.id}" data-g="${x}" aria-pressed="${g===x}">${x===.5?'½':x===1.5?'١½':ar(x)}</button>`).join('')}</div>`:'')};
 const body=q=>{const v=E().a[q.id],d=E().done?'disabled':'';
  if(q.k==='c')return `<div class="o">${q.o.map((o,x)=>`<label class="${E().done?(x===q.a?'good':x===v?'bad':''):''}"><input type="radio" id="${q.id}-${x}" name="${q.id}" value="${x}" ${v===x?'checked':''} ${d}><span>${/^\d$/.test(o)?ar(+o):o}</span></label>`).join('')}</div>`;
  if(q.k==='s')return `<input type="text" class="tx" id="${q.id}" autocomplete="off" placeholder="اكتب إجابتك" aria-label="إجابتك" value="${esc(v??'')}" ${d}>`;
@@ -542,13 +586,16 @@ const draw=()=>{let k=0;const ss=SS();
  const lab=(t,e)=>t+(e?.done&&e.sc!=null?` (درجتك ${ar(e.sc)})`:'');
  $('sel').innerHTML=(st.mix?`<option value="m">${lab('امتحان مختلط من البنك',st.me)}</option>`:'')+[...new Set(ORDER.map(x=>EXAMS[x].y))].map(y=>`<optgroup label="العام الدراسي ${num(y)}">${ORDER.filter(x=>EXAMS[x].y===y).map(x=>`<option value="${x}">${lab(EXAMS[x].l+': '+EXAMS[x].x,st.e[x])}</option>`).join('')}</optgroup>`).join('');
  $('sel').value=st.cur;$('src').textContent=isM()?'كل قسم من امتحان مختلف في البنك، والمجموع '+ar(40)+' درجة.':name(st.cur);
- $('ex').innerHTML=ss.map((s,i)=>{const l=Q().filter(q=>q.s===i);return `<section><h2>${s.t} <small>(${word(l.reduce((a,q)=>a+q.m,0))})</small></h2>${isM()?`<p class="from">من امتحان ${name(st.mix[i])}</p>`:''}${s.r?`<div class="read"><h3>${s.r[0]}</h3>${s.r[1]?s.r[1].map(p=>`<p>${p.replace(/^\d/,n=>ar(+n))}</p>`).join(''):s.r[2].map(v=>`<p class="v"><span>${v[0].replace(/^\d/,n=>ar(+n))}</span><span>${v[1]}</span></p>`).join('')}</div>`:''}${l.map(q=>`<fieldset><legend>${ar(++k)}. ${q.q} <small>(${word(q.m)})</small></legend>${body(q)}<div id="w-${q.id}">${after(q)}</div></fieldset>`).join('')}</section>`}).join('');
+ $('ex').innerHTML=ss.map((s,i)=>{const l=Q().filter(q=>q.s===i);return `<section><h2>${s.t} <small>(${word(l.reduce((a,q)=>a+q.m,0))})</small></h2>${isM()?`<p class="from">من امتحان ${name(st.mix[i])}</p>`:''}${s.r?`<div class="read"><h3>${s.r[0]}</h3>${s.r[1]?s.r[1].map(p=>`<p>${p.replace(/^\d/,n=>ar(+n))}</p>`).join(''):s.r[2].map(v=>`<p class="v"><span>${v[0].replace(/^\d/,n=>ar(+n))}</span><span>${v[1]}</span></p>`).join('')}</div>`:''}${l.map(q=>`<fieldset id="f-${q.id}" tabindex="-1"><legend>${ar(++k)}. ${q.q} <small>(${word(q.m)})</small></legend>${body(q)}<div id="w-${q.id}">${after(q)}</div></fieldset>`).join('')}</section>`}).join('');
  $('go').hidden=E().done;$('again').hidden=!E().done;$('msg').textContent='';bar();result();tick()};
 const bar=()=>{const d=Q().filter(has).length,n=Q().length;$('pg').max=n;$('pg').value=d;$('cnt').textContent=`أجبت عن ${ar(d)} من ${ar(n)}`};
 const tick=()=>{const m=Math.floor(((E().done?E().end:Date.now())-E().start)/6e4);$('tm').textContent=`${ar(Math.max(0,m))} من ${ar(120)} دقيقة`};
-const result=()=>{if(!E().done){$('res').innerHTML='';return}
+const result=()=>{if(!E().done){$('res').innerHTML=$('rev').innerHTML='';return}
  const sum=l=>l.reduce((a,q)=>a+(mark(q)||0),0),g=sum(Q()),p=g/40,w=Q().filter(q=>mark(q)==null).length;E().sc=g;save();const op=$('sel').selectedOptions[0];if(op)op.textContent=op.textContent.replace(/ \(درجتك.*/,'')+` (درجتك ${ar(g)})`;
- $('res').innerHTML=`<strong>${ar(g)} من ${ar(40)}</strong><p>${w?`الدرجة غير نهائية: قدّر درجتك في الأسئلة المقالية الباقية (${ar(w)}) بمقارنتها بنموذج الإجابة أسفل كل سؤال.`:p>=.9?'ممتاز! أنت مستعد للامتحان.':p>=.8?'جيد جدًّا! راجع أخطاءك القليلة.':p>=.5?'جيد. اقرأ النموذج ثم أعد ما أخطأت فيه.':'راجع الدروس واقرأ نموذج الإجابة، ثم حاول مرة أخرى.'}</p>`+SS().map((s,i)=>{const l=Q().filter(q=>q.s===i),t=l.reduce((a,q)=>a+q.m,0);return `<div><span>${s.t}</span><progress max="${t}" value="${sum(l)}" aria-label="${s.t}"></progress><span>${ar(sum(l))} / ${ar(t)}</span></div>`}).join('')};
+ const bad=Q().map((q,i)=>[q,i+1,mark(q)]).filter(([q,,g])=>g!=null&&g<q.m);
+ $('res').innerHTML=`<strong>${ar(g)} من ${ar(40)}</strong><p>${w?`هذه الدرجة غير نهائية: أسئلة تحتاج إلى تقديرك (${ar(w)}). <a href="#" data-to="${Q().find(q=>mark(q)==null).id}">انتقل إلى أولها</a>`:p>=.9?'ممتاز! أنت مستعد للامتحان.':p>=.8?'جيد جدًّا! راجع أخطاءك القليلة.':p>=.5?'جيد. اقرأ التصحيح ثم أعد ما أخطأت فيه.':'راجع الدروس واقرأ التصحيح، ثم حاول مرة أخرى.'}</p>`+SS().map((s,i)=>{const l=Q().filter(q=>q.s===i),t=l.reduce((a,q)=>a+q.m,0);return `<div><span>${s.t}</span><progress max="${t}" value="${sum(l)}" aria-label="${s.t}"></progress><span>${ar(sum(l))} / ${ar(t)}</span></div>`}).join('');
+ $('rev').innerHTML=bad.length?`<h2>أخطاؤك وتصحيحها <small>(${ar(bad.length)})</small></h2><ol>${bad.map(([q,n,g])=>`<li><p><b>${ar(n)}. ${q.q}</b> <span class="pt">${of(q,g)}</span></p><p class="x"><b>إجابتك:</b> ${ans(q)}</p><p class="y"><b>${q.k==='o'?'الإجابة النموذجية':'الإجابة الصحيحة'}:</b> ${right(q)}</p><a href="#" data-to="${q.id}">اذهب إلى السؤال</a></li>`).join('')}</ol>`:''};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-to]');if(!a)return;e.preventDefault();const f=$('f-'+a.dataset.to);f.focus({preventScroll:true});f.scrollIntoView({block:'start'})});
 let warned=false,sure=false;
 $('sel').onchange=e=>{st.cur=e.target.value==='m'?'m':+e.target.value;warned=sure=false;save();draw()};
 $('mix').onclick=()=>{st.mix=shuffle();st.me=fresh();st.cur='m';warned=sure=false;save();draw();$('ex').scrollIntoView()};
