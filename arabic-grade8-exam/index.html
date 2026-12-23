@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>امتحان العربية للثامن</title>
+<meta name="claude:search" content="امتحان تفاعلي في اللغة العربية للصف الثامن، الفصل الدراسي الأول، سلطنة عُمان. أربعة امتحانات نهائية سابقة مع التصحيح ونموذج الإجابة ومؤقت ووضع تدريب. Interactive Arabic exam quiz, Oman grade 8, past papers. Pomegranate red and white, exam booklet covers.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b0b12);--ink:light-dark(#2a0d18,#fbe9ee);--dim:light-dark(#6f4a58,#d0a9b6);--red:light-dark(#96123f,#7d0f35);--redt:light-dark(#96123f,#ff9db9);--soft:light-dark(#fcebf0,#321320);--line:light-dark(#e6c3cf,#5b2a3c);--sun:#ffc93c;--ok:light-dark(#0b6b55,#6fdcbd);--okb:light-dark(#dff5ee,#0d3a30);--no:light-dark(#b3261e,#ffaca5);--nob:light-dark(#fde7e4,#4a1713)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;line-height:1.25;margin:0}
+.w{max-width:1200px;margin:auto;padding-inline:clamp(16px,4vw,40px)}
+button{font:inherit;font-weight:500;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;min-height:44px;padding:6px 18px;cursor:pointer}
+button:hover{border-color:var(--redt)}
+.go{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+.gold{background:var(--sun);border-color:var(--sun);color:#3a0a1b;font-weight:700}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+/* البداية */
+.hero{background:var(--red);color:#fff;position:relative;overflow:hidden}
+.hero .w{padding-block:clamp(28px,5vw,56px) 130px;position:relative}
+.hero h1{font-size:clamp(32px,5.4vw,52px);max-width:15ch}
+.hero p{max-width:48ch;margin:12px 0 0;font-size:18px}
+.dad{position:absolute;left:-.06em;top:-.62em;font:700 clamp(300px,46vw,560px)/1.3 "Reem Kufi",serif;color:#b52a58;pointer-events:none;user-select:none}
+.mode{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;border:0;padding:0}
+.mode label{position:relative;cursor:pointer;border:1.5px solid #ffffff90;border-radius:12px;padding:8px 16px;background:var(--red);flex:0 1 290px}
+.mode input{position:absolute;opacity:0}
+.mode b,.mode small{display:block}.mode small{font-size:14px}
+.mode label:has(:checked){background:var(--sun);border-color:var(--sun);color:#3a0a1b}
+.mode label:has(:focus-visible){outline:3px solid #fff;outline-offset:2px}
+.books{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:-96px;position:relative}
+.book{background:light-dark(#fff,#2a101b);border:1.5px solid var(--line);border-radius:6px 16px 16px 6px;box-shadow:0 10px 22px #3a0a1b30;display:flex;flex-direction:column;overflow:hidden}
+.book header{background:var(--soft);padding:16px 18px 12px;border-bottom:1.5px dashed var(--line)}
+.book h2{font-size:29px}.book header span{font-weight:500}
+.book div{padding:14px 18px 18px;display:flex;flex-direction:column;gap:12px;flex:1}
+.book p{margin:0;flex:1}.book small{color:var(--dim);font-size:14px}
+@media(max-width:1000px){.books{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.books{grid-template-columns:1fr}}
+.src{color:var(--dim);font-size:15px;padding-block:30px 48px}.src p{margin:0 0 6px;max-width:80ch}
+a{color:var(--redt)}
+/* الورقة */
+.top{position:sticky;top:0;z-index:5;background:var(--red);color:#fff}
+.top .w{display:flex;align-items:center;gap:14px;padding-block:8px;flex-wrap:wrap}
+.top b{flex:1;line-height:1.35}.top small{display:block;font-weight:400;font-size:13px}
+.top #home{background:transparent;color:#fff;border-color:#ffffff80}
+#clock{font:700 24px/1 "IBM Plex Sans Arabic";font-variant-numeric:tabular-nums;direction:ltr}
+#clock.low{color:var(--sun)}
+.tabs{background:var(--soft)}
+.tabs .w{display:flex;flex-wrap:nowrap;padding-block:0;gap:4px;overflow-x:auto}
+.tabs button{flex:none;border:0;background:none;border-bottom:4px solid transparent;border-radius:0;padding-inline:12px}
+.tabs [aria-current=true]{border-color:var(--redt);font-weight:700;color:var(--redt)}
+.tabs small{color:var(--dim);font-size:13px;margin-inline-start:4px}
+.pane{padding-block:26px 110px;display:grid;gap:28px}
+.pane.two{grid-template-columns:minmax(0,1fr)}
+@media(min-width:980px){.pane.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.pane.two .text{position:sticky;top:124px;max-height:calc(100vh - 210px);overflow:auto}#peek{display:none}}
+.text{background:var(--soft);border-radius:14px;padding:20px 22px}
+.text h2{font-size:26px}.text .by{color:var(--dim);margin:0 0 10px;font-size:15px}
+.body{font-family:"Noto Naskh Arabic",serif;font-size:19px;line-height:2.05}
+.body p{margin:0 0 12px}.body u,.q u{text-decoration-color:var(--redt);text-decoration-thickness:2px;text-underline-offset:6px}
+.verses>div{display:grid;grid-template-columns:1fr 1fr;gap:6px 20px;padding-block:4px}
+.free{text-align:center}.gloss{font-size:16px;border-top:1px solid var(--line);padding-top:10px}
+@media(max-width:560px){.verses>div{grid-template-columns:1fr;border-bottom:1px solid var(--line)}.verses span:last-child{text-align:end}}
+.q{border:0;margin:0;padding:0 0 24px;border-bottom:1px solid var(--line)}
+.q+.q{padding-top:24px}
+.q .h{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start;margin-bottom:12px}
+.q .n{font:700 17px/1 "Reem Kufi";background:var(--red);color:#fff;border-radius:8px;padding:8px 10px;white-space:nowrap}
+.q .m{color:var(--dim);font-size:14px;white-space:nowrap}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:420px){.opts{grid-template-columns:1fr}}
+.opts label{border:1.5px solid var(--line);border-radius:10px;padding:9px 14px;cursor:pointer;display:flex;gap:10px;align-items:center;min-height:46px;font-size:18px}
+.opts input{accent-color:var(--redt);width:18px;height:18px;flex:none;margin:0}
+.opts label:has(:checked){background:var(--soft);border-color:var(--redt)}
+.opts .good{background:var(--okb)!important;border-color:var(--ok)!important}
+.opts .bad{background:var(--nob)!important;border-color:var(--no)!important}
+.opts em{font-style:normal;font-size:14px;margin-inline-start:auto}
+.f{display:block;margin-bottom:10px}.f span{display:block;font-size:15px;color:var(--dim)}
+textarea,.f input{width:100%;font:18px/1.7 "IBM Plex Sans Arabic";color:var(--ink);background:light-dark(#fff,#240e18);border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;resize:vertical}
+.cue{text-align:center;font-family:"Noto Naskh Arabic";font-weight:700;font-size:20px;margin:4px 0 10px}
+.fb{border-radius:12px;padding:12px 16px;margin-top:12px;background:var(--soft)}
+.fb p{margin:0}.fb .note{font-size:15px;margin-top:8px;color:var(--dim)}
+.gr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+.gr button{padding:4px 14px;min-width:48px}.gr [aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.foot{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1.5px solid var(--line);z-index:5}
+.foot .w{display:flex;gap:10px;padding-block:10px;justify-content:space-between}
+/* النتيجة */
+.res{background:var(--soft)}
+.res .w{padding-block:28px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 44px;align-items:center}
+.big{font:700 clamp(64px,11vw,110px)/1 "Reem Kufi";color:var(--redt);direction:ltr;text-align:center}.big small{font-size:.38em;color:var(--ink)}
+.bar{display:grid;grid-template-columns:140px minmax(0,1fr) 62px;gap:12px;align-items:center;margin-block:7px}
+.bar i{display:block;height:18px;border-radius:9px;background:light-dark(#efcfd9,#54273a);overflow:hidden}.bar i:before{content:"";display:block;height:100%;width:var(--p);background:light-dark(#96123f,#ff6f99)}
+.act{display:flex;flex-wrap:wrap;gap:10px;grid-column:1/-1}
+@media(max-width:620px){.dad{color:#a31f4d}.res .w{grid-template-columns:1fr}.bar{grid-template-columns:104px minmax(0,1fr) 56px}}
+dialog{border:0;border-radius:16px;background:var(--bg);color:var(--ink);width:min(680px,calc(100vw - 24px));max-height:86vh;padding:22px;overflow:auto}
+dialog::backdrop{background:#2a0d18b0}dialog .gr{margin-top:18px}dialog .text{padding:0;background:none}
+</style></head><body>
+<main id="app"></main>
+<dialog id="dlg"></dialog>
+<script src="exams.js"></script>
+<script>{
+const $ = s => document.querySelector(s), app = $('#app'), dlg = $('#dlg');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const load = k => { try { return JSON.parse(localStorage.getItem('a8:' + k)); } catch { return null; } };
+const put = (k, v) => { try { localStorage.setItem('a8:' + k, JSON.stringify(v)); } catch {} };
+const FULL = 7200, fmt = n => String(n).replace('.5', '½').replace(/^0½/, '½');
+const clock = s => [s / 3600, s / 60 % 60, s % 60].map(x => String(Math.floor(x)).padStart(2, '0')).join(':');
+let mode = load('mode') || 'exam', ex = null, st = null, only = false;
+
+const norm = s => String(s || '').replace(/[\u064B-\u065F\u0670\u0640\u06D6-\u06ED]/g, '').replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632)
+  .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/[^\u0621-\u064A0-9]+/g, ' ').trim();
+const half = x => Math.round(x * 2) / 2;
+const lev = (a, b) => { let r = b.map((_, i) => i + 1); r.unshift(0); a.forEach((x, i) => { let p = r[0]; r[0] = i + 1; b.forEach((y, j) => { const t = r[j + 1]; r[j + 1] = Math.min(t + 1, r[j] + 1, p + (x !== y)); p = t; }); }); return r[b.length]; };
+const key = (s, q) => s + '-' + q;
+const vals = k => { const a = st.ans[k]; return a == null ? [] : Array.isArray(a) ? a : [a]; };
+const done = k => vals(k).some(v => String(v ?? '').trim() !== '');
+// الدرجة المقترحة آليًا. null تعني: تحتاج تقييم الطالب
+function auto(q, k) {
+  if (!done(k)) return 0;
+  const a = vals(k);
+  if (q.k === 'mc') return +a[0] === q.a ? 1 : 0;
+  if (q.k === 'mem') return half(q.lines.reduce((t, l, i) => { const x = norm(l).split(' '), y = norm(a[i]).split(' '), d = lev(x, y); return t + (d <= 2 && d < x.length / 2 ? q.m / q.lines.length : 0); }, 0));
+  if (!q.c) return null;
+  const s = Array.from({ length: q.f ? q.f.length : 1 }, (_, i) => norm(a[i])).join(' / ') + ' ', [v, max, pats] = q.c;
+  return Math.min(max, v * pats.filter(p => new RegExp(p).test(s)).length);
+}
+const mark = (q, k) => q.k !== 'mc' && st.self[k] != null ? st.self[k] : auto(q, k);
+const secMark = i => ex.sections[i].qs.reduce((t, q, j) => t + (mark(q, key(i, j)) || 0), 0);
+const total = () => ex.sections.reduce((t, _, i) => t + secMark(i), 0);
+const pending = () => ex.sections.reduce((t, s, i) => t + s.qs.filter((q, j) => mark(q, key(i, j)) == null).length, 0);
+const save = () => { if (st) put(ex.id, st); };
+
+function home() {
+  ex = st = null; put('open', null);
+  app.innerHTML = `<section class="hero"><div class="dad" aria-hidden="true">ض</div><div class="w"><h1>امتحان اللغة العربية للصف الثامن</h1>
+  <p>أربعة امتحانات نهائية من السنوات الماضية، الفصل الدراسي الأول، سلطنة عُمان. أجب، ثم صحّح إجابتك على نموذج الإجابة.</p>
+  <fieldset class="mode" aria-label="طريقة الحل">
+  <label><input type="radio" name="mode" id="m1" value="exam"><b>امتحان</b><small>ساعتان، والتصحيح في النهاية</small></label>
+  <label><input type="radio" name="mode" id="m2" value="train"><b>تدريب</b><small>بلا وقت، وتتحقق من كل سؤال</small></label></fieldset></div></section>
+  <div class="w"><div class="books">${EXAMS.map(e => { const s = load(e.id), b = load('best:' + e.id), on = s && !s.done && Object.keys(s.ans).length;
+    return `<article class="book"><header><h2>${e.year}</h2><span>${e.period}</span></header><div><p>${e.topics}</p>
+    <small>40 درجة${b != null ? `، أفضل نتيجة لك ${fmt(b)}` : ''}</small>
+    <button class="go" data-start="${e.id}">${on ? 'أكمل الحل' : s?.done ? 'راجع نتيجتك' : 'ابدأ'}</button></div></article>`; }).join('')}</div>
+  <div class="src"><p>الأسئلة منقولة من امتحانات الدور الأول ونماذج إجابتها المنشورة في <a href="https://almanahj.com/om/id=21548">موقع المناهج العُمانية</a>. هذه صفحة تدريب غير رسمية، ولا تتبع وزارة التربية والتعليم.</p>
+  <p>الاختيار من متعدد يُصحَّح آليًا. الإجابات المكتوبة تأخذ درجة مقترحة تعدّلها أنت أو معلمك بعد قراءة النموذج.</p></div></div>`;
+  app.querySelectorAll('[name=mode]').forEach(r => { r.checked = r.value === mode; r.onchange = () => { mode = r.value; put('mode', mode); }; });
+  app.querySelectorAll('[data-start]').forEach(b => b.onclick = () => open(b.dataset.start));
+  scrollTo(0, 0);
+}
+function open(id, data) {
+  ex = EXAMS.find(e => e.id === id); st = data || load(id);
+  if (!st || (!st.done && !Object.keys(st.ans).length)) st = { mode, sec: 0, ans: {}, self: {}, chk: {}, left: FULL, done: false };
+  put('open', id); only = false; draw(); scrollTo(0, 0);
+}
+const passage = s => `<div class="text"><h2>${s.title}</h2><p class="by">${s.src}</p><div class="body">${s.text}</div></div>`;
+
+function feedback(q, k) {
+  const m = mark(q, k);
+  let h = '';
+  if (q.k !== 'mc') {
+    const steps = []; const d = q.m >= 2 && q.c && q.c[0] >= 1 ? 1 : .5; for (let x = 0; x <= q.m; x += d) steps.push(x);
+    if (m != null && !steps.includes(m)) steps.push(m), steps.sort((a, b) => a - b);
+    h = `<p><b>نموذج الإجابة:</b><br>${q.k === 'mem' ? q.lines.join('<br>') + '<br>(يُشترط الترتيب، وأكثر من خطأين في السطر يُسقط درجته)' : q.ans}</p>
+    <div class="gr"><span>${m == null ? 'قارن إجابتك بالنموذج، ثم ضع درجتك:' : 'درجتك:'}</span>${steps.map(x => `<button data-self="${k}" data-v="${x}" aria-pressed="${x === m}">${fmt(x)}</button>`).join('')}</div>`;
+  } else h = `<p><b>${m ? 'إجابة صحيحة' : done(k) ? 'إجابة غير صحيحة' : 'لم تُجب'}</b>${m ? '' : `. الصواب: ${q.o[q.a]}`}</p>`;
+  return `<div class="fb">${h}${q.note ? `<p class="note">${q.note}</p>` : ''}</div>`;
+}
+function question(q, k) {
+  const show = st.done || st.chk[k], a = vals(k), dis = show ? 'disabled' : '', ro = show ? 'readonly' : '';
+  let b;
+  if (q.k === 'mc') b = `<div class="opts" role="radiogroup" aria-label="البدائل">${q.o.map((o, i) => { const mine = done(k) && +a[0] === i, c = show ? (i === q.a ? 'good' : mine ? 'bad' : '') : '';
+    return `<label class="${c}"><input type="radio" name="${k}" id="r${k}-${i}" data-k="${k}" value="${i}" ${mine ? 'checked' : ''} ${dis}>${o}${c === 'good' ? '<em>الصواب</em>' : c === 'bad' ? '<em>اختيارك</em>' : ''}</label>`; }).join('')}</div>`;
+  else if (q.k === 'mem') b = `<p class="cue">${q.before}</p>${q.lines.map((_, i) => `<label class="f"><span>${q.after ? 'السطر' : 'البيت'} ${i + 1}</span><input id="i${k}-${i}" data-k="${k}" data-i="${i}" value="${esc(a[i])}" autocomplete="off" spellcheck="false" ${ro}></label>`).join('')}${q.after ? `<p class="cue">${q.after}</p>` : ''}`;
+  else b = (q.f || ['']).map((l, i) => `<label class="f"><span>${l}</span><textarea id="i${k}-${i}" data-k="${k}" data-i="${i}" rows="${q.f ? 1 : q.m > 1 || !q.c ? 3 : 1}" aria-label="${esc(l || 'إجابتك')}" ${ro}>${esc(a[i])}</textarea></label>`).join('');
+  return `<section class="q" id="q${k}"><div class="h"><span class="n">${q.n}</span><div>${q.q}</div><span class="m">${fmt(q.m)} ${q.m === 1 ? 'درجة' : q.m === 2 ? 'درجتان' : 'درجات'}</span></div>${b}${show ? feedback(q, k) : st.mode === 'train' ? `<button data-chk="${k}">تحقق من الإجابة</button>` : ''}</section>`;
+}
+const answered = i => ex.sections[i].qs.filter((_, j) => done(key(i, j))).length;
+const tabs = () => ex.sections.map((s, i) => `<button data-sec="${i}" aria-current="${i === st.sec}">${s.t}<small dir="ltr">${st.done ? fmt(secMark(i)) + '/' + s.m : answered(i) + '/' + s.qs.length}</small></button>`).join('');
+function result() {
+  const t = total(), p = pending(), pct = t / 40;
+  if (!p) { const b = load('best:' + ex.id); if (b == null || t > b) put('best:' + ex.id, t); }
+  return `<div class="w"><div class="big">${fmt(t)}<small>/40</small></div><div><h2>${p ? `بقي ${p === 1 ? 'سؤال واحد' : p === 2 ? 'سؤالان' : p + (p < 11 ? ' أسئلة' : ' سؤالًا')} ${p === 1 ? 'تضع درجته' : p === 2 ? 'تضع درجتيهما' : 'تضع درجاتها'} بنفسك` : pct >= .9 ? 'ممتاز' : pct >= .8 ? 'جيد جدًا' : pct >= .65 ? 'جيد' : pct >= .5 ? 'مقبول، وراجع أخطاءك' : 'تحتاج إلى مراجعة، ثم أعد المحاولة'}</h2>
+  ${ex.sections.map((s, i) => `<div class="bar"><span>${s.t}</span><i style="--p:${secMark(i) / s.m * 100}%"></i><b dir="ltr">${fmt(secMark(i))}/${s.m}</b></div>`).join('')}</div>
+  <div class="act"><button id="only" aria-pressed="${only}">${only ? 'اعرض كل الأسئلة' : 'اعرض ما نقصت درجته فقط'}</button><button id="copy">انسخ النتيجة</button><button id="again">أعد الامتحان</button></div></div>`;
+}
+function draw() {
+  const s = ex.sections[st.sec], last = st.sec === ex.sections.length - 1;
+  const list = s.qs.map((q, j) => [q, key(st.sec, j)]).filter(([q, k]) => !(st.done && only) || mark(q, k) == null || mark(q, k) < q.m);
+  app.innerHTML = `<div class="top"><div class="w"><button id="home">الامتحانات</button><b>${ex.year}<small>${ex.period}</small></b>${st.done || st.mode === 'train' ? '' : '<span id="clock" role="timer" aria-label="الوقت المتبقي"></span>'}</div><nav class="tabs" aria-label="أقسام الامتحان"><div class="w" id="tabs">${tabs()}</div></nav></div>
+  ${st.done ? `<section class="res" id="res">${result()}</section>` : ''}
+  <div class="w pane ${s.text ? 'two' : ''}">${s.text ? passage(s) : ''}<div>${list.map(x => question(...x)).join('') || '<p>أخذت الدرجة كاملة في هذا القسم.</p>'}</div></div>
+  <div class="foot"><div class="w"><button id="prev" ${st.sec ? '' : 'disabled hidden'}>السابق</button>${s.text ? '<button id="peek">النص</button>' : ''}${!last ? '<button id="next" class="go">القسم التالي</button>' : st.done ? '' : '<button id="fin" class="gold">أنهِ وصحّح</button>'}</div></div>`;
+  tick(true); wire();
+}
+function sec(i) { st.sec = i; save(); draw(); const y = st.done ? $('.pane').offsetTop - 120 : 0; scrollTo(0, y); }
+const ask = (h, yes, f) => { dlg.innerHTML = `<h2>${h}</h2><div class="gr"><button class="go" id="y">${yes}</button><button id="n">رجوع</button></div>`; dlg.showModal(); $('#n').onclick = () => dlg.close(); $('#y').onclick = () => { dlg.close(); f(); }; };
+function finish() { st.done = true; st.sec = 0; save(); draw(); scrollTo(0, 0); }
+function reset() { st = null; put(ex.id, null); open(ex.id); }
+const grow = t => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 4 + 'px'; };
+function redo(k) { const [i, j] = k.split('-').map(Number); $('#q' + k).outerHTML = question(ex.sections[i].qs[j], k); $('#tabs').innerHTML = tabs(); if (st.done) $('#res').innerHTML = result(); save(); wire(); }
+function wire() {
+  const on = (id, f) => { const e = $(id); if (e) e.onclick = f; };
+  on('#home', () => { save(); home(); });
+  on('#prev', () => sec(st.sec - 1)); on('#next', () => sec(st.sec + 1));
+  on('#peek', () => { dlg.innerHTML = passage(ex.sections[st.sec]) + '<div class="gr"><button class="go" id="n">عد إلى الأسئلة</button></div>'; dlg.showModal(); dlg.scrollTop = 0; $('#n').onclick = () => dlg.close(); });
+  on('#fin', () => { const left = ex.sections.reduce((t, s, i) => t + s.qs.length - answered(i), 0); ask(left ? `لم تُجب عن ${left} من الأسئلة. هل تنهي الامتحان؟` : 'هل تنهي الامتحان وترى التصحيح؟', 'أنهِ وصحّح', finish); });
+  on('#only', () => { only = !only; draw(); });
+  on('#again', () => ask('ستُمسح إجاباتك في هذا الامتحان. هل تعيده من البداية؟', 'أعد الامتحان', reset));
+  on('#copy', async () => { const t = `امتحان اللغة العربية للصف الثامن ${ex.year}، ${ex.period}\nالنتيجة: ${fmt(total())} من 40\n` + ex.sections.map((s, i) => `${s.t}: ${fmt(secMark(i))} من ${s.m}`).join('\n'); try { await navigator.clipboard.writeText(t); $('#copy').textContent = 'نُسخت النتيجة'; } catch { dlg.innerHTML = `<h2>انسخ النص</h2><textarea rows="7" id="ct"></textarea><div class="gr"><button id="n">إغلاق</button></div>`; $('#ct').value = t; dlg.showModal(); $('#ct').select(); $('#n').onclick = () => dlg.close(); } });
+  app.querySelectorAll('[data-sec]').forEach(b => b.onclick = () => sec(+b.dataset.sec));
+  app.querySelectorAll('textarea').forEach(grow);
+}
+app.addEventListener('input', e => {
+  const t = e.target, k = t.dataset.k; if (!k || st.done) return;
+  if (t.type === 'radio') st.ans[k] = [+t.value]; else { const a = vals(k).slice(); a[+t.dataset.i] = t.value; st.ans[k] = Array.from(a, x => x ?? ''); if (t.tagName === 'TEXTAREA') grow(t); }
+  $('#tabs').innerHTML = tabs(); app.querySelectorAll('[data-sec]').forEach(b => b.onclick = () => sec(+b.dataset.sec)); save();
+});
+app.addEventListener('click', e => {
+  const c = e.target.closest('[data-chk]'), g = e.target.closest('[data-self]');
+  if (c) { st.chk[c.dataset.chk] = 1; redo(c.dataset.chk); }
+  if (g) { st.self[g.dataset.self] = +g.dataset.v; redo(g.dataset.self); }
+});
+let was = Date.now();
+function tick(still) {
+  const now = Date.now(), d = Math.min(5, Math.round((now - was) / 1000));
+  if (!still) was = now;
+  if (!st || st.done || st.mode !== 'exam') return;
+  if (!still) { st.left = Math.max(0, st.left - d); if (st.left % 5 === 0) save(); }
+  const c = $('#clock'); if (c) { c.textContent = clock(st.left); c.classList.toggle('low', st.left < 600); }
+  if (!st.left) { if (dlg.open) dlg.close(); finish(); }
+}
+setInterval(() => tick(), 1000);
+const start = d => { const id = d?.id || load('open'); if (id && EXAMS.some(e => e.id === id)) open(id, d?.st); else home(); };
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => ({ id: ex?.id, st }));
+if (hot?.ready) hot.ready(start); else start();
+}</script></body></html>
