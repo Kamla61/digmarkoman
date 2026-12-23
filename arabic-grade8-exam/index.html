@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <title>امتحان العربية للثامن</title>
-<meta name="claude:search" content="امتحان تفاعلي في اللغة العربية للصف الثامن، الفصل الدراسي الأول، سلطنة عُمان. أربعة امتحانات نهائية سابقة مع التصحيح ونموذج الإجابة ومؤقت ووضع تدريب. Interactive Arabic exam quiz, Oman grade 8, past papers. Pomegranate red and white, exam booklet covers.">
+<meta name="claude:search" content="امتحان تفاعلي في اللغة العربية للصف الثامن، الفصل الدراسي الأول، سلطنة عُمان. أربعة عشر امتحانًا نهائيًا سابقًا (2024 إلى 2026) مع التصحيح ونموذج الإجابة ومؤقت ووضع تدريب. Interactive Arabic exam quiz, Oman grade 8, past papers. Pomegranate red and white, exam booklet covers.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap">
 <style>
@@ -30,14 +30,16 @@ button:hover{border-color:var(--redt)}
 .mode b,.mode small{display:block}.mode small{font-size:14px}
 .mode label:has(:checked){background:var(--sun);border-color:var(--sun);color:#3a0a1b}
 .mode label:has(:focus-visible){outline:3px solid #fff;outline-offset:2px}
-.books{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:-96px;position:relative}
+.books{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.books.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.years{margin-top:-104px;position:relative}.body b{white-space:nowrap}.year{margin-bottom:36px}.yh{font-size:30px;margin:0 0 12px}.year:first-child .yh{color:#fff}.old{margin:-4px 0 16px;max-width:70ch;color:var(--dim)}
 .book{background:light-dark(#fff,#2a101b);border:1.5px solid var(--line);border-radius:6px 16px 16px 6px;box-shadow:0 10px 22px #3a0a1b30;display:flex;flex-direction:column;overflow:hidden}
 .book header{background:var(--soft);padding:16px 18px 12px;border-bottom:1.5px dashed var(--line)}
-.book h2{font-size:29px}.book header span{font-weight:500}
+.book h3{font-size:24px;margin:0}.book header span{font-weight:500}
 .book div{padding:14px 18px 18px;display:flex;flex-direction:column;gap:12px;flex:1}
 .book p{margin:0;flex:1}.book small{color:var(--dim);font-size:14px}
-@media(max-width:1000px){.books{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.books{grid-template-columns:1fr}}
+@media(max-width:1000px){.books,.books.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.books,.books.three{grid-template-columns:1fr}}
 .src{color:var(--dim);font-size:15px;padding-block:30px 48px}.src p{margin:0 0 6px;max-width:80ch}
 a{color:var(--redt)}
 /* الورقة */
@@ -98,6 +100,7 @@ dialog::backdrop{background:#2a0d18b0}dialog .gr{margin-top:18px}dialog .text{pa
 <main id="app"></main>
 <dialog id="dlg"></dialog>
 <script src="exams.js"></script>
+<script src="bank.js"></script>
 <script>{
 const $ = s => document.querySelector(s), app = $('#app'), dlg = $('#dlg');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -118,7 +121,7 @@ const done = k => vals(k).some(v => String(v ?? '').trim() !== '');
 function auto(q, k) {
   if (!done(k)) return 0;
   const a = vals(k);
-  if (q.k === 'mc') return +a[0] === q.a ? 1 : 0;
+  if (q.k === 'mc') return +a[0] === q.a ? q.m : 0;
   if (q.k === 'mem') return half(q.lines.reduce((t, l, i) => { const x = norm(l).split(' '), y = norm(a[i]).split(' '), d = lev(x, y); return t + (d <= 2 && d < x.length / 2 ? q.m / q.lines.length : 0); }, 0));
   if (!q.c) return null;
   const s = Array.from({ length: q.f ? q.f.length : 1 }, (_, i) => norm(a[i])).join(' / ') + ' ', [v, max, pats] = q.c;
@@ -130,19 +133,25 @@ const total = () => ex.sections.reduce((t, _, i) => t + secMark(i), 0);
 const pending = () => ex.sections.reduce((t, s, i) => t + s.qs.filter((q, j) => mark(q, key(i, j)) == null).length, 0);
 const save = () => { if (st) put(ex.id, st); };
 
+const label = e => (e.gov ? e.gov + '، ' : '') + e.period;
+function book(e) {
+  const s = load(e.id), b = load('best:' + e.id), on = s && !s.done && Object.keys(s.ans).length;
+  return `<article class="book"><header><h3>${e.gov || e.period}</h3><span>${e.gov ? e.period : 'امتحان وزاري'}</span></header><div><p>${e.topics}</p>
+    <small>40 درجة${b != null ? `، أفضل نتيجة لك ${fmt(b)}` : ''}</small>
+    <button class="go" data-start="${e.id}" aria-label="${esc((on ? 'أكمل' : 'ابدأ') + ' ' + e.year + ' ' + label(e))}">${on ? 'أكمل الحل' : s?.done ? 'راجع نتيجتك' : 'ابدأ'}</button></div></article>`;
+}
 function home() {
   ex = st = null; put('open', null);
   app.innerHTML = `<section class="hero"><div class="dad" aria-hidden="true">ض</div><div class="w"><h1>امتحان اللغة العربية للصف الثامن</h1>
-  <p>أربعة امتحانات نهائية من السنوات الماضية، الفصل الدراسي الأول، سلطنة عُمان. أجب، ثم صحّح إجابتك على نموذج الإجابة.</p>
+  <p>${EXAMS.length} امتحانًا نهائيًا من السنوات الثلاث الماضية، الفصل الدراسي الأول، سلطنة عُمان. أجب، ثم صحّح إجابتك على نموذج الإجابة.</p>
   <fieldset class="mode" aria-label="طريقة الحل">
   <label><input type="radio" name="mode" id="m1" value="exam"><b>امتحان</b><small>ساعتان، والتصحيح في النهاية</small></label>
   <label><input type="radio" name="mode" id="m2" value="train"><b>تدريب</b><small>بلا وقت، وتتحقق من كل سؤال</small></label></fieldset></div></section>
-  <div class="w"><div class="books">${EXAMS.map(e => { const s = load(e.id), b = load('best:' + e.id), on = s && !s.done && Object.keys(s.ans).length;
-    return `<article class="book"><header><h2>${e.year}</h2><span>${e.period}</span></header><div><p>${e.topics}</p>
-    <small>40 درجة${b != null ? `، أفضل نتيجة لك ${fmt(b)}` : ''}</small>
-    <button class="go" data-start="${e.id}">${on ? 'أكمل الحل' : s?.done ? 'راجع نتيجتك' : 'ابدأ'}</button></div></article>`; }).join('')}</div>
-  <div class="src"><p>الأسئلة منقولة من امتحانات الدور الأول ونماذج إجابتها المنشورة في <a href="https://almanahj.com/om/id=21548">موقع المناهج العُمانية</a>. هذه صفحة تدريب غير رسمية، ولا تتبع وزارة التربية والتعليم.</p>
-  <p>الاختيار من متعدد يُصحَّح آليًا. الإجابات المكتوبة تأخذ درجة مقترحة تعدّلها أنت أو معلمك بعد قراءة النموذج.</p></div></div>`;
+  <div class="w years">${[...new Set(EXAMS.map(e => e.year))].map(y => { const l = EXAMS.filter(e => e.year === y), old = l[0].gov;
+    return `<section class="year"><h2 class="yh">${y}</h2>${old ? '<p class="old">امتحانات المحافظات. توزيع درجاتها أقدم: فيها قسم للإملاء والترقيم، وتركّز في النحو على الأفعال. تأكد من معلمك أي دروسها في مقررك الحالي.</p>' : ''}
+    <div class="books ${l.length % 3 ? '' : 'three'}">${l.map(book).join('')}</div></section>`; }).join('')}
+  <div class="src"><p>الأسئلة ونماذج الإجابة من بنك امتحانات الفصل الأول الذي أعده الأستاذ محمود بن يوسف بن راشد البلوشي من مكتبة «زاويتي»، ومن <a href="https://almanahj.com/om/id=21548">موقع المناهج العُمانية</a>. هذه صفحة تدريب غير رسمية، ولا تتبع وزارة التعليم.</p>
+  <p>الاختيار من متعدد وضبط أواخر الكلمات وعلامات الترقيم تُصحَّح آليًا. الإجابات المكتوبة تأخذ درجة مقترحة تعدّلها أنت أو معلمك بعد قراءة النموذج. وحيث وجدنا خطأ في نموذج الإجابة المنشور كتبنا الصواب مع تنبيه تحت السؤال.</p></div></div>`;
   app.querySelectorAll('[name=mode]').forEach(r => { r.checked = r.value === mode; r.onchange = () => { mode = r.value; put('mode', mode); }; });
   app.querySelectorAll('[data-start]').forEach(b => b.onclick = () => open(b.dataset.start));
   scrollTo(0, 0);
@@ -172,7 +181,7 @@ function question(q, k) {
     return `<label class="${c}"><input type="radio" name="${k}" id="r${k}-${i}" data-k="${k}" value="${i}" ${mine ? 'checked' : ''} ${dis}>${o}${c === 'good' ? '<em>الصواب</em>' : c === 'bad' ? '<em>اختيارك</em>' : ''}</label>`; }).join('')}</div>`;
   else if (q.k === 'mem') b = `<p class="cue">${q.before}</p>${q.lines.map((_, i) => `<label class="f"><span>${q.after ? 'السطر' : 'البيت'} ${i + 1}</span><input id="i${k}-${i}" data-k="${k}" data-i="${i}" value="${esc(a[i])}" autocomplete="off" spellcheck="false" ${ro}></label>`).join('')}${q.after ? `<p class="cue">${q.after}</p>` : ''}`;
   else b = (q.f || ['']).map((l, i) => `<label class="f"><span>${l}</span><textarea id="i${k}-${i}" data-k="${k}" data-i="${i}" rows="${q.f ? 1 : q.m > 1 || !q.c ? 3 : 1}" aria-label="${esc(l || 'إجابتك')}" ${ro}>${esc(a[i])}</textarea></label>`).join('');
-  return `<section class="q" id="q${k}"><div class="h"><span class="n">${q.n}</span><div>${q.q}</div><span class="m">${fmt(q.m)} ${q.m === 1 ? 'درجة' : q.m === 2 ? 'درجتان' : 'درجات'}</span></div>${b}${show ? feedback(q, k) : st.mode === 'train' ? `<button data-chk="${k}">تحقق من الإجابة</button>` : ''}</section>`;
+  return `<section class="q" id="q${k}"><div class="h"><span class="n">${q.n}</span><div>${q.q}</div><span class="m">${fmt(q.m)} ${q.m <= 1 ? 'درجة' : q.m === 2 ? 'درجتان' : 'درجات'}</span></div>${b}${show ? feedback(q, k) : st.mode === 'train' ? `<button data-chk="${k}">تحقق من الإجابة</button>` : ''}</section>`;
 }
 const answered = i => ex.sections[i].qs.filter((_, j) => done(key(i, j))).length;
 const tabs = () => ex.sections.map((s, i) => `<button data-sec="${i}" aria-current="${i === st.sec}">${s.t}<small dir="ltr">${st.done ? fmt(secMark(i)) + '/' + s.m : answered(i) + '/' + s.qs.length}</small></button>`).join('');
@@ -186,7 +195,7 @@ function result() {
 function draw() {
   const s = ex.sections[st.sec], last = st.sec === ex.sections.length - 1;
   const list = s.qs.map((q, j) => [q, key(st.sec, j)]).filter(([q, k]) => !(st.done && only) || mark(q, k) == null || mark(q, k) < q.m);
-  app.innerHTML = `<div class="top"><div class="w"><button id="home">الامتحانات</button><b>${ex.year}<small>${ex.period}</small></b>${st.done || st.mode === 'train' ? '' : '<span id="clock" role="timer" aria-label="الوقت المتبقي"></span>'}</div><nav class="tabs" aria-label="أقسام الامتحان"><div class="w" id="tabs">${tabs()}</div></nav></div>
+  app.innerHTML = `<div class="top"><div class="w"><button id="home">الامتحانات</button><b>${ex.year}<small>${label(ex)}</small></b>${st.done || st.mode === 'train' ? '' : '<span id="clock" role="timer" aria-label="الوقت المتبقي"></span>'}</div><nav class="tabs" aria-label="أقسام الامتحان"><div class="w" id="tabs">${tabs()}</div></nav></div>
   ${st.done ? `<section class="res" id="res">${result()}</section>` : ''}
   <div class="w pane ${s.text ? 'two' : ''}">${s.text ? passage(s) : ''}<div>${list.map(x => question(...x)).join('') || '<p>أخذت الدرجة كاملة في هذا القسم.</p>'}</div></div>
   <div class="foot"><div class="w"><button id="prev" ${st.sec ? '' : 'disabled hidden'}>السابق</button>${s.text ? '<button id="peek">النص</button>' : ''}${!last ? '<button id="next" class="go">القسم التالي</button>' : st.done ? '' : '<button id="fin" class="gold">أنهِ وصحّح</button>'}</div></div>`;
@@ -206,7 +215,7 @@ function wire() {
   on('#fin', () => { const left = ex.sections.reduce((t, s, i) => t + s.qs.length - answered(i), 0); ask(left ? `لم تُجب عن ${left} من الأسئلة. هل تنهي الامتحان؟` : 'هل تنهي الامتحان وترى التصحيح؟', 'أنهِ وصحّح', finish); });
   on('#only', () => { only = !only; draw(); });
   on('#again', () => ask('ستُمسح إجاباتك في هذا الامتحان. هل تعيده من البداية؟', 'أعد الامتحان', reset));
-  on('#copy', async () => { const t = `امتحان اللغة العربية للصف الثامن ${ex.year}، ${ex.period}\nالنتيجة: ${fmt(total())} من 40\n` + ex.sections.map((s, i) => `${s.t}: ${fmt(secMark(i))} من ${s.m}`).join('\n'); try { await navigator.clipboard.writeText(t); $('#copy').textContent = 'نُسخت النتيجة'; } catch { dlg.innerHTML = `<h2>انسخ النص</h2><textarea rows="7" id="ct"></textarea><div class="gr"><button id="n">إغلاق</button></div>`; $('#ct').value = t; dlg.showModal(); $('#ct').select(); $('#n').onclick = () => dlg.close(); } });
+  on('#copy', async () => { const t = `امتحان اللغة العربية للصف الثامن ${ex.year}، ${label(ex)}\nالنتيجة: ${fmt(total())} من 40\n` + ex.sections.map((s, i) => `${s.t}: ${fmt(secMark(i))} من ${s.m}`).join('\n'); try { await navigator.clipboard.writeText(t); $('#copy').textContent = 'نُسخت النتيجة'; } catch { dlg.innerHTML = `<h2>انسخ النص</h2><textarea rows="7" id="ct"></textarea><div class="gr"><button id="n">إغلاق</button></div>`; $('#ct').value = t; dlg.showModal(); $('#ct').select(); $('#n').onclick = () => dlg.close(); } });
   app.querySelectorAll('[data-sec]').forEach(b => b.onclick = () => sec(+b.dataset.sec));
   app.querySelectorAll('textarea').forEach(grow);
 }
