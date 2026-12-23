@@ -82,7 +82,10 @@ a{color:var(--prit)}
 textarea,.f input{width:100%;font:18px/1.7 "IBM Plex Sans Arabic";color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;resize:vertical}
 .cue{text-align:center;font-family:"Noto Naskh Arabic";font-weight:700;font-size:20px;margin:4px 0 10px}
 .fb{border-radius:12px;padding:12px 16px;margin-top:12px;background:var(--soft)}
-.fb p{margin:0}.fb .note{font-size:15px;margin-top:8px;color:var(--dim)}
+.fb p{margin:0}.fb p:empty{display:none}.fb.ok{background:var(--okb)}.fb.no,.fb.none{background:var(--nob)}.fb.part{background:var(--y2)}.v{font-weight:700}.ok .v{color:var(--ok)}.no .v,.none .v{color:var(--no)}
+.right{background:var(--card);border:1.5px solid var(--ok);border-radius:10px;padding:8px 14px;margin-top:8px}.right b:first-child{color:var(--ok);font-size:15px}.right span{display:block}.right em{font-style:normal;font-size:13px;margin-inline-start:10px;color:var(--ok)}.right .x em{color:var(--no)}summary{cursor:pointer;min-height:32px;margin-top:4px}
+.m.ok,.m.no,.m.none,.m.part{font-weight:700;border-radius:8px;padding:3px 9px;color:var(--ink)}.m.ok{background:var(--okb);color:var(--ok)}.m.no,.m.none{background:var(--nob);color:var(--no)}.m.part{background:var(--y2)}
+.pane.one{max-width:860px}.sect{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin:0 0 18px}.q+.sect{margin-top:34px}.res p{margin:4px 0 12px}.fb .note{font-size:15px;margin-top:8px;color:var(--dim)}
 .gr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
 .gr button{padding:4px 14px;min-width:48px}.gr [aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:#fff}
 .foot{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1.5px solid var(--line);z-index:5}
@@ -109,12 +112,13 @@ const load = k => { try { return JSON.parse(localStorage.getItem('a8:' + k)); } 
 const put = (k, v) => { try { localStorage.setItem('a8:' + k, JSON.stringify(v)); } catch {} };
 const FULL = 7200, fmt = n => String(n).replace('.5', '½').replace(/^0½/, '½');
 const clock = s => [s / 3600, s / 60 % 60, s % 60].map(x => String(Math.floor(x)).padStart(2, '0')).join(':');
-let mode = load('mode') || 'exam', ex = null, st = null, only = false;
+let mode = load('mode') || 'exam', ex = null, st = null;
 
 const norm = s => String(s || '').replace(/[\u064B-\u065F\u0670\u0640\u06D6-\u06ED]/g, '').replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632)
   .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/[^\u0621-\u064A0-9]+/g, ' ').trim();
 const half = x => Math.round(x * 2) / 2;
 const lev = (a, b) => { let r = b.map((_, i) => i + 1); r.unshift(0); a.forEach((x, i) => { let p = r[0]; r[0] = i + 1; b.forEach((y, j) => { const t = r[j + 1]; r[j + 1] = Math.min(t + 1, r[j] + 1, p + (x !== y)); p = t; }); }); return r[b.length]; };
+const lineOk = (l, v) => { const x = norm(l).split(' '), d = lev(x, norm(v).split(' ')); return d <= 2 && d < x.length / 2; };
 const key = (s, q) => s + '-' + q;
 const vals = k => { const a = st.ans[k]; return a == null ? [] : Array.isArray(a) ? a : [a]; };
 const done = k => vals(k).some(v => String(v ?? '').trim() !== '');
@@ -123,7 +127,7 @@ function auto(q, k) {
   if (!done(k)) return 0;
   const a = vals(k);
   if (q.k === 'mc') return +a[0] === q.a ? q.m : 0;
-  if (q.k === 'mem') return half(q.lines.reduce((t, l, i) => { const x = norm(l).split(' '), y = norm(a[i]).split(' '), d = lev(x, y); return t + (d <= 2 && d < x.length / 2 ? q.m / q.lines.length : 0); }, 0));
+  if (q.k === 'mem') return half(q.lines.reduce((t, l, i) => t + (lineOk(l, a[i]) ? q.m / q.lines.length : 0), 0));
   if (!q.c) return null;
   const s = Array.from({ length: q.f ? q.f.length : 1 }, (_, i) => norm(a[i])).join(' / ') + ' ', [v, max, pats] = q.c;
   return Math.min(max, v * pats.filter(p => new RegExp(p).test(s)).length);
@@ -132,6 +136,10 @@ const mark = (q, k) => q.k !== 'mc' && st.self[k] != null ? st.self[k] : auto(q,
 const secMark = i => ex.sections[i].qs.reduce((t, q, j) => t + (mark(q, key(i, j)) || 0), 0);
 const total = () => ex.sections.reduce((t, _, i) => t + secMark(i), 0);
 const pending = () => ex.sections.reduce((t, s, i) => t + s.qs.filter((q, j) => mark(q, key(i, j)) == null).length, 0);
+const wrong = i => ex.sections[i].qs.map((q, j) => [q, key(i, j)]).filter(([q, k]) => mark(q, k) == null || mark(q, k) < q.m);
+const wrongs = () => ex.sections.reduce((t, _, i) => t + wrong(i).length, 0);
+const many = n => n === 1 ? 'سؤال واحد' : n === 2 ? 'سؤالان' : n + (n < 11 ? ' أسئلة' : ' سؤالًا');
+const level = p => p >= .9 ? 'ممتاز' : p >= .8 ? 'جيد جدًا' : p >= .65 ? 'جيد' : p >= .5 ? 'مقبول' : 'حاول مرة أخرى';
 const save = () => { if (st) put(ex.id, st); };
 
 const label = e => (e.gov ? e.gov + '، ' : '') + e.period;
@@ -160,20 +168,25 @@ function home() {
 function open(id, data) {
   ex = EXAMS.find(e => e.id === id); st = data || load(id);
   if (!st || (!st.done && !Object.keys(st.ans).length)) st = { mode, sec: 0, ans: {}, self: {}, chk: {}, left: FULL, done: false };
-  put('open', id); only = false; draw(); scrollTo(0, 0);
+  put('open', id); draw(); scrollTo(0, 0);
 }
 const passage = s => `<div class="text"><h2>${s.title}</h2><p class="by">${s.src}</p><div class="body">${s.text}</div></div>`;
 
+const verdict = (q, k) => { const m = mark(q, k); return m == null ? ['part', 'ضع درجتك'] : m >= q.m ? ['ok', 'إجابة صحيحة'] : !done(k) ? ['none', 'لم تُجب'] : m ? ['part', 'إجابة ناقصة'] : ['no', 'إجابة خاطئة']; };
 function feedback(q, k) {
-  const m = mark(q, k);
-  let h = '';
+  const m = mark(q, k), [cls, say] = verdict(q, k), a = vals(k);
+  const right = q.k === 'mc' ? q.o[q.a] : q.k === 'mem' ? q.lines.map((l, i) => `<span class="${lineOk(l, a[i]) ? 'y' : 'x'}">${l}<em>${lineOk(l, a[i]) ? 'صحيح' : 'راجعه'}</em></span>`).join('') : q.ans;
+  let h = `<p class="v">${say}</p>`;
+  if (cls !== 'ok') h += `<div class="right"><b>الإجابة الصحيحة</b><div>${right}</div></div>`;
+  else if (q.k === 'w') h += `<details><summary>نموذج الإجابة</summary><div>${right}</div></details>`;
+  if (q.note) h += `<p class="note">${q.note}</p>`;
   if (q.k !== 'mc') {
-    const steps = []; const d = q.m >= 2 && q.c && q.c[0] >= 1 ? 1 : .5; for (let x = 0; x <= q.m; x += d) steps.push(x);
-    if (m != null && !steps.includes(m)) steps.push(m), steps.sort((a, b) => a - b);
-    h = `<p><b>نموذج الإجابة:</b><br>${q.k === 'mem' ? q.lines.join('<br>') + '<br>(يُشترط الترتيب، وأكثر من خطأين في السطر يُسقط درجته)' : q.ans}</p>
-    <div class="gr"><span>${m == null ? 'قارن إجابتك بالنموذج، ثم ضع درجتك:' : 'درجتك:'}</span>${steps.map(x => `<button data-self="${k}" data-v="${x}" aria-pressed="${x === m}">${fmt(x)}</button>`).join('')}</div>`;
-  } else h = `<p><b>${m ? 'إجابة صحيحة' : done(k) ? 'إجابة غير صحيحة' : 'لم تُجب'}</b>${m ? '' : `. الصواب: ${q.o[q.a]}`}</p>`;
-  return `<div class="fb">${h}${q.note ? `<p class="note">${q.note}</p>` : ''}</div>`;
+    const steps = [], d = q.m >= 2 && q.c && q.c[0] >= 1 ? 1 : .5; for (let x = 0; x <= q.m; x += d) steps.push(x);
+    if (m != null && !steps.includes(m)) steps.push(m), steps.sort((x, y) => x - y);
+    h += `<p class="note">${q.k === 'mem' ? 'يُشترط الترتيب، وأكثر من خطأين في البيت يُسقط درجته.' : q.est ? 'هذا سؤال رأي أو إنشاء، ودرجته تقديرية. قارن إجابتك بالنموذج.' : cls === 'ok' ? '' : 'إن كانت إجابتك بالمعنى نفسه فعدّل الدرجة.'}</p>
+    <div class="gr"><span>الدرجة:</span>${steps.map(x => `<button data-self="${k}" data-v="${x}" aria-pressed="${x === m}">${fmt(x)}</button>`).join('')}</div>`;
+  }
+  return `<div class="fb ${cls}">${h}</div>`;
 }
 function question(q, k) {
   const show = st.done || st.chk[k], a = vals(k), dis = show ? 'disabled' : '', ro = show ? 'readonly' : '';
@@ -181,30 +194,33 @@ function question(q, k) {
   if (q.k === 'mc') b = `<div class="opts" role="radiogroup" aria-label="البدائل">${q.o.map((o, i) => { const mine = done(k) && +a[0] === i, c = show ? (i === q.a ? 'good' : mine ? 'bad' : '') : '';
     return `<label class="${c}"><input type="radio" name="${k}" id="r${k}-${i}" data-k="${k}" value="${i}" ${mine ? 'checked' : ''} ${dis}>${o}${c === 'good' ? '<em>الصواب</em>' : c === 'bad' ? '<em>اختيارك</em>' : ''}</label>`; }).join('')}</div>`;
   else if (q.k === 'mem') b = `<p class="cue">${q.before}</p>${q.lines.map((_, i) => `<label class="f"><span>${q.after ? 'السطر' : 'البيت'} ${i + 1}</span><input id="i${k}-${i}" data-k="${k}" data-i="${i}" value="${esc(a[i])}" autocomplete="off" spellcheck="false" ${ro}></label>`).join('')}${q.after ? `<p class="cue">${q.after}</p>` : ''}`;
-  else b = (q.f || ['']).map((l, i) => `<label class="f"><span>${l}</span><textarea id="i${k}-${i}" data-k="${k}" data-i="${i}" rows="${q.f ? 1 : q.m > 1 || !q.c ? 3 : 1}" aria-label="${esc(l || 'إجابتك')}" ${ro}>${esc(a[i])}</textarea></label>`).join('');
-  return `<section class="q" id="q${k}"><div class="h"><span class="n">${q.n}</span><div>${q.q}</div><span class="m">${fmt(q.m)} ${q.m <= 1 ? 'درجة' : q.m === 2 ? 'درجتان' : 'درجات'}</span></div>${b}${show ? feedback(q, k) : st.mode === 'train' ? `<button data-chk="${k}">تحقق من الإجابة</button>` : ''}</section>`;
+  else b = (q.f || ['']).map((l, i) => `<label class="f"><span>${l}</span><textarea id="i${k}-${i}" data-k="${k}" data-i="${i}" rows="${q.f ? 1 : q.m > 1 || !q.c ? 3 : 1}" aria-label="${esc(l || 'إجابتك')}" ${ro ? 'readonly placeholder="لم تُجب"' : ''}>${esc(a[i])}</textarea></label>`).join('');
+  return `<section class="q" id="q${k}"><div class="h"><span class="n">${q.n}</span><div>${q.q}</div><span class="m ${show ? verdict(q, k)[0] : ''}">${show ? fmt(mark(q, k) ?? 0) + ' من ' : ''}${fmt(q.m)} ${show ? '' : q.m <= 1 ? 'درجة' : q.m === 2 ? 'درجتان' : 'درجات'}</span></div>${b}${show ? feedback(q, k) : st.mode === 'train' ? `<button data-chk="${k}">تحقق من الإجابة</button>` : ''}</section>`;
 }
 const answered = i => ex.sections[i].qs.filter((_, j) => done(key(i, j))).length;
-const tabs = () => ex.sections.map((s, i) => `<button data-sec="${i}" aria-current="${i === st.sec}">${s.t}<small dir="ltr">${st.done ? fmt(secMark(i)) + '/' + s.m : answered(i) + '/' + s.qs.length}</small></button>`).join('');
+const tabs = () => (st.done ? `<button data-sec="-1" aria-current="${st.sec < 0}">الأخطاء<small>${wrongs()}</small></button>` : '') + ex.sections.map((s, i) => `<button data-sec="${i}" aria-current="${i === st.sec}">${s.t}<small dir="ltr">${st.done ? fmt(secMark(i)) + '/' + s.m : answered(i) + '/' + s.qs.length}</small></button>`).join('');
 function result() {
   const t = total(), p = pending(), pct = t / 40;
   if (!p) { const b = load('best:' + ex.id); if (b == null || t > b) put('best:' + ex.id, t); }
-  return `<div class="w"><div class="big">${fmt(t)}<small>/40</small></div><div><h2>${p ? `بقي ${p === 1 ? 'سؤال واحد' : p === 2 ? 'سؤالان' : p + (p < 11 ? ' أسئلة' : ' سؤالًا')} ${p === 1 ? 'تضع درجته' : p === 2 ? 'تضع درجتيهما' : 'تضع درجاتها'} بنفسك` : pct >= .9 ? 'ممتاز' : pct >= .8 ? 'جيد جدًا' : pct >= .65 ? 'جيد' : pct >= .5 ? 'مقبول، وراجع أخطاءك' : 'تحتاج إلى مراجعة، ثم أعد المحاولة'}</h2>
+  const n = wrongs();
+  return `<div class="w"><div class="big">${fmt(t)}<small>/40</small></div><div><h2>${level(pct)}، ${Math.round(pct * 100)}%</h2>
+  <p>${n ? `نقصت درجتك في ${many(n).replace('سؤالان', 'سؤالين')}. راجع أدناه إجابتك والإجابة الصحيحة.` : 'أجبت عن كل الأسئلة إجابة صحيحة.'}</p>
   ${ex.sections.map((s, i) => `<div class="bar"><span>${s.t}</span><i style="--p:${secMark(i) / s.m * 100}%"></i><b dir="ltr">${fmt(secMark(i))}/${s.m}</b></div>`).join('')}</div>
-  <div class="act"><button id="only" aria-pressed="${only}">${only ? 'اعرض كل الأسئلة' : 'اعرض ما نقصت درجته فقط'}</button><button id="copy">انسخ النتيجة</button><button id="again">أعد الامتحان</button></div></div>`;
+  <div class="act"><button id="copy">انسخ النتيجة</button><button id="again">أعد الامتحان</button></div></div>`;
 }
 function draw() {
-  const s = ex.sections[st.sec], last = st.sec === ex.sections.length - 1;
-  const list = s.qs.map((q, j) => [q, key(st.sec, j)]).filter(([q, k]) => !(st.done && only) || mark(q, k) == null || mark(q, k) < q.m);
+  const all = st.sec < 0, s = all ? {} : ex.sections[st.sec], last = st.sec === ex.sections.length - 1;
+  const list = all ? ex.sections.map((x, i) => { const l = wrong(i); return l.length ? `<div class="sect"><h2>${x.t}</h2>${x.text ? `<button data-sec="${i}">اعرض القسم مع النص</button>` : ''}</div>${l.map(y => question(...y)).join('')}` : ''; }).join('') || '<p>لا أخطاء. أخذت الدرجة كاملة.</p>'
+    : s.qs.map((q, j) => question(q, key(st.sec, j))).join('');
   app.innerHTML = `<div class="top"><div class="w"><button id="home">الامتحانات</button><b>${ex.year}<small>${label(ex)}</small></b>${st.done || st.mode === 'train' ? '' : '<span id="clock" role="timer" aria-label="الوقت المتبقي"></span>'}</div><nav class="tabs" aria-label="أقسام الامتحان"><div class="w" id="tabs">${tabs()}</div></nav></div>
   ${st.done ? `<section class="res" id="res">${result()}</section>` : ''}
-  <div class="w pane ${s.text ? 'two' : ''}">${s.text ? passage(s) : ''}<div>${list.map(x => question(...x)).join('') || '<p>أخذت الدرجة كاملة في هذا القسم.</p>'}</div></div>
-  <div class="foot"><div class="w"><button id="prev" ${st.sec ? '' : 'disabled hidden'}>السابق</button>${s.text ? '<button id="peek">النص</button>' : ''}${!last ? '<button id="next" class="go">القسم التالي</button>' : st.done ? '' : '<button id="fin" class="gold">أنهِ وصحّح</button>'}</div></div>`;
+  <div class="w pane ${all ? 'one' : s.text ? 'two' : ''}">${s.text ? passage(s) : ''}<div>${list}</div></div>
+  <div class="foot"><div class="w"><button id="prev" ${st.sec > (st.done ? -1 : 0) ? '' : 'disabled hidden'}>السابق</button>${s.text ? '<button id="peek">النص</button>' : ''}${!last ? `<button id="next" class="go">${all ? 'راجع الأقسام' : 'القسم التالي'}</button>` : st.done ? '' : '<button id="fin" class="gold">أنهِ وصحّح</button>'}</div></div>`;
   tick(true); wire();
 }
 function sec(i) { st.sec = i; save(); draw(); const y = st.done ? $('.pane').offsetTop - 120 : 0; scrollTo(0, y); }
 const ask = (h, yes, f) => { dlg.innerHTML = `<h2>${h}</h2><div class="gr"><button class="go" id="y">${yes}</button><button id="n">رجوع</button></div>`; dlg.showModal(); $('#n').onclick = () => dlg.close(); $('#y').onclick = () => { dlg.close(); f(); }; };
-function finish() { st.done = true; st.sec = 0; save(); draw(); scrollTo(0, 0); }
+function finish() { st.done = true; st.sec = -1; save(); draw(); scrollTo(0, 0); }
 function reset() { st = null; put(ex.id, null); open(ex.id); }
 const grow = t => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 4 + 'px'; };
 function redo(k) { const [i, j] = k.split('-').map(Number); $('#q' + k).outerHTML = question(ex.sections[i].qs[j], k); $('#tabs').innerHTML = tabs(); if (st.done) $('#res').innerHTML = result(); save(); wire(); }
@@ -214,9 +230,8 @@ function wire() {
   on('#prev', () => sec(st.sec - 1)); on('#next', () => sec(st.sec + 1));
   on('#peek', () => { dlg.innerHTML = passage(ex.sections[st.sec]) + '<div class="gr"><button class="go" id="n">عد إلى الأسئلة</button></div>'; dlg.showModal(); dlg.scrollTop = 0; $('#n').onclick = () => dlg.close(); });
   on('#fin', () => { const left = ex.sections.reduce((t, s, i) => t + s.qs.length - answered(i), 0); ask(left ? `لم تُجب عن ${left} من الأسئلة. هل تنهي الامتحان؟` : 'هل تنهي الامتحان وترى التصحيح؟', 'أنهِ وصحّح', finish); });
-  on('#only', () => { only = !only; draw(); });
   on('#again', () => ask('ستُمسح إجاباتك في هذا الامتحان. هل تعيده من البداية؟', 'أعد الامتحان', reset));
-  on('#copy', async () => { const t = `امتحان اللغة العربية للصف الثامن ${ex.year}، ${label(ex)}\nالنتيجة: ${fmt(total())} من 40\n` + ex.sections.map((s, i) => `${s.t}: ${fmt(secMark(i))} من ${s.m}`).join('\n'); try { await navigator.clipboard.writeText(t); $('#copy').textContent = 'نُسخت النتيجة'; } catch { dlg.innerHTML = `<h2>انسخ النص</h2><textarea rows="7" id="ct"></textarea><div class="gr"><button id="n">إغلاق</button></div>`; $('#ct').value = t; dlg.showModal(); $('#ct').select(); $('#n').onclick = () => dlg.close(); } });
+  on('#copy', async () => { const t = `امتحان اللغة العربية للصف الثامن ${ex.year}، ${label(ex)}\nالنتيجة: ${fmt(total())} من 40 (${level(total() / 40)})\n` + ex.sections.map((s, i) => `${s.t}: ${fmt(secMark(i))} من ${s.m}`).join('\n'); try { await navigator.clipboard.writeText(t); $('#copy').textContent = 'نُسخت النتيجة'; } catch { dlg.innerHTML = `<h2>انسخ النص</h2><textarea rows="7" id="ct"></textarea><div class="gr"><button id="n">إغلاق</button></div>`; $('#ct').value = t; dlg.showModal(); $('#ct').select(); $('#n').onclick = () => dlg.close(); } });
   app.querySelectorAll('[data-sec]').forEach(b => b.onclick = () => sec(+b.dataset.sec));
   app.querySelectorAll('textarea').forEach(grow);
 }
