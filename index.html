@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>امتحان علوم الصف الثامن</title>
+<meta name="claude:search" content="امتحان تدريبي تفاعلي في العلوم للصف الثامن، الفصل الدراسي الأول، سلطنة عُمان، من 40 درجة. يجيب الطالب سؤالًا سؤالًا مع رسوم توضيحية، ثم يرى درجته ومستواه في كل وحدة والإجابات الصحيحة مع الشرح. Grade 8 science practice quiz in Arabic with a colour for each unit.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf6,#16201f);--card:light-dark(#fff,#1f2c2b);--ink:light-dark(#1d2b2a,#e9efec);--mut:light-dark(#566462,#a9b8b4);--line:light-dark(#d9ddd6,#3a4a48);--ok:light-dark(#1d7a45,#74d39b);--okb:light-dark(#e4f4e9,#1c3a2a);--no:light-dark(#b3362c,#ff9d92);--nob:light-dark(#fdeae7,#452522);--c:#0b6e74}
+:root,.u0,.u1,.u2,.u3,.u4,.u5{--ct:light-dark(var(--c),color-mix(in srgb,var(--c),#fff 55%));--tint:light-dark(color-mix(in srgb,var(--c),#fff 88%),color-mix(in srgb,var(--c),#16201f 65%))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo Bhaijaan 2","IBM Plex Sans Arabic",Tahoma,sans-serif;line-height:1.25;margin:0;text-wrap:balance}
+p{margin:0}bdi{unicode-bidi:isolate}
+[hidden]{display:none!important}
+.w{max-width:1040px;margin:auto;padding-inline:20px}
+.u0{--c:#2b7a4b}.u1{--c:#6750ad}.u2{--c:#a55c00}.u3{--c:#b9403a}.u4{--c:#0b7378}.u5{--c:#2760ab}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--card);padding:8px 20px}
+button.main{background:var(--c);border-color:var(--c);color:#fff;font-weight:600}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--ct);outline-offset:3px}
+/* البداية */
+#home{background:#0f5a60;color:#fff;min-height:100vh;display:grid;align-items:center}
+#home .w{display:grid;grid-template-columns:1fr 1fr;gap:24px 40px;align-items:center;padding-block:32px}
+#home h1{font-size:clamp(34px,5.4vw,52px)}
+#home p{margin-top:12px;max-width:34em}
+#home button{background:#ffd166;border-color:#ffd166;color:#23302f;font-weight:600;font-size:19px;padding:10px 34px;margin:22px 0 0 10px}
+#home button.alt{background:none;color:#fff;border-color:#8fbfc0}
+#home ul{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+#home li{border-radius:10px;padding:3px 12px;font-size:15px;color:#fff;background:var(--c)}
+#home small{display:block;margin-top:20px;font-size:14px;color:#cfe5e4}
+#home svg{width:100%;max-height:70vh}
+/* الامتحان */
+.top{background:var(--c);color:#fff;padding-block:14px 16px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.top h2{font-size:22px}.top .row span{font-size:15px;font-variant-numeric:tabular-nums}
+#map{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+#map button{min-height:32px;width:32px;padding:0;border-radius:9px;font-size:14px;line-height:1;background:rgb(255 255 255/.14);border:2px solid transparent;color:#fff}
+#map button.d{background:#fff;color:#1d2b2a}#map button[aria-current]{border-color:#ffd166;box-shadow:0 0 0 2px #ffd166}
+#q{padding-block:26px 120px}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
+.qt{font-size:clamp(20px,2.6vw,25px);font-weight:600;font-family:inherit;line-height:1.6;margin-bottom:18px}
+.fig{background:var(--tint);border-radius:18px;padding:14px}.fig svg{display:block;width:100%;max-height:330px}
+.part+.part{margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+.pp{font-weight:500;margin-bottom:10px}.mk{color:var(--mut);font-size:15px;font-weight:400;white-space:nowrap}
+.opts{display:grid;gap:10px;border:0;margin:0;padding:0}
+.opt{display:flex;gap:12px;align-items:center;text-align:start;width:100%;min-height:54px;padding:9px 16px}
+.opt i{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--mut)}
+.opt[aria-checked=true]{border-color:var(--ct);background:var(--tint);font-weight:600}
+.opt[aria-checked=true] i{border:7px solid var(--ct)}
+.line{display:flex;align-items:center;gap:12px;justify-content:space-between;padding-block:10px;border-bottom:1px solid var(--line)}
+.line>span:first-child{flex:1}
+.tf{display:flex;gap:8px;flex:none}.tf button{padding:6px 14px}.tf [aria-checked=true]{background:var(--c);border-color:var(--c);color:#fff}
+select,input{min-height:50px;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:6px 12px}
+select{width:62%;max-width:360px}select.v,input.v{border-color:var(--ct)}
+.num{display:flex;gap:10px;align-items:center}.num input{width:130px;text-align:center;font-size:20px}
+.bar{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding-block:10px}
+.bar .row{flex-wrap:nowrap}.bar button{min-width:112px;padding-inline:12px}.bar .mk{font-size:14px}
+dialog{border:0;border-radius:20px;padding:26px;max-width:min(430px,90vw);background:var(--card);color:var(--ink)}dialog::backdrop{background:rgb(0 0 0/.5)}
+dialog h3{font-size:24px;margin-bottom:8px}dialog .row{margin-top:20px;justify-content:start}
+/* النتيجة */
+.res{background:#0f5a60;color:#fff;padding-block:34px}
+.res .w{display:grid;grid-template-columns:auto 1fr;gap:20px 44px;align-items:center}
+.ring{width:210px;position:relative;text-align:center}.ring svg{display:block;transform:rotate(-90deg)}
+.ring div{position:absolute;inset:0;display:grid;place-content:center;line-height:1.1}.ring b{font:700 62px/1 "Baloo Bhaijaan 2",Tahoma,sans-serif}
+.res h1{font-size:clamp(32px,5vw,44px)}
+.ub{display:grid;grid-template-columns:minmax(0,9.5em) 1fr 3.4em;gap:4px 12px;align-items:center;margin-top:16px;font-size:15px}
+.ub i{height:12px;border-radius:6px;background:rgb(255 255 255/.2);overflow:hidden;display:block}.ub i b{display:block;height:100%;background:#ffd166;border-radius:6px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;padding-block:22px 6px}
+.acts [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rq{padding-block:26px;border-bottom:1px solid var(--line)}
+.rq h3{font:600 14px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;color:var(--ct)}.rq .qt{font-size:19px;margin-bottom:12px}
+.a{border-radius:12px;padding:8px 14px;margin-top:8px}.a b{font-weight:600}
+.a.y{background:var(--okb)}.a.n{background:var(--nob)}.a.y b{color:var(--ok)}.a.n b{color:var(--no)}
+.why{margin-top:10px;color:var(--mut)}
+#src{padding-block:26px 50px;font-size:15px;color:var(--mut)}
+@media(max-width:760px){#home .w{grid-template-columns:1fr;padding-block:20px 32px}#home svg{max-height:36vh}.two{grid-template-columns:1fr;gap:18px}.two .fig{order:-1}.bar button{min-width:96px}.res .w{grid-template-columns:1fr;justify-items:center}.res .w>div:last-child{width:100%}.fig svg{max-height:260px}#map button{width:28px;min-height:30px}}
+@media(max-width:460px){.line.m{display:block}.line.m select{width:100%;max-width:none;margin-top:6px}.line.t{flex-wrap:wrap}.line.t>span:first-child{flex-basis:100%}}
+@media(prefers-reduced-motion:no-preference){.ring circle+circle{transition:stroke-dashoffset 1s}}
+/* الرسوم */
+.fig text{fill:var(--ink);font:500 15px "IBM Plex Sans Arabic",Tahoma,sans-serif;text-anchor:middle}
+.fig .l{stroke:var(--ink);stroke-width:2;fill:none}.fig .g{stroke:var(--ink);stroke-opacity:.18;fill:none}.fig .f{fill:var(--ct)}.fig .k{fill:var(--ink)}.fig .p{fill:var(--card);stroke:var(--ink);stroke-width:2}.fig .t{stroke:var(--ct);stroke-width:4;fill:none;stroke-linejoin:round}
+</style>
+</head>
+<body>
+<main id="home">
+ <div class="w">
+  <div>
+   <h1>امتحان العلوم للصف الثامن</h1>
+   <p>الفصل الدراسي الأول، من 40 درجة. أجب عن سؤال واحد في كل شاشة، وفي النهاية تظهر درجتك مع الإجابة الصحيحة وشرح كل سؤال أخطأت فيه.</p>
+   <ul id="units"></ul>
+   <button id="go">ابدأ الامتحان</button>
+   <button id="new" class="alt" hidden>ابدأ من جديد</button>
+   <small>الزمن المقترح ساعة ونصف، مثل امتحان المدرسة. هذا امتحان تدريبي غير رسمي، بُني على نمط امتحانات 2024/2025 و2025/2026.</small>
+  </div>
+  <svg viewBox="0 0 480 480" aria-hidden="true">
+   <circle cx="240" cy="240" r="222" fill="#17707a"/><circle cx="240" cy="240" r="172" fill="#1f838a"/>
+   <path d="M20 196 L196 246 L188 262 L16 222Z" fill="#fff8e0"/>
+   <g><path d="M284 250 L474 176 L476 196Z" fill="#ef6a5b"/><path d="M284 253 L476 198 L477 218Z" fill="#ffd166"/><path d="M284 257 L477 220 L476 242Z" fill="#6fcf8e"/><path d="M284 261 L476 244 L474 266Z" fill="#6aa9f0"/><path d="M284 265 L474 268 L470 290Z" fill="#a58be8"/></g>
+   <path d="M206 150h68v96l86 156q12 34-24 34H144q-36 0-24-34l86-156Z" fill="#d9f0ee" opacity=".93"/>
+   <path d="M168 314 q36-14 72 0 t72 0 l48 88 q12 34-24 34H144q-36 0-24-34Z" fill="#ffd166"/>
+   <path d="M274 150v96l86 156q12 34-24 34h-34q30-6 18-34l-70-156v-96Z" fill="#0f5a60" opacity=".16"/>
+   <path d="M218 164v86l-62 112" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+   <rect x="194" y="138" width="92" height="20" rx="10" fill="#fff"/>
+   <g fill="#fff" opacity=".8"><circle cx="196" cy="372" r="13"/><circle cx="252" cy="348" r="9"/><circle cx="286" cy="394" r="16"/><circle cx="228" cy="408" r="7"/><circle cx="246" cy="300" r="7"/></g>
+   <path d="M240 330 C236 240 246 160 240 74" fill="none" stroke="#2b7a4b" stroke-width="10" stroke-linecap="round"/>
+   <path d="M240 118 C180 120 150 84 148 40 C206 38 240 68 240 118Z" fill="#6fcf8e"/><path d="M240 118 C205 92 180 66 148 40 C206 38 240 68 240 118Z" fill="#8fe0a9"/>
+   <path d="M240 92 C292 94 324 66 330 26 C276 20 240 46 240 92Z" fill="#4fb476"/><path d="M240 92 C272 72 300 50 330 26 C276 20 240 46 240 92Z" fill="#6fcf8e"/>
+   <g transform="translate(400 108)" fill="none" stroke="#fff" stroke-width="4"><ellipse rx="52" ry="19"/><ellipse rx="52" ry="19" transform="rotate(60)"/><ellipse rx="52" ry="19" transform="rotate(120)"/><circle r="11" fill="#ef6a5b" stroke="none"/><g fill="#ffd166" stroke="none"><circle cx="52" r="7"/><circle cx="-26" cy="-45" r="7"/><circle cx="-26" cy="45" r="7"/></g></g>
+   <ellipse cx="240" cy="444" rx="150" ry="10" fill="#0b4549" opacity=".5"/>
+  </svg>
+ </div>
+</main>
+<main id="exam" hidden>
+ <div class="top" id="top"><div class="w"><div class="row"><h2 id="un"></h2><span id="tm"></span></div><nav id="map" aria-label="أرقام الأسئلة"></nav></div></div>
+ <div class="w" id="q" tabindex="-1" style="outline:0"></div>
+ <div class="bar" id="bar"><div class="w row"><button id="prev">السابق</button><span id="cnt" class="mk"></span><button id="next" class="main"></button></div></div>
+</main>
+<main id="result" hidden></main>
+<dialog id="dlg"><h3>هل تريد إنهاء الامتحان؟</h3><p id="dt"></p><div class="row"><button class="main" id="yes">أنهِ وأظهر درجتي</button><button id="back">أكمل الحل</button></div></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),L=s=>`<bdi dir="ltr">${s}</bdi>`;
+const U=['النباتات','العناصر والمركبات','الضوء','الغذاء والهضم','تغيرات المادة','الحركة وعزم القوة'];
+/* ---------- الرسوم ---------- */
+const svg=(w,h,s,t)=>`<div class="fig"><svg viewBox="0 0 ${w} ${h}" direction="ltr" role="img" aria-label="${t}">${s}</svg></div>`;
+const tx=(x,y,s,o='')=>`<text x="${x}" y="${y}" ${o}>${s}</text>`,ln=(a,b,c,d,k='l',o='')=>`<path class="${k}" d="M${a} ${b}L${c} ${d}" ${o}/>`,ci=(x,y,r,k='f',o='')=>`<circle cx="${x}" cy="${y}" r="${r}" class="${k}" ${o}/>`;
+const head=(x,y,a)=>`<path class="k" d="M0 0L-13 -6L-13 6Z" transform="translate(${x} ${y}) rotate(${a})"/>`;
+const bars=(v,n,max,st,yl,t,cap='')=>{let s='',W=400,x0=50,y0=215,H=170,g=(W-x0-10)/v.length;for(let i=0;i<=max;i+=st){const y=y0-i/max*H;s+=ln(x0,y,W-10,y,'g')+tx(28,y+5,i)}
+ v.forEach((a,i)=>{const c=x0+g*(i+.5);[].concat(a).forEach((b,j,z)=>{const w=z.length>1?20:42,x=c-w*z.length/2+j*w,h=b/max*H;s+=`<rect x="${x}" y="${y0-h}" width="${w}" height="${h}" class="${z.length>1&&!j?'p':'f'}"/>`});s+=tx(c,y0+22,n[i])});
+ return svg(W,cap?272:246,tx(W/2+20,20,yl)+s+ln(x0,y0,W-10,y0)+(cap?`<rect x="250" y="250" width="16" height="16" class="p"/>`+tx(320,264,'النظام المتوازن')+`<rect x="56" y="250" width="16" height="16" class="f"/>`+tx(122,264,'نظام الطالب'):''),t)};
+const leaf=()=>{let s='';for(let i=0;i<6;i++)s+=`<rect x="${50+i*44}" y="24" width="44" height="26" rx="5" class="p"/><rect x="${50+i*44}" y="222" width="44" height="22" rx="5" class="p"/>`;
+ for(let i=0;i<11;i++){s+=`<rect x="${50+i*24}" y="52" width="23" height="76" rx="9" class="p"/>`;for(let j=0;j<4;j++)s+=ci(56+i*24+(j%2)*10,64+j*17,4.5,'',`fill="#3f9d63"`)}
+ [[70,150],[108,164],[74,192],[118,204],[258,150],[296,166],[262,196],[300,204]].forEach(([x,y])=>s+=ci(x,y,17,'p')+ci(x-6,y-3,4,'','fill="#3f9d63"')+ci(x+7,y+4,4,'','fill="#3f9d63"'));
+ s+=ci(185,175,40,'p')+[[170,160],[190,156],[206,170],[166,182],[186,180],[204,192],[184,202]].map(([x,y])=>ci(x,y,8,'','fill="#5b9ee0" stroke="#fff"')).join('');
+ [['A',37,305],['B',90,305],['C',175,190]].forEach(([a,y,x])=>s+=ln(x,y,358,y)+tx(376,y+6,a,'style="font-size:20px;font-weight:600"'));return svg(400,262,s,'مقطع عرضي في ورقة نبات: الطبقة العليا A، والخلايا الطويلة B، والحزمة الوعائية C')};
+const boxes=()=>{const o=(x,y)=>ci(x,y,9,'p'),k=(x,y)=>ci(x,y,9,'f'),P=[[35,30],[85,45],[45,75],[95,90],[30,118],[80,128]];const B=[P.map(([x,y])=>o(x-8,y)+o(x+8,y)),P.map(([x,y])=>o(x-8,y)+k(x+8,y)),P.map(([x,y],i)=>i%2?o(x-8,y)+k(x+8,y):o(x,y)),P.map(([x,y])=>k(x,y))];
+ return svg(560,185,B.map((b,i)=>`<g transform="translate(${10+i*138} 5)"><rect width="126" height="148" rx="10" class="p"/>${b.join('')}${tx(63,172,'ABCD'[i],'style="font-size:20px"')}</g>`).join(''),'أربعة صناديق: A جزيئات من ذرتين بيضاوين، B جزيئات من ذرة بيضاء وأخرى ملونة، C جزيئات من النوعين مع ذرات بيضاء منفردة، D ذرات ملونة منفردة')};
+const shell=(cx,cy,n,r,nr)=>{let s='';n.forEach((e,i)=>{const R=r+i*nr;s+=ci(cx,cy,R,'l');for(let j=0;j<e;j++){const a=-Math.PI/2+j*2*Math.PI/e;s+=ci((cx+R*Math.cos(a)).toFixed(1),(cy+R*Math.sin(a)).toFixed(1),5,'k')}});return s};
+const atom=()=>{let s=shell(170,130,[2,1],58,44);[[160,118],[180,118],[150,134],[170,132],[190,134],[160,148],[181,149]].forEach(([x,y],i)=>s+=ci(x,y,12,[0,2,4].includes(i)?'':'p','stroke-width="1.5"'+([0,2,4].includes(i)?' fill="#ef6a5b"':'')));s+=tx(160,123,'+')+tx(150,139,'+')+tx(190,139,'+');
+ s+=ln(196,130,320,90)+tx(338,96,'X','style="font-size:21px"')+ln(184,152,320,200)+tx(338,208,'Y','style="font-size:21px"')+ln(174,28,320,28)+tx(338,35,'Z','style="font-size:21px"');return svg(360,262,s,'ذرة: X جسيم موجب داخل النواة، Y جسيم غير مشحون داخل النواة، Z جسيم يدور حول النواة')};
+const conf=()=>svg(560,170,[[2,1],[2,8,7],[2,8],[2,7]].map((n,i)=>{const x=72+i*139;return ci(x,72,6,'f')+shell(x,72,n,20,20)+tx(x,162,'ABCD'[i],'style="font-size:20px"')}).join(''),'توزيع إلكتروني: A هو 2,1 وB هو 2,8,7 وC هو 2,8 وD هو 2,7');
+const mirror=()=>{let s=ln(30,200,370,200);for(let i=0;i<17;i++)s+=ln(40+i*20,200,30+i*20,212,'g','style="stroke-opacity:.6"');s+=ln(200,200,200,40,'l','stroke-dasharray="7 6"')+tx(200,28,'العمود المقام')+ln(80,80,200,200,'t')+ln(200,200,320,80,'t')+head(146,146,45)+head(270,130,-45)+tx(70,68,'شعاع ساقط')+tx(330,68,'شعاع منعكس');
+ s+=[['1',140,186],['2',181,150],['3',219,150],['4',260,186]].map(([n,x,y])=>tx(x,y,n,'style="font-size:21px;font-weight:600"')).join('');return svg(400,235,s+tx(200,232,'مرآة'),'شعاع يسقط على مرآة وينعكس. الزوايا من اليسار: 1 بين الساقط والمرآة، 2 بين الساقط والعمود، 3 بين المنعكس والعمود، 4 بين المنعكس والمرآة')};
+const mix=()=>svg(400,220,`<rect width="400" height="220" rx="12" fill="#1b2322"/><g style="mix-blend-mode:screen">${ci(155,112,78,'','fill="#e33"')}</g><g style="mix-blend-mode:screen">${ci(245,112,78,'','fill="#2c4"')}</g><path d="M200 48A78 78 0 0 1 200 176A78 78 0 0 1 200 48Z" fill="#1b2322" stroke="#fff" stroke-width="2"/>${tx(200,122,'؟','style="fill:#fff;font-size:34px"')}${tx(118,118,'أحمر','style="fill:#fff"')}${tx(282,118,'أخضر','style="fill:#fff"')}`,'بقعتا ضوء حمراء وخضراء متداخلتان، ومنطقة التداخل عليها علامة استفهام');
+const filt=()=>svg(400,190,`<rect x="10" y="78" width="120" height="26" fill="#fff" stroke="#999"/>${tx(70,64,'ضوء أبيض')}<rect x="130" y="35" width="26" height="115" rx="4" fill="#d9372c"/>${tx(143,175,'مرشح أحمر')}<rect x="156" y="78" width="104" height="26" fill="#ef7a70"/><rect x="260" y="35" width="26" height="115" rx="4" fill="#2760ab"/>${tx(273,175,'مرشح أزرق')}${tx(340,100,'؟','style="font-size:34px"')}`,'ضوء أبيض يمر عبر مرشح أحمر ثم مرشح أزرق، وما بعدهما مجهول');
+const teeth=()=>svg(400,190,`<g stroke="var(--ink)" stroke-width="2" fill="#fffdf5"><path d="M50 85Q42 30 48 24Q70 18 92 24Q98 30 90 85Z"/><path fill="#e8cfa0" d="M50 85H90Q84 135 70 150Q56 135 50 85Z"/><path d="M178 85Q168 52 200 18Q232 52 222 85Z"/><path fill="#e8cfa0" d="M178 85H222Q216 140 200 155Q184 140 178 85Z"/><path d="M292 85Q276 40 292 28Q306 38 316 28Q328 40 340 28Q350 38 362 28Q380 40 362 85Z"/><path fill="#e8cfa0" d="M292 85H362Q364 130 350 152Q336 140 328 112Q318 140 304 152Q290 130 292 85Z"/></g>`+tx(70,180,'A','style="font-size:20px"')+tx(200,180,'B','style="font-size:20px"')+tx(328,180,'C','style="font-size:20px"'),'ثلاث أسنان: A حافتها مستقيمة رفيعة، B مدبب، C عريض وسطحه متعرج');
+const tube=(x,b)=>`<path d="M${x} 24V170a24 24 0 0 0 48 0V24" class="p"/>${b}`;
+const react=()=>svg(400,215,tube(110,`<path d="M112 76H156V170a22 22 0 0 1-44 0Z" fill="#8ed0d3"/><path d="M112 164H156V170a22 22 0 0 1-44 0Z" fill="#9aa3a0"/>${[[124,150],[142,138],[128,120],[146,104],[126,90],[138,64],[128,44]].map(([x,y])=>ci(x,y,5,'','fill="#fff" stroke="#456"')).join('')}`)+ln(142,46,215,46)+tx(262,51,'الغاز A')+ln(150,112,215,112)+tx(290,117,'حمض الهيدروكلوريك')+ln(145,178,215,178)+tx(286,183,'كربونات الكالسيوم'),'أنبوبة مفتوحة فيها حمض الهيدروكلوريك وكربونات الكالسيوم وتتصاعد منها فقاعات الغاز A');
+const nail=x=>`<path d="M${x-8} 82h16M${x} 82v82l0 8" stroke="#6b7472" stroke-width="5" stroke-linecap="round"/>`;
+const rust=()=>svg(420,250,[[46,'A','هواء جاف',''],[186,'B','هواء وماء مالح','#8ed0d3'],[326,'C','ماء مغلي وزيت','#8ed0d3']].map(([x,a,t,c],i)=>tube(x,(c?`<path d="M${x+2} ${i==2?72:125}H${x+46}V170a22 22 0 0 1-44 0Z" fill="${c}"/>`:'')+(i==2?`<rect x="${x+2}" y="58" width="44" height="14" fill="#f0c64a"/>`:'')+nail(x+24))+tx(x+24,218,t)+tx(x+24,243,a,'style="font-size:20px"')).join(''),'ثلاث أنابيب في كل منها مسمار حديد: A هواء جاف، B هواء وماء مالح، C ماء مغلي مغطى بالزيت');
+const graph=()=>{let s='';const X=t=>50+t*10.5,Y=d=>200-d*2.6;for(let t=0;t<=30;t+=10)s+=ln(X(t),Y(0),X(t),Y(60),'g')+tx(X(t),222,t);for(let d=0;d<=60;d+=10)s+=ln(X(0),Y(d),X(30),Y(d),'g')+(d%20?'':tx(30,Y(d)+5,d));
+ s+=`<path class="t" d="M${X(0)} ${Y(0)}L${X(10)} ${Y(20)}L${X(20)} ${Y(20)}L${X(30)} ${Y(60)}"/>`;[['A',0,0,-14],['B',10,20,-14],['C',20,20,-14],['D',30,60,14]].forEach(([a,t,d,o])=>s+=ci(X(t),Y(d),5,'k')+tx(X(t)+(a=='A'?14:a=='D'?16:0),Y(d)+(a=='D'?5:o),a,'style="font-size:18px;font-weight:600"'));return svg(400,250,s+ln(50,200,50,34)+ln(50,200,372,200)+tx(90,22,'المسافة (m)')+tx(210,246,'الزمن (s)'),'رسم المسافة والزمن: A عند 0 إلى B عند 10 ثوانٍ و20 مترًا، ثم C عند 20 ثانية و20 مترًا، ثم D عند 30 ثانية و60 مترًا')};
+const car=()=>svg(420,130,[20,82,136,182,220,250,272].map(x=>ci(x,88,6,'k')).join('')+`<path d="M284 80V62q0-6 8-8l18-4 20-20h40l22 22 14 6q6 2 6 10v12Z" class="f"/><path d="M322 50l14-13h12v13ZM354 50V37h12l13 13Z" fill="#fff"/>${ci(312,82,12,'k')}${ci(386,82,12,'k')}${ci(312,82,5,'p')}${ci(386,82,5,'p')}`+ln(130,115,262,115)+head(270,115,0)+tx(80,120,'اتجاه الحركة'),'سيارة تتجه يمينًا وخلفها قطرات زيت، تتقارب القطرات كلما اقتربنا من السيارة');
+const saw=()=>svg(420,215,`<rect x="20" y="96" width="380" height="10" rx="5" class="f"/><path class="k" d="M220 106l22 44h-44Z"/><rect x="38" y="62" width="44" height="34" rx="6" class="p"/><rect x="333" y="56" width="44" height="40" rx="6" class="p"/>`+ln(60,106,60,166)+head(60,176,90)+ln(355,106,355,166)+head(355,176,90)+tx(60,203,'300 N','style="font-size:18px"')+tx(355,203,'F = ?','style="font-size:18px"')+ln(60,36,220,36)+ln(220,36,355,36)+[60,220,355].map(x=>ln(x,28,x,44)).join('')+tx(140,26,'2 m','style="font-size:18px"')+tx(288,26,'1.5 m','style="font-size:18px"')+tx(220,172,'المحور'),'عارضة متزنة: قوة 300 نيوتن على بعد 2 متر من المحور، وقوة F على بعد 1.5 متر في الجهة الأخرى');
+/* ---------- الأسئلة: mc اختيار، tf صواب وخطأ، ma توصيل، nu رقم ---------- */
+const mc=(m,p,o,a,w)=>({k:'mc',m,p,o,a,w}),nu=(m,p,a,n,w)=>({k:'nu',m,p,a,n,w}),tf=(r,w)=>({k:'tf',m:2,p:'حدد: صواب أم خطأ',r:r.map(x=>x[0]),a:r.map(x=>x[1]?0:1),o:['صواب','خطأ'],w}),ma=(p,r,o,a,w)=>({k:'ma',m:2,p,r,o,a,w});
+const Q=[
+{id:'p1',u:0,t:'ما المعادلة اللفظية الصحيحة لعملية التمثيل الضوئي؟',s:[mc(1,'',['أكسجين + جلوكوز ← ثاني أكسيد الكربون + ماء','أكسجين + ماء ← ثاني أكسيد الكربون + جلوكوز','ثاني أكسيد الكربون + ماء ← جلوكوز + أكسجين','ثاني أكسيد الكربون + جلوكوز ← ماء + أكسجين'],2,'يأخذ النبات ثاني أكسيد الكربون من الهواء والماء من التربة، ويصنع بطاقة الضوء والكلوروفيل الجلوكوز والأكسجين.')]},
+{id:'p2',u:0,t:'اقرأ العبارات الآتية عن أجزاء النبات.',s:[tf([['الطبقة الشمعية على سطح الورقة تحمي خلاياها من الجفاف.',1],['وظيفة الشعيرات الجذرية امتصاص ثاني أكسيد الكربون من الهواء.',0],['يحدث أغلب التمثيل الضوئي في الخلايا العمادية.',1]],'الشعيرات الجذرية تزيد مساحة السطح لامتصاص الماء والأملاح المعدنية من التربة. أما ثاني أكسيد الكربون فيدخل من ثغور الورقة.')]},
+{id:'p3',u:0,t:'وُضع نبات مائي على أبعاد مختلفة من مصباح، وحُسب عدد فقاعات الغاز في الدقيقة.',f:()=>bars([12,45,28,20],['A','B','C','D'],50,10,'عدد الفقاعات في الدقيقة','أعمدة: A يساوي 12، B يساوي 45، C يساوي 28، D يساوي 20'),s:[mc(1,'أ) ما الغاز الموجود في الفقاعات؟',['النيتروجين','الأكسجين','الهيدروجين','ثاني أكسيد الكربون'],1,'الأكسجين هو الغاز الناتج من التمثيل الضوئي.'),mc(1,'ب) في أي تجربة كان المصباح أقرب إلى النبات؟',['A','B','C','D'],1,'كلما اقترب المصباح زادت شدة الضوء، فيزيد معدل التمثيل الضوئي وعدد الفقاعات. أكبر عدد كان في B.')]},
+{id:'p4',u:0,t:'يوضح الشكل مقطعًا عرضيًا في ورقة نبات.',f:leaf,s:[ma('اختر الوظيفة المناسبة لكل جزء:',['A','B','C'],['يقوم بأغلب التمثيل الضوئي','يحمل الماء إلى خلايا الورقة','يحمي الخلايا داخل الورقة','يمتص الأملاح من التربة'],[2,0,1],'A البشرة العليا وتحمي ما تحتها، وB النسيج العمادي وفيه أكثر البلاستيدات الخضراء، وC الأنسجة الوعائية التي تنقل الماء.')]},
+{id:'p5',u:0,t:'لاحظ مزارع أن أوراق الذرة في مزرعته أصبحت صفراء لأنه لم يستخدم سماد الماغنيسيوم. ما السبب؟',s:[mc(1,'',['النبات يحتاج الماغنيسيوم لتكوين الكلوروفيل','الماغنيسيوم يمنع تبخر الماء من الأوراق','الماغنيسيوم يقتل الحشرات التي تأكل الأوراق','النبات يحتاج الماغنيسيوم لتثبيت جذوره'],0,'الكلوروفيل هو المادة الخضراء، ولا يستطيع النبات تكوينه من دون الماغنيسيوم، فتصفر الأوراق ويقل التمثيل الضوئي.')]},
+{id:'e1',u:1,t:'تمثل الصناديق جسيمات مواد مختلفة. أي صندوق يمثل مخلوطًا؟',f:boxes,s:[mc(1,'',['A','B','C','D'],2,'الصندوق C فيه أكثر من مادة غير متحدة كيميائيًا: ذرات منفردة وجزيئات مركب. أما A وD فكل منهما عنصر، وB مركب نقي.')]},
+{id:'e2',u:1,t:'يوضح الشكل تركيب ذرة. X يحمل شحنة موجبة، وY لا يحمل شحنة.',f:atom,s:[ma('اختر اسم كل جسيم:',['X','Y','Z'],['إلكترون','بروتون','جزيء','نيوترون'],[1,3,0],'في النواة بروتونات موجبة ونيوترونات متعادلة، وتدور حولها إلكترونات سالبة.')]},
+{id:'e3',u:1,t:'يوضح الشكل التوزيع الإلكتروني لأربعة عناصر. أي عنصرين يقعان في المجموعة نفسها من الجدول الدوري؟',f:conf,s:[mc(1,'',['A وC','B وC','A وD','B وD'],3,'عناصر المجموعة الواحدة لها العدد نفسه من الإلكترونات في المدار الأخير. لكل من B وD سبعة إلكترونات في المدار الأخير.')]},
+{id:'e4',u:1,t:'اختر الاسم الصحيح لكل صيغة كيميائية.',s:[ma('',['CaCl₂','Li₂O','NaF'],['أكسيد الليثيوم','فلوريد الصوديوم','أكسيد الكالسيوم','كلوريد الكالسيوم'],[3,0,1],'ينتهي اسم اللافلز بالمقطع «يد»: الكلور يصبح كلوريد، والأكسجين يصبح أكسيد، والفلور يصبح فلوريد.')]},
+{id:'e5',u:1,t:'ذرة صوديوم فيها 11 بروتونًا و12 نيوترونًا. ما عددها الكتلي؟',s:[nu(1,'',23,'','العدد الكتلي = البروتونات + النيوترونات = 11 + 12 = 23')]},
+{id:'e6',u:1,t:'ما الرمز الكيميائي لعنصر الماغنيسيوم؟',s:[mc(1,'',['Mn','Mg','Ma','M'],1,'رمز الماغنيسيوم Mg، أما Mn فهو رمز المنجنيز.')]},
+{id:'e7',u:1,t:'أي عنصر من العناصر الآتية ينتمي إلى مجموعة الهالوجينات؟',s:[mc(1,'',['الكلور Cl','الليثيوم Li','النيون Ne','الكالسيوم Ca'],0,'الهالوجينات هي عناصر المجموعة السابعة، ومنها الفلور والكلور. الليثيوم فلز قلوي، والنيون غاز نبيل.')]},
+{id:'l1',u:2,t:'يوضح الشكل انعكاس شعاع ضوئي عن مرآة مستوية.',f:mirror,s:[mc(1,'أ) ما رقم زاوية السقوط؟',['1','2','3','4'],1,'زاوية السقوط هي الزاوية بين الشعاع الساقط والعمود المقام، وليست بينه وبين المرآة.'),nu(1,'ب) إذا كانت زاوية السقوط 35°، فكم تساوي زاوية الانعكاس؟',35,'درجة','قانون الانعكاس: زاوية السقوط = زاوية الانعكاس.')]},
+{id:'l2',u:2,t:'أي مما يأتي يعد مصدرًا للضوء؟',s:[mc(1,'',['القمر','المرآة','كتاب أبيض','لهب الشمعة'],3,'لهب الشمعة ينتج ضوءه بنفسه. القمر والمرآة والكتاب تعكس الضوء الساقط عليها فقط.')]},
+{id:'l3',u:2,t:'سُلط ضوء أحمر وضوء أخضر على شاشة بيضاء كما في الشكل.',f:mix,s:[mc(1,'ما لون المنطقة التي يتداخل فيها الضوءان؟',['أبيض','أرجواني','أصفر','بني'],2,'ضوء أحمر + ضوء أخضر = ضوء أصفر. للحصول على الأبيض نحتاج إلى الأزرق أيضًا.')]},
+{id:'l4',u:2,t:'مر ضوء أبيض عبر مرشح أحمر ثم مرشح أزرق.',f:filt,s:[mc(1,'ماذا نرى بعد المرشح الأزرق؟',['لا يمر أي ضوء','ضوء أزرق','ضوء أحمر','ضوء أبيض'],0,'المرشح الأحمر يمرر الضوء الأحمر فقط، والمرشح الأزرق يمتص الأحمر، فلا يمر ضوء.')]},
+{id:'l5',u:2,t:'اختر المعنى المناسب لكل مصطلح.',s:[ma('',['انعكاس الضوء','انكسار الضوء','تشتت الضوء'],['تغير مسار الضوء عند انتقاله بين وسطين','تحليل الضوء الأبيض إلى ألوان بمنشور','حجب الضوء بجسم معتم','ارتداد الضوء عن سطح أملس'],[3,0,1],'الانعكاس ارتداد، والانكسار انحراف بين وسطين مثل الهواء والماء، والتشتت تحليل الضوء إلى ألوان الطيف. حجب الضوء يكوّن الظل.')]},
+{id:'f1',u:3,t:'يقارن الشكل بين نظام غذائي متوازن ونظام أحد الطلبة.',f:()=>bars([[350,780],[100,90],[70,340],[40,35]],['كربوهيدرات','بروتين','دهون','ألياف'],800,200,'الكتلة في اليوم (g)','أعمدة: الكربوهيدرات 350 مقابل 780، البروتين 100 مقابل 90، الدهون 70 مقابل 340، الألياف 40 مقابل 35',1),s:[mc(1,'لو استمر الطالب على هذا النظام، فما المشكلة الأكثر احتمالًا؟',['الكساح','الإسقربوط','السمنة','فقر الدم'],2,'يتناول كميات من الدهون والكربوهيدرات أكبر من حاجة جسمه، فيخزن الزائد دهونًا. وقد يزيد ذلك خطر الإصابة بالسكري.')]},
+{id:'f2',u:3,t:'أي سن وظيفتها طحن الطعام وسحقه؟',f:teeth,s:[mc(1,'',['A','B','C'],2,'C ضرس، وسطحه العريض مناسب للطحن. A قاطع لتقطيع الطعام، وB ناب لتمزيقه.')]},
+{id:'f3',u:3,t:'اختر الوظيفة المناسبة لكل عضو من أعضاء الجهاز الهضمي.',s:[ma('',['المريء','المعدة','الأمعاء الغليظة'],['يمتص الماء من الغذاء غير المهضوم','ينقل الطعام من الفم','يقطع الطعام إلى قطع صغيرة','يفرز الحمض والإنزيمات'],[1,3,0],'ينتقل الطعام عبر المريء إلى المعدة فتختلط به الأحماض والإنزيمات، وفي النهاية تمتص الأمعاء الغليظة الماء.')]},
+{id:'c1',u:4,t:'ترك طالب قطعة شوكولاتة في الشمس فانصهرت. أي عبارة تصف ما حدث؟',s:[mc(1,'',['تغير كيميائي لأن الشكل تغير','تغير فيزيائي لأنه لم تتكون مادة جديدة','تغير كيميائي لأن الحرارة سببته','لم يحدث أي تغير'],1,'الشوكولاتة المنصهرة ما زالت شوكولاتة. التغير الكيميائي ينتج مادة جديدة، مثل احتراق السكر.')]},
+{id:'c2',u:4,t:'يوضح الشكل تفاعل كربونات الكالسيوم مع حمض الهيدروكلوريك في أنبوبة مفتوحة.',f:react,s:[mc(1,'أ) ما اسم الغاز A؟',['الهيدروجين','الأكسجين','النيتروجين','ثاني أكسيد الكربون'],3,'كربونات الكالسيوم + حمض الهيدروكلوريك ← كلوريد الكالسيوم + ماء + ثاني أكسيد الكربون'),mc(1,'ب) كيف نكشف عن الغاز A؟',['يعكر ماء الجير','يحدث فرقعة مع الشعلة','يعيد إشعال عود متوهج'],0,'ثاني أكسيد الكربون يعكر ماء الجير. الفرقعة تكشف الهيدروجين، وإعادة اشتعال العود المتوهج تكشف الأكسجين.'),mc(1,'ج) ماذا يحدث لكتلة محتويات الأنبوبة في نهاية التفاعل؟',['تزيد، لأن مواد جديدة تكونت','تقل، لأن الغاز خرج من الأنبوبة','تقل، لأن بعض الذرات اختفت'],1,'الذرات لا تختفي في التفاعل، لكن الغاز يخرج من الأنبوبة المفتوحة فتقل كتلة ما بقي فيها.')]},
+{id:'c3',u:4,t:'تفاعل 20 g من الماغنيسيوم تمامًا مع 90 g من محلول حمض. ما مجموع كتل المواد الناتجة؟',s:[nu(1,'',110,'g','قانون حفظ الكتلة: كتلة المواد المتفاعلة = كتلة المواد الناتجة، 20 + 90 = 110 g')]},
+{id:'c4',u:4,t:'وُضع مسمار حديد في كل أنبوبة وتُرك أسبوعًا.',f:rust,s:[mc(1,'في أي أنبوبة يصدأ المسمار أسرع؟',['A','B','C'],1,'يحتاج الصدأ إلى الماء والأكسجين معًا، والملح يسرّعه. A بلا ماء، وC بلا أكسجين لأن الغلي طرده والزيت يمنع عودته.')]},
+{id:'m1',u:5,t:'ما الوحدة المستخدمة لقياس السرعة؟',s:[mc(1,'',['m','s','m/s','N'],2,'السرعة = المسافة ÷ الزمن، فتكون وحدتها مترًا لكل ثانية.')]},
+{id:'m2',u:5,t:'يوضح الرسم حركة متسابق خلال 30 ثانية.',f:graph,s:[mc(1,'أ) في أي مرحلة توقف المتسابق؟',['من A إلى B','من B إلى C','من C إلى D'],1,'الخط الأفقي يعني أن الزمن يمر والمسافة لا تتغير، أي أن المتسابق متوقف.'),nu(1,'ب) احسب السرعة المتوسطة للرحلة كلها.',2,'m/s','السرعة المتوسطة = المسافة الكلية ÷ الزمن الكلي = 60 ÷ 30 = 2 m/s')]},
+{id:'m3',u:5,t:'تتسرب من سيارة قطرة زيت كل ثانية.',f:car,s:[mc(1,'كيف تتحرك السيارة؟',['تتسارع','تسير بسرعة ثابتة','تتباطأ','متوقفة'],2,'القطرات القريبة من السيارة هي الأحدث، وهي متقاربة، فالسيارة تقطع مسافة أقل في كل ثانية.')]},
+{id:'m4',u:5,t:'العارضة في الشكل متزنة.',f:saw,s:[nu(1,'أ) احسب عزم القوة 300 N حول المحور.',600,'N m','العزم = القوة × المسافة من المحور = 300 × 2 = 600 N m'),nu(1,'ب) احسب مقدار القوة F.',400,'N','عند الاتزان يتساوى العزمان: F × 1.5 = 600، إذن F = 600 ÷ 1.5 = 400 N')]}
+];
+/* ---------- الحالة ---------- */
+const KEY='sci8-exam-v1',fresh=ids=>({ids:ids||Q.map(q=>q.id),i:0,a:{},sec:0,v:'exam',all:false});
+let S=null,home=true;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const cur=()=>S.ids.map(i=>Q.find(q=>q.id===i)),key=(q,j)=>q.id+'.'+j;
+const num=v=>parseFloat(String(v??'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,]/g,'.'));
+const has=(p,v)=>p.k==='mc'?v!=null:p.k==='nu'?!isNaN(num(v)):!!v&&p.a.every((_,i)=>v[i]!=null);
+const pts=(p,v)=>{if(p.k==='mc')return v===p.a?p.m:0;if(p.k==='nu')return Math.abs(num(v)-p.a)<.001?p.m:0;const n=p.a.filter((a,i)=>v&&v[i]===a).length;return n===3?2:n===2?1:0};
+const done=q=>q.s.every((p,j)=>has(p,S.a[key(q,j)]));
+const mark=m=>`<span class="mk">(${m===1?'درجة':'درجتان'})</span>`;
+const lat=s=>/^[\x00-\x7f₀-₉]+$/.test(s)?L(s):s.replace(/\d+ (?:N m|m\/s|[gN])(?![A-Za-z])/g,L);
+const clock=()=>{const r=5400-S.sec;$('tm').textContent=r>0?`الوقت المتبقي ${Math.ceil(r/60)} دقيقة`:'انتهى الوقت المقترح، ويمكنك أن تكمل'};
+/* ---------- العرض ---------- */
+function part(q,p,j){const k=key(q,j),v=S.a[k],h=p.p?`<p class="pp">${lat(p.p)} ${mark(p.m)}</p>`:'';
+ if(p.k==='mc')return h+`<div class="opts" role="radiogroup" aria-label="${p.p||q.t}">${p.o.map((o,i)=>`<button class="opt" role="radio" id="${k}-${i}" data-k="${k}" data-v="${i}" aria-checked="${v===i}"><i></i><span>${lat(o)}</span></button>`).join('')}</div>`;
+ if(p.k==='nu')return h+`<div class="num"><input id="${k}" data-n="${k}" inputmode="decimal" autocomplete="off" dir="ltr" aria-label="اكتب الإجابة رقمًا" class="${has(p,v)?'v':''}"><span>${lat(p.n)}</span></div>`;
+ if(p.k==='tf')return h+p.r.map((r,i)=>`<div class="line t"><span>${r}</span><span class="tf" role="radiogroup" aria-label="${r}">${p.o.map((o,x)=>`<button role="radio" id="${k}-${i}-${x}" data-k="${k}" data-r="${i}" data-v="${x}" aria-checked="${!!v&&v[i]===x}">${o}</button>`).join('')}</span></div>`).join('');
+ return h+p.r.map((r,i)=>`<div class="line m"><label for="${k}-${i}"><b>${lat(r)}</b></label><select id="${k}-${i}" data-m="${k}" data-r="${i}" class="${v&&v[i]!=null?'v':''}"><option value="">اختر</option>${p.o.map((o,x)=>`<option value="${x}" ${v&&v[i]===x?'selected':''}>${o}</option>`).join('')}</select></div>`).join('')}
+function chrome(){const c=cur(),q=c[S.i];clock();$('map').innerHTML=c.map((x,i)=>`<button data-go="${i}" class="${done(x)?'d':''}" aria-label="السؤال ${i+1}${done(x)?'، تمت الإجابة':''}" ${i===S.i?'aria-current="true"':''}>${i+1}</button>`).join('');$('cnt').textContent=`أجبت عن ${c.filter(done).length} من ${c.length}`}
+function exam(){const c=cur(),q=c[S.i],m=q.s.length===1&&!q.s[0].p?mark(q.s[0].m):'';
+ $('top').className='top u'+q.u;$('bar').className='bar u'+q.u;$('q').className='w u'+q.u;$('un').textContent='وحدة '+U[q.u];
+ const h=`<h1 class="qt">${S.i+1}. ${lat(q.t)} ${m}</h1>`,b=`<div>${q.s.map((p,j)=>`<div class="part">${part(q,p,j)}</div>`).join('')}</div>`;
+ $('q').innerHTML=q.f?`${h}<div class="two">${b}${q.f()}</div>`:`<div style="max-width:720px">${h}${b}</div>`;
+ $('q').querySelectorAll('[data-n]').forEach(e=>e.value=S.a[e.dataset.n]??'');
+ $('prev').disabled=!S.i;$('next').textContent=S.i===c.length-1?'إنهاء الامتحان':'التالي';chrome()}
+const ans=(p,v)=>p.k==='mc'?(v==null?'لم تجب':lat(p.o[v])):p.k==='nu'?(isNaN(num(v))?'لم تجب':/[a-z]/i.test(p.n)?L(num(v)+' '+p.n):num(v)+' '+p.n):p.r.map((r,i)=>`${lat(r)} ← ${v&&v[i]!=null?p.o[v[i]]:'لم تجب'}`).join('<br>');
+function result(){const c=cur(),g=q=>q.s.reduce((s,p,j)=>s+pts(p,S.a[key(q,j)]),0),f=q=>q.s.reduce((s,p)=>s+p.m,0),sum=(a,h)=>a.reduce((s,x)=>s+h(x),0);
+ const got=sum(c,g),full=sum(c,f),r=got/full,bad=c.filter(q=>g(q)<f(q)),C=2*Math.PI*88;
+ const [t,d]=r>=.9?['ممتاز!','أداء رائع، أنت جاهز للامتحان.']:r>=.8?['جيد جدًا','اقتربت من الامتياز، راجع أخطاءك القليلة.']:r>=.65?['جيد','عمل طيب، ومع مراجعة الأخطاء سترتفع درجتك.']:r>=.5?['مقبول','نجحت، والآن ركز على الوحدات الأقل درجة.']:['تحتاج إلى مراجعة','لا بأس، اقرأ الشرح ثم أعد الأسئلة التي أخطأت فيها.'];
+ const list=S.all?c:bad;
+ $('result').innerHTML=`<div class="res"><div class="w"><div class="ring"><svg viewBox="0 0 210 210"><circle cx="105" cy="105" r="88" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="18"/><circle cx="105" cy="105" r="88" fill="none" stroke="#ffd166" stroke-width="18" stroke-linecap="${got?'round':'butt'}" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-r)}"/></svg><div><b>${got}</b><span>من ${full}</span></div></div>
+ <div><h1 id="rt" tabindex="-1" style="outline:0">${t}</h1><p>${d} النسبة ${Math.round(r*100)}%.</p><div class="ub">${U.map((n,u)=>{const x=c.filter(q=>q.u===u);if(!x.length)return'';const a=sum(x,g),b=sum(x,f);return`<span>${n}</span><i><b style="width:${a/b*100}%"></b></i><span>${L(a+' / '+b)}</span>`}).join('')}</div></div></div></div>
+ <div class="w"><div class="acts">${bad.length?`<button data-f="0" aria-pressed="${!S.all}">الأخطاء فقط (${bad.length})</button>`:''}<button data-f="1" aria-pressed="${S.all}">كل الأسئلة (${c.length})</button>${bad.length?'<button data-x="bad">أعد حل ما أخطأت فيه</button>':''}<button data-x="new">امتحان من البداية</button></div>
+ ${list.length?'':'<p style="padding-block:24px;font-size:20px">لا توجد أخطاء. كل إجاباتك صحيحة!</p>'}
+ ${list.map(q=>{const b=`<div>${q.s.map((p,j)=>{const v=S.a[key(q,j)],s=pts(p,v),ok=s===p.m;return`<div class="part">${p.p&&p.k!=='tf'?`<p class="pp">${lat(p.p)}</p>`:''}<div class="a ${ok?'y':'n'}"><b>${ok?'✓ إجابتك صحيحة':s?'إجابتك صحيحة جزئيًا':'✗ إجابتك'} (${L(s+' / '+p.m)})</b><br>${ans(p,v)}</div>${ok?'':`<div class="a y"><b>✓ الإجابة الصحيحة</b><br>${ans(p,p.a)}</div>`}<p class="why">${lat(p.w)}</p></div>`}).join('')}</div>`;
+ return`<section class="rq u${q.u}"><h3>السؤال ${c.indexOf(q)+1}، ${U[q.u]}</h3><p class="qt">${lat(q.t)}</p>${q.f?`<div class="two">${b}${q.f()}</div>`:b}</section>`}).join('')}
+ <div id="src">امتحان تدريبي غير رسمي. صيغت أسئلته على نمط أربعة امتحانات سابقة للفصل الأول: 2025/2026 (الدور الأول، الفترة الصباحية)، و2024/2025 (الدور الأول الصباحية والمسائية، والدور الثاني)، وبتوزيع الدرجات نفسه على الوحدات كما في امتحان 2025/2026.</div></div>`}
+function show(){const v=home?'home':S.v;for(const x of['home','exam','result'])$(x).hidden=x!==v;if(v==='exam')exam();if(v==='result')result();if(v==='home'){const o=S&&S.v==='exam';$('go').textContent=o?'أكمل الامتحان':S?'اعرض نتيجتي':'ابدأ الامتحان';$('new').hidden=!S}}
+const top0=f=>{scrollTo(0,0);$(f)?.focus({preventScroll:true})};
+const start=ids=>{S=fresh(ids);home=false;save();show();top0('q')};
+const goto=i=>{S.i=i;save();exam();top0('q')};
+/* ---------- الأحداث ---------- */
+$('units').innerHTML=U.map((n,i)=>`<li class="u${i}">${n}</li>`).join('');
+$('go').onclick=()=>{if(!S)return start();home=false;show();top0(S.v==='exam'?'q':'rt')};$('new').onclick=()=>start();
+$('map').onclick=e=>{const b=e.target.closest('[data-go]');if(b)goto(+b.dataset.go)};
+$('prev').onclick=()=>goto(S.i-1);
+$('next').onclick=()=>{const c=cur();if(S.i<c.length-1)return goto(S.i+1);const n=c.filter(q=>!done(q)).map(q=>c.indexOf(q)+1);$('dt').textContent=n.length?`بقيت أسئلة لم تكمل إجابتها، وأرقامها: ${n.join('، ')}.`:'أجبت عن كل الأسئلة. أحسنت!';$('dlg').showModal()};
+$('back').onclick=()=>$('dlg').close();$('yes').onclick=()=>{$('dlg').close();S.v='result';save();show();top0('rt')};
+const setRow=(k,r,v)=>{const a=(S.a[k]||[null,null,null]).slice();a[r]=v;S.a[k]=a};
+$('q').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const d=b.dataset;d.r!=null?setRow(d.k,+d.r,+d.v):S.a[d.k]=+d.v;b.parentElement.querySelectorAll('[role=radio]').forEach(x=>x.setAttribute('aria-checked',x===b));save();chrome()});
+$('q').addEventListener('change',e=>{const d=e.target.dataset;if(d.m){setRow(d.m,+d.r,e.target.value===''?null:+e.target.value);e.target.classList.toggle('v',e.target.value!=='');save();chrome()}});
+$('q').addEventListener('input',e=>{const d=e.target.dataset;if(d.n){S.a[d.n]=e.target.value;e.target.classList.toggle('v',!isNaN(num(e.target.value)));save();chrome()}});
+$('result').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.f){S.all=b.dataset.f==='1';save();result()}else if(b.dataset.x==='new')start();else start(cur().filter(q=>q.s.some((p,j)=>pts(p,S.a[key(q,j)])<p.m)).map(q=>q.id))});
+setInterval(()=>{if(S&&!home&&S.v==='exam'&&!document.hidden){S.sec++;if(S.sec%10===0){save();clock()}}},1000);
+/* ---------- الاستعادة ---------- */
+const boot=d=>{let s=d&&d.S;const live=!!s;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+ if(s&&Array.isArray(s.ids)&&s.ids.length&&s.ids.every(i=>Q.some(q=>q.id===i))&&s.a){S=s;S.i=Math.min(S.i|0,S.ids.length-1);home=live?!!d.home:true}show()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,home}));hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>
