@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>امتحان علوم الصف الخامس</title>
+<meta name="claude:search" content="امتحان تفاعلي في العلوم للصف الخامس، الفصل الدراسي الأول، منهج سلطنة عمان. 21 سؤالًا من 40 درجة عن نمو النبات والنباتات الزهرية وحالات المادة، تظهر سؤالًا بعد سؤال مع نبتة تكبر كلما أجابت الطالبة، ثم الدرجة والإجابات الصحيحة مع الشرح. Interactive Arabic grade 5 science exam, quiz, Oman, pink garden look.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbdde6,#2b1a33);--card:light-dark(#fff,#3a2644);--ink:light-dark(#43203a,#fbeaf1);--soft:light-dark(#7a4f6c,#d9b8cd);
+--line:light-dark(#e9bfcf,#6a4a76);--tint:light-dark(#fdf0f4,#463052);--acc:light-dark(#b02f66,#ff9fc0);--onacc:light-dark(#fff,#3a1230);
+--teal:light-dark(#1c7370,#8fd8cf);--tealbg:light-dark(#dff2ee,#24494c);--badbg:light-dark(#fdeadc,#5a3536);--bad:light-dark(#9a4413,#ffc3a0);
+--hill:light-dark(#8fcdb9,#2f6664);--hill2:light-dark(#5fae98,#24504f);--soil:light-dark(#a8694f,#593a3b);--sun:light-dark(#ffc466,#f6e3b0);--leaf:light-dark(#2f8a5b,#6cc48f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.75 "Baloo Bhaijaan 2",Tahoma,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(34px,7vw,52px);line-height:1.2;font-weight:700;text-wrap:balance}
+h2{font-size:clamp(21px,4.4vw,25px);line-height:1.6;font-weight:600}
+h2:focus{outline:none}
+h3{font-size:19px;font-weight:600}
+main{max-width:780px;margin:auto;padding:0 16px 56px}
+.scene{display:block;overflow:visible;width:100%;height:clamp(230px,40vw,400px)}
+.scene.small{height:clamp(130px,22vw,180px)}
+svg text{font-family:inherit;font-weight:600;fill:var(--ink);text-anchor:middle}
+button,select{font:inherit;color:inherit}
+.btn{min-height:52px;padding:8px 28px;border-radius:26px;border:2px solid var(--acc);background:var(--acc);color:var(--onacc);font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--acc)}
+.btn:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.intro{text-align:center;padding-top:22px}
+.intro>p{max-width:34em;margin:10px auto 22px;color:var(--soft)}
+.units{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:30px 0 0;padding:0;list-style:none}
+.units li{background:var(--card);border-radius:18px;padding:14px}
+.units b{display:block;font-size:28px;line-height:1.3;color:var(--acc)}
+.src{margin-top:26px;font-size:15px;color:var(--soft)}
+.dots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:14px 0}
+.dots button{width:44px;height:44px;border-radius:50%;border:2px solid transparent;background:var(--card);cursor:pointer;font-size:16px;padding:0}
+.dots .done{background:var(--tealbg);color:var(--teal);font-weight:700}
+.dots [aria-current]{border-color:var(--acc)}
+.card{background:var(--card);border-radius:26px;padding:clamp(18px,4vw,34px)}
+.meta{display:flex;justify-content:space-between;gap:12px;font-size:15px;color:var(--soft);margin-bottom:6px}
+.fig{margin:16px auto;max-width:440px;background:var(--tint);border-radius:18px;padding:10px}
+.fig svg{display:block;width:100%;height:auto;direction:ltr}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:center}
+tr:last-child td{border:0}
+.part{margin-top:18px}
+.part+.part{border-top:1px solid var(--line);padding-top:18px}
+.part>p{margin-bottom:8px;font-weight:600}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;min-height:54px;padding:8px 16px;border:2px solid var(--line);border-radius:16px;cursor:pointer}
+.opt:hover{border-color:var(--acc)}
+.opt input,.seg input{accent-color:var(--acc);width:22px;height:22px;flex:none;margin:0}
+.opt:has(:checked){background:var(--tint);border-color:var(--acc)}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:10px 0}
+.row+.row{border-top:1px solid var(--line)}
+.row>span{flex:1 1 250px}
+.seg{display:flex;gap:8px}
+.seg label{display:flex;align-items:center;gap:7px;min-height:46px;padding:4px 12px;border:2px solid var(--line);border-radius:14px;cursor:pointer}
+.seg label:has(:checked){background:var(--tint);border-color:var(--acc)}
+select{min-height:46px;max-width:100%;padding:4px 12px;border:2px solid var(--line);border-radius:14px;background:var(--card)}
+.fill{line-height:3}
+.ord{width:100%;text-align:start;background:none}
+.ord i{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px dashed var(--line);font-style:normal;font-weight:700}
+.ord.on{background:var(--tint);border-color:var(--acc)}.ord.on i{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+.ask{margin-top:18px;padding:18px;border-radius:20px;background:var(--card);border:2px solid var(--acc)}
+.ask div{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.res{text-align:center;padding:18px 0 26px}
+.big{font-size:clamp(64px,17vw,104px);font-weight:700;line-height:1.15;color:var(--acc);direction:ltr}
+.big small{font-size:.4em;color:var(--soft)}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;margin-bottom:14px}
+.bar div{grid-column:1/-1;height:14px;border-radius:7px;background:var(--tint);overflow:hidden}
+.bar div i{display:block;height:100%;background:var(--teal);border-radius:7px}
+.bar bdi{font-weight:700}
+.bar.top{margin-top:4px}
+.revh{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:34px 0 14px}
+.rev{margin-bottom:16px}
+.ans{padding:10px 14px;border-radius:14px;margin-top:8px}
+.no{background:var(--badbg);color:var(--bad)}.yes{background:var(--tealbg);color:var(--teal)}
+.ans b{font-weight:700}
+.why{margin-top:12px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:16px}
+@media(max-width:600px){.units{grid-template-columns:1fr}.units li{display:flex;gap:12px;align-items:center;text-align:start}.card{border-radius:20px}.nav .btn{padding-inline:20px}}
+@media(prefers-reduced-motion:no-preference){.grow{transition:transform .7s ease}.bee{animation:b 5s ease-in-out infinite alternate}@keyframes b{to{transform:translate(-26px,14px)}}}
+</style>
+</head>
+<body>
+<div id="scene"></div>
+<main id="app"></main>
+<script>
+{
+/* ---------- الرسوم ---------- */
+const flower=(x,y,r,c)=>`<g transform="translate(${x} ${y})">${[0,60,120,180,240,300].map(a=>`<ellipse cy="${-r*.72}" rx="${r*.42}" ry="${r*.62}" fill="${c}" transform="rotate(${a})"/>`).join('')}<circle r="${r*.36}" fill="#ffc466"/></g>`;
+const leaf=(x,y,s,a)=>`<path transform="translate(${x} ${y}) rotate(${a}) scale(${s})" d="M0 0C12-16 34-16 46 0 34 12 12 12 0 0Z" fill="var(--leaf)"/>`;
+// p من 0 إلى 1: بذرة ثم بادرة ثم أوراق ثم زهرة
+const plant=(p,x,y)=>{const h=p*135;let s=`<ellipse cx="${x}" cy="${y+20}" rx="13" ry="9" fill="#f0cf9a"/>`;
+ if(p>0)s+=`<path d="M${x} ${y+24}q-4 12 2 20M${x} ${y+26}q9 8 8 14" stroke="#f0cf9a" stroke-width="3" fill="none"/><path d="M${x} ${y+16}Q${x-5} ${y-h/2} ${x} ${y-h}" stroke="var(--leaf)" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+ [[.12,.95,1],[.12,.95,0],[.4,.42,1],[.55,.6,0],[.75,.75,1]].forEach(([t,f,l])=>{if(p>=t)s+=leaf(x,y-h*f,.55+p*.55,l?-22:202)});
+ if(p>=.88)s+=flower(x,y-h-6,34*(p>=1?1.25:.85),'#d94f86');return s};
+const scene=(p,small)=>`<svg class="scene ${small?'small':''}" viewBox="420 ${small?120:40} 360 ${small?280:360}" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+<circle cx="${small?790:800}" cy="${small?178:110}" r="${small?38:50}" fill="var(--sun)"/>
+<path d="M-2400 400V240L-600 250Q-200 360 0 270Q180 170 420 250T860 230T1200 260Q1340 390 1700 250T3600 240V400Z" fill="var(--hill)"/><path d="M-2400 400V300Q-1200 270 0 320 280 240 600 300T1200 290Q2000 330 3600 290V400Z" fill="var(--hill2)"/>
+<path d="M-2400 345H0Q600 320 1200 345H3600V401H-2400Z" fill="var(--soil)"/>
+${[[60,300,17],[170,312,22],[290,300,15],[900,300,20],[1010,310,16],[1130,300,23],[-60,312,22],[-190,300,16],[-330,308,20],[-480,300,15],[1250,308,17],[1390,300,21],[1530,310,15],[1690,302,22]].concat(small?[]:[[430,305,24],[500,318,15],[720,312,21],[790,300,14]]).map(([x,y,r],i)=>`<path d="M${x} ${y}V345" stroke="var(--leaf)" stroke-width="5"/>`+flower(x,y,r,['#f28bb0','#fff','#c65a9b'][i%3])).join('')}
+${plant(p,600,332)}
+<g class="bee"><g transform="translate(700 ${small?200:150})"><ellipse cx="-2" cy="-14" rx="9" ry="14" fill="#fff" opacity=".85"/><ellipse cx="10" cy="-13" rx="8" ry="12" fill="#fff" opacity=".85"/><ellipse rx="22" ry="14" fill="#ffc466"/><path d="M-4-13V13M7-13V13" stroke="#43203a" stroke-width="5"/><circle cx="-15" cy="-3" r="2.5" fill="#43203a"/></g></g></svg>`;
+const S=(w,h,b,l)=>`<div class="fig"><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${l}">${b}</svg></div>`;
+const T=(x,y,t,s=15)=>`<text x="${x}" y="${y}" font-size="${s}">${t}</text>`;
+const L=(a,b,c,d)=>`<path d="M${a} ${b}L${c} ${d}" stroke="var(--ink)" stroke-width="1.8"/>`;
+const N=(x,y,t)=>`<circle cx="${x}" cy="${y}" r="15" fill="var(--card)" stroke="var(--acc)" stroke-width="2.5"/>${T(x,y+6,t,17)}`;
+const pot=x=>`<path d="M${x-32} 160h64l-9 48h-46Z" fill="var(--soil)"/><rect x="${x-37}" y="150" width="74" height="14" rx="4" fill="var(--soil)"/>`;
+const F={
+seed:S(340,190,`<path d="M95 95C90 35 175 12 230 45S275 165 200 168 185 125 150 130 98 125 95 95Z" fill="#f3dfb4" stroke="#a8694f" stroke-width="7"/><path d="M160 118C150 96 172 80 184 92 206 84 214 106 194 110 190 126 170 132 160 118Z" fill="#7cbf7f" stroke="#2f7a4d" stroke-width="2"/>${L(172,106,62,150)}${N(48,156,'س')}`,'بذرة فول مفتوحة يشير الرمز س إلى الجزء الصغير الأخضر داخلها'),
+light:S(360,240,`<circle cx="152" cy="32" r="18" fill="var(--sun)"/><path d="M85 150Q82 110 88 66" stroke="var(--leaf)" stroke-width="6" fill="none"/>${leaf(86,125,.8,-20)}${leaf(85,115,.8,200)}${leaf(86,90,.8,-20)}${leaf(86,82,.8,200)}${leaf(88,66,.6,-70)}${pot(85)}
+<rect x="210" y="22" width="130" height="192" rx="8" fill="#4a3550"/><path d="M275 150Q270 105 292 92" stroke="#d9c56b" stroke-width="4" fill="none"/><path d="M292 92q18 6 14 26q-16-6-14-26M275 112q-22 2-20 24q18-4 20-24" fill="#d9c56b"/>${pot(275)}${T(85,234,'أ',18)}${T(275,234,'ب',18)}`,'النبات أ في ضوء الشمس والنبات ب داخل صندوق مظلم'),
+flower:S(380,300,`<path d="M190 232V296" stroke="var(--leaf)" stroke-width="9"/><path d="M182 226C80 215 62 120 88 72 140 92 176 150 186 224ZM198 226C300 215 318 120 292 72 240 92 204 150 194 224Z" fill="#f28bb0"/>
+<path d="M176 236q-46 4-60-20 34-10 66 8M204 236q46 4 60-20-34-10-66 8" fill="var(--leaf)"/>
+<path d="M178 210Q150 160 150 104M202 210Q230 160 230 104" stroke="#b9d98a" stroke-width="4" fill="none"/><ellipse cx="150" cy="96" rx="9" ry="15" fill="#e8a13a"/><ellipse cx="230" cy="96" rx="9" ry="15" fill="#e8a13a"/>
+<path d="M190 180V74" stroke="#7cbf7f" stroke-width="8"/><ellipse cx="190" cy="68" rx="15" ry="8" fill="#4f9d62"/><path d="M190 158C164 170 164 232 190 234 216 232 216 170 190 158Z" fill="#7cbf7f"/>${[182,198,214].map(y=>`<circle cx="190" cy="${y}" r="6" fill="#fff6dc"/>`).join('')}
+${L(196,64,264,28)}${N(278,24,'1')}${L(150,90,104,34)}${N(94,24,'2')}${L(290,150,340,150)}${N(352,150,'3')}${L(182,204,42,238)}${N(28,242,'4')}`,'رسم زهرة عليه أربعة أرقام: 1 أعلى الجزء الأوسط، 2 أعلى أحد الخيوط، 3 ورقة ملونة، 4 الجزء المنتفخ في الوسط'),
+bars:S(340,240,`${[0,2,4,6,8,10,12].map(v=>`<path d="M46 ${200-v*14}H326" stroke="var(--line)"/>${T(30,205-v*14,v,14)}`).join('')}${[['س',6],['ص',0],['ع',8],['ل',12]].map(([n,v],i)=>`<rect x="${66+i*66}" y="${200-v*14}" width="40" height="${v*14}" rx="4" fill="#d94f86"/>${T(86+i*66,222,n,17)}`).join('')}${T(186,18,'عدد مرات زيارة الحشرات في يوم واحد',15)}`,'أعمدة بيانية: الزهرة س 6 زيارات، ص صفر، ع 8، ل 12'),
+glass:S(300,190,`<path d="M100 26H200L188 170H112Z" fill="#cdeaf2" stroke="#6b9fb0" stroke-width="3"/><path d="M104 60H196L188 170H112Z" fill="#8fcbdc"/>${[[122,66,12],[152,62,-8],[138,94,20]].map(([x,y,a])=>`<rect x="${x}" y="${y}" width="28" height="28" rx="5" fill="#fff" opacity=".85" transform="rotate(${a} ${x+14} ${y+14})"/>`).join('')}${[[104,86],[108,126],[114,152],[194,80],[190,112],[186,146],[126,140],[172,134]].map(([x,y])=>`<path d="M${x} ${y-9}q8 11 0 16q-8-5 0-16" fill="#2f7f9c"/>`).join('')}${L(196,112,236,100)}${T(262,92,'قطرات')}${T(262,112,'ماء')}`,'كوب ماء بارد فيه ثلج وعلى سطحه الخارجي قطرات ماء'),
+cycle:S(400,250,`<rect width="400" height="250" rx="12" fill="#cdeaf2"/><path d="M150 250L300 92 400 190V250Z" fill="#8fbf9d"/><path d="M0 196q25-10 50 0t50 0 50 0 60 6V250H0Z" fill="#4f9fbd"/><circle cx="40" cy="44" r="24" fill="#ffb84d"/>
+<g fill="#fff"><circle cx="150" cy="62" r="22"/><circle cx="178" cy="50" r="27"/><circle cx="208" cy="62" r="22"/><rect x="150" y="60" width="58" height="24"/></g><g fill="#c3ccd8"><circle cx="296" cy="50" r="20"/><circle cx="322" cy="40" r="25"/><circle cx="350" cy="50" r="20"/><rect x="296" y="48" width="54" height="22"/></g>
+${[292,312,332,352].map(x=>`<path d="M${x} 80l-7 20m-3 12l-7 20" stroke="#2f6f9c" stroke-width="4" stroke-linecap="round"/>`).join('')}
+${[60,84,108].map(x=>`<path d="M${x} 186q-8-16 0-30t0-30m-7 9l7-10 7 10" stroke="#d1601f" stroke-width="4" fill="none"/>`).join('')}
+${N(134,150,'1')}${N(180,60,'2')}${N(372,112,'3')}${N(40,44,'4')}`,'دورة الماء: 1 أسهم صاعدة من البحر، 2 سحابة، 3 مطر، 4 الشمس'),
+heat:S(340,240,`${[0,20,40,60,80,100].map(v=>`<path d="M52 ${200-v*1.6}H318" stroke="var(--line)"/>${T(32,205-v*1.6,v,14)}`).join('')}${[0,2,4,6,8,10,12].map(v=>T(52+v*21,219,v,14)).join('')}<path d="M52 168L220 40H304" stroke="#d94f86" stroke-width="5" fill="none" stroke-linejoin="round"/>${[[0,20],[2,40],[4,60],[6,80],[8,100],[10,100],[12,100]].map(([t,v])=>`<circle cx="${52+t*21}" cy="${200-v*1.6}" r="6" fill="#b02f66"/>`).join('')}${T(84,20,'درجة الحرارة (°C)',14)}${T(186,237,'الزمن بالدقائق',14)}`,'رسم بياني: ترتفع حرارة الماء من 20 درجة عند البداية إلى 60 عند الدقيقة 4 ثم 100 عند الدقيقة 8 وتثبت عند 100'),
+pots:tbl(['الأصيص','المكان','الماء','البذور التي نبتت'],[['1','دافئ','يوجد','9'],['2','دافئ','لا يوجد','0'],['3','بارد','يوجد','2'],['4','بارد','لا يوجد','0']]),
+bowls:tbl(['الوعاء','الماء في البداية','الماء بعد يومين'],[['س','100 مل','40 مل'],['ص','100 مل','60 مل'],['ع','100 مل','75 مل'],['ل','100 مل','90 مل']]),
+ice:tbl(['درجة الحرارة','حالة الماء'],[['<bdi>-10°C</bdi>','ثلج'],['<bdi>-1°C</bdi>','ثلج'],['<bdi>4°C</bdi>','ماء سائل']])
+};
+function tbl(h,r){return `<div class="fig"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.map(x=>`<tr>${x.map(y=>`<td>${y}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+
+/* ---------- الأسئلة ---------- */
+const U=['استقصاء نمو النبات','دورة حياة النباتات الزهرية','حالات المادة'];
+const ch=(m,o,a,q)=>({t:'ch',m,o,a,q}),tf=(m,i,a)=>({t:'tf',m,i,a}),mt=(m,i,o,a)=>({t:'mt',m,i,o,a}),fl=(m,s,o,a)=>({t:'fl',m,s,o,a}),or=(m,i,a)=>({t:'or',m,i,a}),mu=(m,o,a)=>({t:'mu',m,o,a});
+const Q=[
+{u:0,q:'انظري إلى بذرة الفول. إلى ماذا يشير الرمز (س)؟',f:'seed',p:[ch(1,['غلاف البذرة','الندبة','الجنين','مخزون الغذاء'],2)],w:'الجنين هو الجزء الصغير داخل البذرة الذي ينمو ليصبح نباتًا جديدًا.'},
+{u:0,q:'حدّدي إن كانت كل عبارة صحيحة أم خاطئة.',p:[tf(2,['تحتوي البذور على مخزون من الغذاء.','جميع البذور متشابهة في الحجم والشكل.','تمتص البذرة الماء وتنتفخ في بداية الإنبات.','ينمو الجذر الأول متجهًا إلى الأعلى.'],[0,1,0,1])],w:'البذور تختلف في حجمها وشكلها. والجذر الأول ينمو إلى الأسفل ليمتص الماء من التربة، أما الساق فينمو إلى الأعلى.'},
+{u:0,q:'رتّبي مراحل إنبات البذرة من الأولى إلى الأخيرة.',p:[or(2,['ينمو الساق الأول إلى الأعلى','تمتص البذرة الماء وتنتفخ','تظهر الأوراق الخضراء','يظهر الجذر الأول'],[1,3,0,2])],w:'تبدأ البذرة بامتصاص الماء، ثم يخرج الجذر، ثم الساق، ثم الأوراق.'},
+{u:0,q:'زرعت مريم 10 بذور حلبة في كل أصيص، وسجّلت النتائج بعد أسبوع.',f:'pots',p:[
+ ch(1,['الدفء والماء','البرودة والماء','الدفء فقط','الماء فقط'],0,'أ. ما أفضل الظروف لإنبات بذور الحلبة؟'),
+ ch(1,['لم تنبت أي بذرة في الأصيص 2','نبتت 9 بذور في الأصيص 1، وهو أكبر عدد','نبتت بذرتان في الأصيص 3','عدد الأصص أربعة'],1,'ب. ما الدليل من الجدول على إجابتكِ؟'),
+ ch(1,['لتنبت البذور أسرع','لتوفّر الماء','ليصبح شكل الأصص أجمل','ليكون الاختبار عادلًا'],3,'ج. لماذا وضعت مريم العدد نفسه من البذور في كل أصيص؟')],w:'تحتاج البذور إلى الماء والدفء لتنبت، لذلك نبت أكبر عدد في الأصيص 1. وفي الاختبار العادل نغيّر العامل الذي نستقصيه ونثبّت بقية العوامل، مثل عدد البذور.'},
+{u:0,q:'وُضع نباتان من النوع نفسه في مكانين مختلفين، وسُقيا بالكمية نفسها من الماء.',f:'light',p:[
+ ch(1,['النبات (أ)','النبات (ب)'],0,'أ. أي النباتين ينمو أفضل؟'),
+ ch(1,['لأن الظلام يزيد الماء في التربة','لأن النبات يحتاج إلى الضوء ليصنع غذاءه','لأن الأصيص أكبر','لأن الضوء يمنع نمو الجذور'],1,'ب. ما السبب؟')],w:'يستخدم النبات ضوء الشمس ليصنع غذاءه. وفي الظلام تصفرّ أوراقه ويضعف ساقه.'},
+
+{u:1,q:'انظري إلى أجزاء الزهرة، ثم اختاري الرقم المناسب لكل وظيفة.',f:'flower',p:[mt(2,['يستقبل حبوب اللقاح','ينتج حبوب اللقاح','تجذب الحشرات بلونها','يتحوّل إلى ثمرة بعد الإخصاب'],['1','2','3','4'],[0,1,2,3])],w:'1 هو الميسم، 2 هو المتك، 3 هي البتلة، 4 هو المبيض.'},
+{u:1,q:'أكملي الجمل بالكلمة المناسبة.',p:[fl(2,['يحمل النحل ',' على جسمه عندما يزور الزهرة ليتغذى على ','. ويحدث ',' عندما تنتقل حبوب اللقاح من المتك إلى ',' زهرة من النوع نفسه.'],['الإنبات','ميسم','الرحيق','حبوب اللقاح','البذور','التلقيح'],[3,2,5,1])],w:'النحلة تبحث عن الرحيق فتلتصق بها حبوب اللقاح، وعندما تزور زهرة أخرى تنقلها إلى الميسم. هذا هو التلقيح.'},
+{u:1,q:'كيف تنتشر كل بذرة من هذه البذور؟',p:[mt(2,['ثمرة جوز الهند','بذرة خفيفة لها مظلة من الشعر','بذرة لها أشواك صغيرة','بذور ثمرة لحمية حلوة المذاق'],['الالتصاق بالفراء والملابس','تأكلها الطيور والحيوانات','الطفو على الماء','الرياح'],[2,3,0,1])],w:'شكل البذرة أو الثمرة يناسب طريقة انتشارها: الطافية ينقلها الماء، والخفيفة تنقلها الرياح، والشائكة تعلق بالفراء، والثمار الحلوة تأكلها الحيوانات فتخرج البذور مع فضلاتها.'},
+{u:1,q:'اختاري صفتين تتميز بهما البذور التي تنتشر بواسطة الرياح.',p:[mu(2,['ثقيلة الوزن','خفيفة الوزن','محاطة بثمرة لحمية','لها أجنحة أو مظلة من الشعر'],[1,3])],w:'كلما كانت البذرة أخف ولها أجنحة أو شعر، حملتها الرياح إلى مسافة أبعد.'},
+{u:1,q:'يوضح الرسم عدد مرات زيارة الحشرات لأربع أزهار.',f:'bars',p:[
+ ch(1,['س','ص','ع','ل'],3,'أ. ما الزهرة التي زارتها الحشرات أكثر؟'),
+ ch(1,['س','ص','ع','ل'],1,'ب. ما الزهرة التي يُحتمل أن تلقّحها الرياح؟'),
+ ch(1,['زيارتان','4 زيارات','8 زيارات','12 زيارة'],1,'ج. كم تزيد زيارات الزهرة (ل) على زيارات الزهرة (ع)؟')],w:'الزهرة (ل) زارتها الحشرات 12 مرة. والزهرة (ص) لم تزرها أي حشرة، لذلك يُحتمل أن تلقّحها الرياح. والفرق بين (ل) و(ع): 12 - 8 = 4 زيارات.'},
+{u:1,q:'حدّدي إن كانت كل عبارة صحيحة أم خاطئة.',p:[tf(2,['يحدث الإخصاب عندما تتحد حبة اللقاح مع البويضة.','التلقيح هو انتقال حبوب اللقاح من الميسم إلى المتك.','تحمي السبلات برعم الزهرة قبل أن يتفتح.','الأزهار التي تلقّحها الرياح لها عادةً رائحة قوية وألوان زاهية.'],[0,1,0,1])],w:'في التلقيح تنتقل حبوب اللقاح من المتك إلى الميسم، وليس العكس. والأزهار التي تلقّحها الرياح لا تحتاج إلى رائحة أو ألوان زاهية، لأنها لا تجذب الحشرات.'},
+{u:1,q:'رتّبي مراحل دورة حياة نبات الفول، وابدئي بالبذرة.',p:[or(2,['زهرة','قرن فول بداخله بذور','بذرة','شتلة'],[2,3,0,1])],w:'تنبت البذرة فتصبح شتلة، ثم يكبر النبات ويزهر، وبعد الإخصاب يتكوّن القرن وبداخله بذور جديدة.'},
+{u:1,q:'زرع سالم بذورًا كثيرة متقاربة في مساحة صغيرة بجوار النبات الأم. ماذا تتوقعين أن يحدث للشتلات؟',p:[ch(1,['تنمو قوية لأن النبات الأم يحميها','تنمو أسرع لأن التربة ضيقة','تنمو ضعيفة لأنها تتنافس على الماء والضوء','لا يتأثر نموها أبدًا'],2)],w:'عندما تزدحم النباتات تتشارك في الماء والضوء والمساحة، فلا يحصل كل نبات على ما يكفيه. لذلك من المهم أن تنتشر البذور بعيدًا.'},
+
+{u:2,q:'ماذا نسمّي تحوّل المادة من الحالة السائلة إلى الحالة الغازية؟',p:[ch(1,['الانصهار','التكثّف','التجمّد','التبخّر'],3)],w:'التبخّر: من سائل إلى غاز. والتكثّف عكسه: من غاز إلى سائل.'},
+{u:2,q:'وضعت سارة الكمية نفسها من الماء في أربعة أوعية تختلف في مساحة السطح، وقاست الماء بعد يومين.',f:'bowls',p:[
+ ch(1,['س','ص','ع','ل'],0,'أ. من أي وعاء تبخّرت أكبر كمية من الماء؟'),
+ ch(1,['لأن مساحة سطحه كبيرة','لأن الماء فيه أسخن','لأن مساحة سطحه صغيرة','لأن فيه ماء أقل في البداية'],2,'ب. ما سبب قلة تبخّر الماء من الوعاء (ل)؟'),
+ ch(1,['25 مل','40 مل','60 مل','100 مل'],1,'ج. ما حجم الماء الذي تبخّر من الوعاء (ص)؟')],w:'الوعاء (س) بقي فيه أقل ماء، فقد تبخّر منه 60 مل. وكلما زادت مساحة السطح زاد التبخّر. ومن الوعاء (ص) تبخّر: 100 - 60 = 40 مل.'},
+{u:2,q:'ظهرت قطرات ماء على السطح الخارجي لكوب بارد. من أين جاءت؟',f:'glass',p:[ch(1,['تسرّب الماء من داخل الكوب','تكثّف بخار الماء الموجود في الهواء على السطح البارد','ذاب زجاج الكوب','تبخّر الماء من داخل الكوب'],1)],w:'في الهواء بخار ماء لا نراه. عندما يلامس سطح الكوب البارد يفقد حرارته ويتحوّل إلى قطرات سائلة، وهذا هو التكثّف.'},
+{u:2,q:'انظري إلى دورة الماء في الطبيعة، ثم اختاري الرقم المناسب لكل وصف.',f:'cycle',p:[mt(2,['يتكثّف بخار الماء وتتكوّن السحب','مصدر الحرارة الذي يبخّر مياه البحار','هطول المطر','يتبخّر ماء البحر'],['1','2','3','4'],[1,3,2,0])],w:'تسخّن الشمس (4) ماء البحر فيتبخّر (1)، ثم يبرد البخار ويتكثّف مكوّنًا السحب (2)، ثم يعود الماء إلى الأرض بالهطول (3).'},
+{u:2,q:'سخّنت ليلى ماءً نقيًا، ورسمت درجة حرارته كل دقيقتين.',f:'heat',p:[
+ ch(1,['20°C','60°C','80°C','100°C'],3,'أ. ما درجة غليان الماء كما يظهر في الرسم؟'),
+ ch(1,['صلبة','سائلة','غازية'],1,'ب. ما حالة الماء عند الدقيقة 4؟'),
+ ch(1,['سيليزيوس','فهرنهايت','كلفن'],0,'ج. ما اسم التدريج الذي رمزه (°C)؟')],w:'تثبت الحرارة عند 100 درجة سيليزيوس (°C) لأن الماء يغلي. وعند الدقيقة 4 كانت 60 درجة، أي أقل من درجة الغليان، فالماء سائل.'},
+{u:2,q:'أذابت هند ملحًا في الماء. كيف تستعيد الملح من المحلول؟',p:[ch(1,['تسخّن المحلول حتى يتبخّر الماء ويبقى الملح','تضيف ماءً أكثر','تحرّك المحلول بسرعة','تضع المحلول في كوب أصغر'],0)],w:'عند التسخين يتبخّر الماء وحده، ويبقى الملح في الوعاء.'},
+{u:2,q:'لماذا يبرّد العرق أجسامنا؟ أكملي بالكلمة المناسبة.',p:[fl(2,['في يوم حار تكتسب جزيئات ',' الموجودة في العرق ',' حرارية من سطح الجلد، فتتحوّل إلى الحالة ','، ونشعر بـ','.'],['الصلبة','طاقة','البرودة','الماء','الحرارة','الغازية'],[3,1,5,2])],w:'عندما يتبخّر العرق يأخذ معه حرارة من الجلد، فنشعر بالبرودة. هذه إحدى فوائد التبخّر.'},
+{u:2,q:'راقب أحمد قطعة ثلج وسجّل حالتها. ما العملية التي حدثت لها؟',f:'ice',p:[ch(1,['التجمّد','الغليان','الانصهار','التكثّف'],2)],w:'الانصهار هو تحوّل المادة من الحالة الصلبة إلى السائلة. ينصهر الثلج عند 0 درجة سيليزيوس عندما يكتسب حرارة.'}
+];
+const TF=['صحيحة','خاطئة'],TOTAL=40,KEY='g5sci-t1';
+
+/* ---------- التصحيح ---------- */
+const atoms=p=>p.t=='ch'?1:p.a.length;
+const right=(p,v)=>v==null?0:p.t=='ch'?+(v===p.a):p.t=='mu'?v.filter(x=>p.a.includes(x)).length:p.a.filter((x,i)=>v[i]===x).length;
+const done=(p,v)=>v!=null&&(p.t=='ch'||(v.filter(x=>x!=null).length==atoms(p)));
+const pts=(p,v)=>p.m*right(p,v)/atoms(p);
+const full=q=>q.p.reduce((s,p)=>s+p.m,0);
+const got=i=>Q[i].p.reduce((s,p,j)=>s+pts(p,st.a[i]?.[j]),0);
+const qdone=i=>Q[i].p.every((p,j)=>done(p,st.a[i]?.[j]));
+const mk=n=>n==1?'درجة واحدة':n==2?'درجتان':n+' درجات';
+
+/* ---------- الحالة ---------- */
+let st={v:'intro',i:0,a:{},all:false};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
+const app=document.getElementById('app'),sc=document.getElementById('scene');
+const drawScene=()=>{const n=Q.filter((_,i)=>qdone(i)).length;sc.innerHTML=st.v=='intro'?scene(1):st.v=='exam'?scene(n/Q.length,1):scene(Math.max(.15,total()/TOTAL))};
+const total=()=>Q.reduce((s,_,i)=>s+got(i),0);
+
+const sel=(j,k,p,v,l)=>`<select data-j="${j}" data-k="${k}" aria-label="${l}"><option value="">اختاري</option>${p.o.map((o,x)=>`<option value="${x}" ${v?.[k]===x?'selected':''}>${o}</option>`).join('')}</select>`;
+const radios=(j,k,o,cur,cls,l)=>`<div class="${cls}" role="radiogroup" aria-label="${l}">${o.map((t,x)=>`<label class="${cls=='opts'?'opt':''}"><input type="radio" name="r${j}-${k}" data-j="${j}" data-k="${k}" value="${x}" ${cur===x?'checked':''}><span>${t}</span></label>`).join('')}</div>`;
+const partHtml=(p,j,v)=>{let h=p.q?`<p>${p.q}</p>`:'';
+ if(p.t=='ch')h+=radios(j,-1,p.o,v,'opts',p.q||'الإجابات');
+ if(p.t=='tf')h+=p.i.map((t,k)=>`<div class="row"><span>${t}</span>${radios(j,k,TF,v?.[k],'seg',t)}</div>`).join('');
+ if(p.t=='mt')h+=p.i.map((t,k)=>`<div class="row"><span>${t}</span>${p.o[0]=='1'?radios(j,k,p.o,v?.[k],'seg',t):sel(j,k,p,v,t)}</div>`).join('');
+ if(p.t=='fl')h+=`<div class="fill">${p.s.map((s,k)=>s+(k<p.a.length?sel(j,k,p,v,'الفراغ '+(k+1)):'')).join('')}</div>`;
+ if(p.t=='mu')h+=`<div class="opts">${p.o.map((t,x)=>`<label class="opt"><input type="checkbox" data-j="${j}" value="${x}" ${v?.includes(x)?'checked':''}><span>${t}</span></label>`).join('')}</div>`;
+ if(p.t=='or')h+=`<p style="font-weight:500">اضغطي على المراحل بالترتيب. لتغيير الترتيب اضغطي على المرحلة مرة أخرى.</p><div class="opts">${p.i.map((t,x)=>{const n=v?v.indexOf(x):-1;return `<button class="opt ord ${n>=0?'on':''}" data-j="${j}" data-x="${x}" aria-label="${t}${n>=0?'، رقم '+(n+1):''}"><i>${n>=0?n+1:''}</i><span>${t}</span></button>`}).join('')}</div>`;
+ return `<div class="part">${h}</div>`};
+
+/* ---------- الشاشات ---------- */
+const intro=()=>{const has=Object.keys(st.a).length;app.innerHTML=`<div class="intro"><h1>امتحان العلوم للصف الخامس</h1>
+<p>الفصل الدراسي الأول، سلطنة عمان. ${Q.length} سؤالًا من ${TOTAL} درجة. أجيبي بهدوء، وستكبر نبتتكِ مع كل إجابة.</p>
+<div class="acts"><button class="btn" data-go="exam">${has?'أكملي الامتحان':'ابدئي الامتحان'}</button>${has?'<button class="btn ghost" data-go="new">ابدئي من جديد</button>':''}</div>
+<ul class="units">${U.map((u,k)=>`<li><b>${Q.filter(q=>q.u==k).reduce((s,q)=>s+full(q),0)}</b><span>درجة: ${u}</span></li>`).join('')}</ul>
+<p class="src">امتحان تدريبي غير رسمي. أسئلته مُعدّة على نمط امتحانات الأعوام الدراسية 2022/2023 و2023/2024 و2024/2025.</p></div>`};
+const exam=()=>{const i=st.i,q=Q[i],last=i==Q.length-1;app.innerHTML=`<nav class="dots" aria-label="الأسئلة">${Q.map((_,k)=>`<button data-to="${k}" class="${qdone(k)?'done':''}" ${k==i?'aria-current="step"':''} aria-label="السؤال ${k+1}${qdone(k)?'، تمت الإجابة':''}">${k+1}</button>`).join('')}</nav>
+<section class="card"><div class="meta"><span>السؤال ${i+1} من ${Q.length}، ${U[q.u]}</span><span>${mk(full(q))}</span></div><h2 tabindex="-1">${q.q}</h2>${q.f?F[q.f]:''}${q.p.map((p,j)=>partHtml(p,j,st.a[i]?.[j])).join('')}</section>
+<div class="nav"><button class="btn ghost" data-to="${i-1}" ${i?'':'disabled'}>السابق</button>${last?'<button class="btn" data-go="end">أنهي الامتحان</button>':`<button class="btn" data-to="${i+1}">التالي</button>`}</div><div id="ask" role="alert"></div>`};
+const txt=(p,k,x)=>x==null?'لم تجيبي':p.t=='tf'?TF[x]:p.t=='or'?p.i[x]:p.o[x];
+const fixes=(p,v)=>{const R=(l,m,c)=>`${l?`<p class="why">${l}</p>`:''}<div class="ans no"><b>إجابتكِ:</b> ${m}</div><div class="ans yes"><b>الإجابة الصحيحة:</b> ${c}</div>`;
+ const ok=`<div class="ans yes"><b>إجابتكِ صحيحة:</b> `;
+ if(right(p,v)==atoms(p)){const t=p.t=='ch'?p.o[p.a]:p.t=='mu'?p.a.map(x=>p.o[x]).join('، '):p.t=='or'?p.a.map(x=>p.i[x]).join(' ← '):p.t=='fl'?p.a.map(x=>p.o[x]).join('، '):p.i.map((s,k)=>s.replace(/\.$/,'')+': '+txt(p,k,p.a[k])).join('<br>');return (p.q?`<p class="why">${p.q}</p>`:'')+ok+t+'</div>'}
+ if(p.t=='ch')return R(p.q,txt(p,0,v),p.o[p.a]);
+ if(p.t=='mu')return R('',v?.length?v.map(x=>p.o[x]).join('، '):'لم تجيبي',p.a.map(x=>p.o[x]).join('، '));
+ if(p.t=='or')return R('',v?.length?v.map(x=>p.i[x]).join(' ← '):'لم تجيبي',p.a.map(x=>p.i[x]).join(' ← '));
+ return p.a.map((c,k)=>v?.[k]===c?'':R(p.t=='fl'?'الفراغ '+(k+1)+': '+p.s[k].replace(/^[.، ]+/,'')+'...':p.i[k],txt(p,k,v?.[k]),txt(p,k,c))).join('')};
+const result=()=>{const t=total(),pc=t/TOTAL*100,wrong=Q.map((_,i)=>i).filter(i=>got(i)<full(Q[i])),list=st.all?Q.map((_,i)=>i):wrong;
+const msg=pc==100?'ما شاء الله! علامة كاملة':pc>=90?'ممتازة! أداء رائع':pc>=80?'جيد جدًا! اقتربتِ من الامتياز':pc>=65?'جيد! راجعي أخطاءكِ وستتقدمين':pc>=50?'أحسنتِ المحاولة! راجعي ثم أعيدي':'بداية جيدة! المراجعة ستجعلكِ أقوى';
+app.innerHTML=`<div class="res"><h1 tabindex="-1" style="font-size:clamp(28px,6vw,40px)">${msg}</h1><div class="big">${t}<small> / ${TOTAL}</small></div><p>النسبة ${Math.round(pc)}%</p></div>
+<section class="card">${U.map((u,k)=>{const ix=Q.map((q,i)=>i).filter(i=>Q[i].u==k),g=ix.reduce((s,i)=>s+got(i),0),m=ix.reduce((s,i)=>s+full(Q[i]),0);return `<div class="bar"><span>${u}</span><bdi dir="ltr">${g} / ${m}</bdi><div><i style="width:${g/m*100}%"></i></div></div>`}).join('')}
+<div class="acts"><button class="btn" data-go="new">أعيدي الامتحان</button></div></section>
+<div class="revh"><h2>${st.all?'كل الأسئلة':wrong.length?'تعلّمي من أخطائكِ':'لا توجد أخطاء'}</h2><button class="btn ghost" data-go="all">${st.all?'الأخطاء فقط':'عرض كل الأسئلة'}</button></div>
+${list.map(i=>`<section class="card rev"><div class="meta"><span>السؤال ${i+1}</span><bdi dir="ltr">${got(i)} / ${full(Q[i])}</bdi></div><h3>${Q[i].q}</h3>${Q[i].f?F[Q[i].f]:''}${Q[i].p.map((p,j)=>fixes(p,st.a[i]?.[j])).join('')}<p class="why"><b>لماذا؟</b> ${Q[i].w}</p></section>`).join('')}`};
+const draw=top=>{({intro,exam,result})[st.v]();drawScene();save();if(top){const h=app.querySelector('h2[tabindex],h1[tabindex]');h?.focus({preventScroll:true});(st.v=='exam'?app.querySelector('.card'):document.body).scrollIntoView({block:'start'})}};
+const put=(j,v)=>{(st.a[st.i]??={})[j]=v;save();drawScene();app.querySelectorAll('.dots button').forEach((b,k)=>b.classList.toggle('done',qdone(k)))};
+
+app.addEventListener('change',e=>{const d=e.target.dataset;if(d.j==null)return;const p=Q[st.i].p[d.j],cur=st.a[st.i]?.[d.j];
+ if(p.t=='ch')return put(d.j,+e.target.value);
+ if(p.t=='mu'){let v=[...app.querySelectorAll(`[data-j="${d.j}"]:checked`)].map(x=>+x.value);if(v.length>2){e.target.checked=false;return}return put(d.j,v)}
+ const v=[...(cur||Array(p.a.length).fill(null))];v[d.k]=e.target.value===''?null:+e.target.value;put(d.j,v)});
+app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.x!=null){const v=[...(st.a[st.i]?.[d.j]||[])],x=+d.x,n=v.indexOf(x);n>=0?v.splice(n,1):v.push(x);put(d.j,v);exam();app.querySelector(`[data-x="${x}"]`).focus({preventScroll:true});return}
+ if(d.to!=null){st.i=+d.to;return draw(1)}
+ if(d.go=='exam'){st.v='exam';return draw(1)}
+ if(d.go=='new'){st={v:'exam',i:0,a:{},all:false};return draw(1)}
+ if(d.go=='all'){st.all=!st.all;return draw()}
+ if(d.go=='finish'){st.v='result';st.all=false;return draw(1)}
+ if(d.go=='end'){const left=Q.map((_,i)=>i).filter(i=>!qdone(i));if(!left.length){st.v='result';return draw(1)}
+  const a=document.getElementById('ask');a.innerHTML=`<div class="ask"><p>بقيت أسئلة لم تكتمل إجابتها: ${left.map(i=>i+1).join('، ')}</p><div><button class="btn" data-to="${left[0]}">أكمل الأسئلة</button><button class="btn ghost" data-go="finish">أنهي الآن</button></div></div>`;a.scrollIntoView({block:'nearest'})}});
+
+const hot=window.claude?.hot;hot?.snapshot?.(()=>st);
+const start=d=>{let s=d;if(!s?.a)try{s=JSON.parse(localStorage.getItem(KEY))}catch{}if(s?.a&&['intro','exam','result'].includes(s.v))st=s.v=='exam'&&!d?.a?{...s,v:'intro'}:s;draw()};
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
